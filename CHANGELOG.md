@@ -1,6 +1,7 @@
 # Changelog
 
 ## v2.2.0 (Draft)
+- Visual review: remove rectangular ambient image plate in Dawn while preserving the official World Tree and dark-mode ambiance.
 - Documentation: actual Chromium WebP screenshots for desktop/mobile themes and English/Japanese interfaces.
 - Review fixes: correct light focus contrast, remove page-wide clipping, constrain navigation, test control bounds and touch/keyboard interaction.
 - Added: System/Light/Dark palette, static Korean/English/Japanese routes, responsive navigation and preference recovery.
