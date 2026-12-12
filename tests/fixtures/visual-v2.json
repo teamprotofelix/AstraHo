@@ -1,0 +1,100 @@
+{
+  "base": "fe824388768fd398801bfa4a56cb7a668559dc72",
+  "worlds": [
+    {
+      "id": "marie",
+      "url": "https://marie.moip.ai.kr/"
+    },
+    {
+      "id": "astraho",
+      "url": "https://astraho.moip.ai.kr/"
+    },
+    {
+      "id": "skuld",
+      "url": "https://skuldlab.moip.ai.kr/"
+    },
+    {
+      "id": "astra",
+      "url": "https://protofelix.moip.ai.kr/astra/"
+    },
+    {
+      "id": "serena",
+      "url": "https://protofelix.moip.ai.kr/serena/"
+    },
+    {
+      "id": "observatory",
+      "url": "https://protofelix.moip.ai.kr/observatory/"
+    }
+  ],
+  "assets": [
+    {
+      "path": "assets/cosmos-ambient.webp",
+      "sha": "e11a0e0d56e7b0ba6bf6dda5498668158c763020"
+    },
+    {
+      "path": "assets/favicon.png",
+      "sha": "8f3f7e2b0324a01e70a8e56d95b4d1c33490bddf"
+    },
+    {
+      "path": "assets/fruit-astra.webp",
+      "sha": "fc7bbae9e6e368a1140d2a53cd87c30f9d85c399"
+    },
+    {
+      "path": "assets/fruit-astraho.webp",
+      "sha": "06a6881671f79620a5680e54dbbb03f2b6f1fd61"
+    },
+    {
+      "path": "assets/fruit-marie.webp",
+      "sha": "d80e30e4c5d9c8544892077dc7bd20be25410808"
+    },
+    {
+      "path": "assets/fruit-observatory.webp",
+      "sha": "7b5b5ee59aef3850ae841f592f59bc5d14e6c1ef"
+    },
+    {
+      "path": "assets/fruit-serena.webp",
+      "sha": "203c93f6c3e57b1a7fbeb5fef6c94c1973cc398f"
+    },
+    {
+      "path": "assets/fruit-skuld.webp",
+      "sha": "1fb10884027b7db3002b6fe3193557a4769c51aa"
+    },
+    {
+      "path": "assets/og-cover.jpg",
+      "sha": "ecddff335005c7116411efb702b1aefb9114b753"
+    },
+    {
+      "path": "assets/orb-astra.webp",
+      "sha": "2840f8ccde4a9a72e1a0cf2519c5ce977e4765ef"
+    },
+    {
+      "path": "assets/orb-astraho.webp",
+      "sha": "506f978f22c80fe15a34d3ade167d9c9db218a80"
+    },
+    {
+      "path": "assets/orb-marie.webp",
+      "sha": "8a293123f7e2915efbff40241d9aed1d061b5c55"
+    },
+    {
+      "path": "assets/orb-observatory.webp",
+      "sha": "76f15b45bf5f266aed32ac2a492fca5fd8c2e4dd"
+    },
+    {
+      "path": "assets/orb-serena.webp",
+      "sha": "aa80d8f4878ea73ca9bfdd6e296f8fa3a5d18246"
+    },
+    {
+      "path": "assets/orb-skuld.webp",
+      "sha": "38236955f70e6b1b8003380c4123e1c76c265254"
+    },
+    {
+      "path": "assets/original-emblem.webp",
+      "sha": "8e481ac46e15b1ed454a3a0393c73a87b99097e1"
+    },
+    {
+      "path": "assets/world-tree.webp",
+      "sha": "1907e332ea2dcc5ec3232b4487fa057e2a0391e4"
+    }
+  ],
+  "imageCount": 14
+}

@@ -1,74 +1,75 @@
-#!/usr/bin/env python3
-"""Validate deployable ASTRA static site: content, links and image assets."""
-from __future__ import annotations
-from pathlib import Path
-from urllib.parse import urlparse
+"""Structural validation plus independent Visual Edition 2 regression fixture."""
+import json, re, sys, hashlib
 from collections import Counter
-import json, re, sys
+from pathlib import Path
 from html.parser import HTMLParser
+from urllib.parse import urlsplit
+from jsonschema import Draft202012Validator, FormatChecker
 from PIL import Image
-
 ROOT=Path(__file__).resolve().parents[1]
-EXPECTED={
- 'marie':'https://marie.moip.ai.kr/',
- 'astraho':'https://astraho.moip.ai.kr/',
- 'skuld':'https://skuldlab.moip.ai.kr/',
- 'astra':'https://protofelix.moip.ai.kr/astra/',
- 'serena':'https://protofelix.moip.ai.kr/serena/',
- 'observatory':'https://protofelix.moip.ai.kr/observatory/'
-}
+def load(p): return json.loads((ROOT/p).read_text(encoding='utf-8'))
+def check_catalog(worlds):
+    Draft202012Validator(load('schemas/worlds.schema.json'), format_checker=FormatChecker()).validate(worlds)
+    for field in ('id','order','orbOrder','url'):
+        values=[w[field] for w in worlds]
+        assert len(values)==len(set(values)), f'duplicate {field}'
+    for field in ('order','orbOrder'):
+        assert sorted(w[field] for w in worlds)==list(range(1,len(worlds)+1)), field
+    for w in worlds:
+        u=urlsplit(w['url'])
+        assert u.scheme=='https' and u.hostname and not u.username and not u.password, w['url']
+        for field in ('artwork','orbImage'):
+            f=ROOT/w[field]
+            with Image.open(f) as im:
+                assert im.format=='WEBP' and min(im.size)>=400, f
+                im.verify()
+        rgb=[int(v) for v in w['glow'][5:-1].split(',')[:3]]
+        assert all(0<=v<=255 for v in rgb), w['glow']
 class Page(HTMLParser):
- def __init__(self):
-  super().__init__();self.links=[];self.images=[];self.scripts=[];self.styles=[]
- def handle_starttag(self, tag, attrs):
-  a=dict(attrs)
-  if tag=='a':self.links.append(a)
-  if tag=='img':self.images.append(a)
-  if tag=='script':self.scripts.append(a)
-  if tag=='link' and a.get('rel')=='stylesheet':self.styles.append(a)
-
+    def __init__(self):
+        super().__init__(); self.tags=[]
+    def handle_starttag(self,tag,attrs): self.tags.append((tag,dict(attrs)))
 def run():
- html=(ROOT/'index.html').read_text('utf8'); css=(ROOT/'styles.css').read_text('utf8'); js=(ROOT/'app.js').read_text('utf8')
- p=Page();p.feed(html)
- def check_group(c,desc):
-  assert len(c)==6,f'{desc}: expected 6, found {len(c)}'
-  actual={a.get('data-realm'):a.get('href') for a in c}
-  assert actual==EXPECTED,(desc,actual)
-  assert all(a.get('target')=='_blank' and 'noopener' in a.get('rel','') and 'noreferrer' in a.get('rel','') for a in c),f'{desc}: unsafe target'
- check_group([a for a in p.links if 'orb ' in a.get('class','')+' '], 'Tree orbs')
- check_group([a for a in p.links if a.get('data-realm') and 'orb' not in a.get('class','').split()], 'indexed gates')
- cards=[a for a in p.links if 'realm-card' in a.get('class','').split()]
- assert len(cards)==6,f'Realm cards: found {len(cards)}'
- assert [a['href'] for a in cards]==list(EXPECTED.values()),'Cards order mismatch'
- assert all(a.get('target')=='_blank' and a.get('rel')=='noopener noreferrer' for a in cards),'Cards target security'
- assert len(p.images)==14, len(p.images)  # 1 header, 1 world tree, 6 orbs, 6 cards
- assets=[]
- for i in p.images:
-  src=i.get('src','');assert src.startswith('assets/'),src
-  f=ROOT/src;assert f.is_file(),f
-  with Image.open(f) as im: im.verify()
-  assets.append(src)
- assert len(set(assets))==len(assets), 'Duplicate visible image src'
- for realm in EXPECTED:
-  for pref in ('orb-','fruit-'):
-   f=ROOT/'assets'/f'{pref}{realm}.webp';assert f.exists(),f
-   with Image.open(f) as im:
-    assert im.format=='WEBP' and im.width>=400 and im.height>=400, f
- assert (ROOT/'assets'/'world-tree.webp').stat().st_size>250_000
- assert (ROOT/'CNAME').read_text('utf8').strip()=='astra.moip.ai.kr'
- assert (ROOT/'.nojekyll').exists()
- manifest=json.loads((ROOT/'site.webmanifest').read_text('utf8'))
- assert manifest['start_url']=='/'
- assert (ROOT/'assets'/'favicon.png').is_file()
- assert (ROOT/'assets'/'og-cover.jpg').is_file()
- assert 'prefers-reduced-motion:reduce' in css,'Reduced motion absent'
- assert 'pointerenter' in js and 'focus' in js,'Keyboard/mouse preview absent'
- assert len(p.scripts)==1 and p.scripts[0].get('src')=='app.js','Expected local-only script'
- assert len(p.styles)==1 and p.styles[0].get('href')=='styles.css','Expected local-only CSS'
- for f in ('index.html','styles.css','app.js','CNAME','site.webmanifest','robots.txt','sitemap.xml','README.md'):
-  assert (ROOT/f).is_file(),f
- print('PASS: Six tree links + indexed gates + visual cards; exact targets; 14 valid images; CSP, reduced motion, manifest and GitHub Pages domain.')
-if __name__=='__main__':
- try:run()
- except Exception as exc:
-  print(f'FAIL: {type(exc).__name__}: {exc}',file=sys.stderr);raise
+    worlds=load('data/worlds.json'); check_catalog(worlds)
+    if '--catalog-only' in sys.argv: return
+    fixture=load('tests/fixtures/visual-v2.json')
+    expected={w['id']:w['url'] for w in worlds}
+    for w in fixture['worlds']: assert expected.get(w['id'])==w['url'], w
+    for asset in fixture['assets']:
+        b=(ROOT/asset['path']).read_bytes()
+        assert hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()==asset['sha'], asset['path']
+    p=Page(); p.feed((ROOT/'index.html').read_text(encoding='utf-8'))
+    links=[a for t,a in p.tags if t=='a']; images=[a for t,a in p.tags if t=='img']
+    ids=[a['id'] for t,a in p.tags if 'id' in a]; assert len(ids)==len(set(ids))
+    for group in ([a for a in links if 'orb' in a.get('class','').split()],[a for a in links if a.get('data-realm') and 'orb' not in a.get('class','').split()]):
+        assert len(group)==len(worlds) and {a['data-realm']:a['href'] for a in group}==expected
+    cards=[a for a in links if 'realm-card' in a.get('class','').split()]
+    assert [a['href'] for a in cards]==[w['url'] for w in sorted(worlds,key=lambda w:w['order'])]
+    for a in links:
+        href=a['href']
+        if href.startswith('#'): assert href[1:] in ids, href
+        else: assert href.startswith('https://') and a.get('target')=='_blank' and {'noopener','noreferrer'}<=set(a.get('rel','').split()), href
+    assert len(images)==2+2*len(worlds) and len(images)>=fixture['imageCount']
+    assert len({a['src'] for a in images})==len(images)
+    for a in images:
+        assert 'alt' in a and a['src'].startswith('assets/')
+        with Image.open(ROOT/a['src']) as im: im.verify()
+    scripts=[a for t,a in p.tags if t=='script']
+    assert scripts==[{'type':'module','src':'app.js'}]
+    assert (ROOT/'app.js').exists()
+    css=(ROOT/'styles.css').read_text(encoding='utf-8')
+    assert 'prefers-reduced-motion:reduce' in css
+    for path in re.findall(r'url\(["\']?([^)"\']+)',css):
+        assert (ROOT/path).is_file(), path
+    manifest=load('site.webmanifest'); assert manifest['start_url']=='/'
+    for icon in manifest['icons']:
+        with Image.open(ROOT/icon['src'].lstrip('/')) as im:
+            assert str(im.width)+'x'+str(im.height)==icon['sizes']
+            im.verify()
+    assert (ROOT/'CNAME').read_text().strip()=='astra.moip.ai.kr'
+    assert (ROOT/'.nojekyll').exists()
+    assert any(t=='meta' and a.get('http-equiv')=='Content-Security-Policy' and "connect-src 'none'" in a['content'] for t,a in p.tags)
+    for f in ('robots.txt','sitemap.xml','README.md','assets/og-cover.jpg'): assert (ROOT/f).is_file()
+    assert (ROOT/'assets/world-tree.webp').stat().st_size>250000
+    print('PASS: catalog, links, assets, original artwork hashes, CSP, manifest and production domain')
+if __name__=='__main__': run()

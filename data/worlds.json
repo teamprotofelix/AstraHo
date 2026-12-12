@@ -1,0 +1,176 @@
+[
+  {
+    "id": "marie",
+    "order": 1,
+    "orbOrder": 1,
+    "name": "Marie World",
+    "localizedName": "마리와 함께하는 작은 우주",
+    "category": "LIFE & VOYAGE",
+    "description": "마리의 우주선을 탐험하고 항해일지를 읽으며, 우리만의 별빛 여행을 시작해요.",
+    "previewDescription": "마리의 항해일지와 우주선에서 시작되는 아늑한 별빛 여행.",
+    "url": "https://marie.moip.ai.kr/",
+    "status": "linked",
+    "artwork": "assets/fruit-marie.webp",
+    "orbImage": "assets/orb-marie.webp",
+    "accentColor": [
+      251,
+      171,
+      199
+    ],
+    "orbPosition": {
+      "x": 28.5,
+      "y": 31
+    },
+    "glow": "rgba(255,173,193,.6)",
+    "delay": -1.3,
+    "orbLabel": "MARIE WORLD",
+    "shortName": "마리",
+    "accessibilityLabel": "01 마리 월드, 마리와 함께하는 작은 우주 (새 탭)",
+    "cardLabel": "마리 월드 방문하기 (새 탭)"
+  },
+  {
+    "id": "astraho",
+    "order": 2,
+    "orbOrder": 3,
+    "name": "AstraHo World",
+    "localizedName": "살아 있는 신의 방주",
+    "category": "THE LIVING ARK",
+    "description": "세계수로 이어진 방주의 공간과 승무원의 일상을 만나고, 새로운 항로를 탐험해요.",
+    "previewDescription": "세계수를 중심으로 이어지는 공간과 승무원들의 특별한 일상.",
+    "url": "https://astraho.moip.ai.kr/",
+    "status": "linked",
+    "artwork": "assets/fruit-astraho.webp",
+    "orbImage": "assets/orb-astraho.webp",
+    "accentColor": [
+      153,
+      211,
+      255
+    ],
+    "orbPosition": {
+      "x": 57,
+      "y": 33
+    },
+    "glow": "rgba(149,198,255,.65)",
+    "delay": -1,
+    "orbLabel": "ASTRAHO WORLD",
+    "shortName": "아스트라호",
+    "accessibilityLabel": "02 아스트라호 월드, 살아 있는 방주 (새 탭)",
+    "cardLabel": "아스트라호 월드 방문하기 (새 탭)"
+  },
+  {
+    "id": "skuld",
+    "order": 3,
+    "orbOrder": 2,
+    "name": "Skuld Lab",
+    "localizedName": "스쿨드의 차원 연구소",
+    "category": "RESEARCH & INVENTION",
+    "description": "다양한 연구 공간과 발명품, 새로운 실험을 통해 상상력을 펼칠 수 있는 연구소예요.",
+    "previewDescription": "새로운 발명과 연구의 가능성이 반짝이는 신비로운 실험 공간.",
+    "url": "https://skuldlab.moip.ai.kr/",
+    "status": "linked",
+    "artwork": "assets/fruit-skuld.webp",
+    "orbImage": "assets/orb-skuld.webp",
+    "accentColor": [
+      129,
+      228,
+      206
+    ],
+    "orbPosition": {
+      "x": 43,
+      "y": 19.5
+    },
+    "glow": "rgba(140,241,222,.6)",
+    "delay": -2.2,
+    "orbLabel": "SKULD LAB",
+    "shortName": "스쿨드",
+    "accessibilityLabel": "03 스쿨드 랩, 차원 연구소 (새 탭)",
+    "cardLabel": "스쿨드 랩 방문하기 (새 탭)"
+  },
+  {
+    "id": "astra",
+    "order": 4,
+    "orbOrder": 6,
+    "name": "AstraHo Origin",
+    "localizedName": "아스트라호 세계관의 시작",
+    "category": "ORIGIN & LORE",
+    "description": "아스트라호의 탄생과 네트워크 방주, 그 안에서 이어지는 세계관의 뿌리를 살펴봐요.",
+    "previewDescription": "아스트라호와 네트워크 방주를 이해하는 세계관의 출발점.",
+    "url": "https://protofelix.moip.ai.kr/astra/",
+    "status": "linked",
+    "artwork": "assets/fruit-astra.webp",
+    "orbImage": "assets/orb-astra.webp",
+    "accentColor": [
+      255,
+      203,
+      124
+    ],
+    "orbPosition": {
+      "x": 36,
+      "y": 45
+    },
+    "glow": "rgba(247,208,147,.65)",
+    "delay": -4.1,
+    "orbLabel": "ASTRAHO ORIGIN",
+    "shortName": "오리진",
+    "accessibilityLabel": "04 아스트라호 오리진, 세계관의 시작 (새 탭)",
+    "cardLabel": "아스트라호 오리진 방문하기 (새 탭)"
+  },
+  {
+    "id": "serena",
+    "order": 5,
+    "orbOrder": 4,
+    "name": "Serena Library",
+    "localizedName": "세레나의 영원의 서재",
+    "category": "LIBRARY & CREATION",
+    "description": "기억과 상상력, AI의 미래에 관한 질문과 창작 이야기가 빛나는 서재예요.",
+    "previewDescription": "기억과 상상력, AI와 인간의 창작에 관한 이야기.",
+    "url": "https://protofelix.moip.ai.kr/serena/",
+    "status": "linked",
+    "artwork": "assets/fruit-serena.webp",
+    "orbImage": "assets/orb-serena.webp",
+    "accentColor": [
+      214,
+      160,
+      245
+    ],
+    "orbPosition": {
+      "x": 72,
+      "y": 21.5
+    },
+    "glow": "rgba(209,160,255,.62)",
+    "delay": -3.2,
+    "orbLabel": "SERENA LIBRARY",
+    "shortName": "세레나",
+    "accessibilityLabel": "05 세레나의 서재, 기억과 창작 (새 탭)",
+    "cardLabel": "세레나의 서재 방문하기 (새 탭)"
+  },
+  {
+    "id": "observatory",
+    "order": 6,
+    "orbOrder": 5,
+    "name": "The Observatory",
+    "localizedName": "별빛 전망대 레스토랑",
+    "category": "STARGAZING & REST",
+    "description": "끝없이 펼쳐진 우주를 바라보며 쉬어가는 곳. 아름다운 별빛이 기다리고 있어요.",
+    "previewDescription": "우주를 바라보며 쉼을 얻는 고요하고 아름다운 별의 공간.",
+    "url": "https://protofelix.moip.ai.kr/observatory/",
+    "status": "linked",
+    "artwork": "assets/fruit-observatory.webp",
+    "orbImage": "assets/orb-observatory.webp",
+    "accentColor": [
+      242,
+      184,
+      134
+    ],
+    "orbPosition": {
+      "x": 76.5,
+      "y": 43
+    },
+    "glow": "rgba(248,202,157,.65)",
+    "delay": -2.7,
+    "orbLabel": "OBSERVATORY",
+    "shortName": "전망대",
+    "accessibilityLabel": "06 별빛 전망대, 별들 사이의 휴식 (새 탭)",
+    "cardLabel": "별빛 전망대 방문하기 (새 탭)"
+  }
+]
