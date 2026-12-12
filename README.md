@@ -12,7 +12,18 @@
 
 Celestial Night / Celestial Dawn / System · [한국어](https://astra.moip.ai.kr/) · [English](https://astra.moip.ai.kr/en/) · [日本語](https://astra.moip.ai.kr/ja/)
 
-정적 다국어 페이지와 로컬 테마 설정을 제공합니다. 실제 화면은 CI의 browser-regression 아티팩트에서 검토합니다. 스크린샷은 검증 후 추가 예정입니다.
+정적 다국어 페이지와 로컬 테마 설정을 제공합니다. 아래 이미지는 PR #2의 실제 Chromium 렌더링 화면입니다(브라우저 에뮬레이션, 콘셉트 이미지 아님).
+
+| Celestial Night | Celestial Dawn |
+|---|---|
+| <img src="assets/readme/desktop-dark.webp" alt="Desktop dark theme" width="480"> | <img src="assets/readme/desktop-light.webp" alt="Desktop light theme" width="480"> |
+| <img src="assets/readme/mobile-dark.webp" alt="Mobile dark theme" width="240"> | <img src="assets/readme/mobile-light.webp" alt="Mobile light theme" width="240"> |
+
+| English | 日本語 |
+|---|---|
+| <img src="assets/readme/locale-en.webp" alt="English interface" width="480"> | <img src="assets/readme/locale-ja.webp" alt="Japanese interface" width="480"> |
+
+[실제 브라우저 검증 및 캡처 출처](https://github.com/teamprotofelix/AstraHo/actions/runs/48989615117) · [검토 환경](https://astra-pr.moip.ai.kr/)
 
 ## The Six Worlds · 여섯 세계
 

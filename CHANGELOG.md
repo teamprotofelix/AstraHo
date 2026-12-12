@@ -1,6 +1,7 @@
 # Changelog
 
 ## v2.2.0 (Draft)
+- Documentation: actual Chromium WebP screenshots for desktop/mobile themes and English/Japanese interfaces.
 - Review fixes: correct light focus contrast, remove page-wide clipping, constrain navigation, test control bounds and touch/keyboard interaction.
 - Added: System/Light/Dark palette, static Korean/English/Japanese routes, responsive navigation and preference recovery.
 - Changed: first visit follows operating system theme; touch preview keeps external links and separate visit CTA.
