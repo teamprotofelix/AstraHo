@@ -61,3 +61,28 @@ a{color:inherit}img{max-width:100%;height:auto;display:block}a:focus-visible{out
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 /* Keep the decorative outer ring inside narrow viewports. */
 @media(max-width:530px){.tree-ring--two{width:100%;height:100%}}
+
+/* Celestial Interface: semantic palette and progressive navigation. */
+:root{--color-background:#050915;--color-surface:#121d32;--color-surface-elevated:#182336;--color-text-primary:#f6efe4;--color-text-secondary:#b5c0d0;--color-gold:#e9ca90;--color-sapphire:#9bc0f5;--color-border:#72819c;--color-focus:#f8dda7;--content-max-width:1450px;--space-xs:4px;--space-sm:8px;--space-md:16px;--space-lg:24px;--space-xl:48px;--section-spacing:64px;--header-height:92px;--radius-md:12px;--font-body:var(--sans);--font-display:var(--serif);--shadow-card:0 12px 38px #0003;--bg:var(--color-background);--cream:var(--color-text-primary);--gold:var(--color-gold);--muted:var(--color-text-secondary);--line:var(--color-border)}
+:root[data-theme="light"]{color-scheme:light;--color-background:#f7f8fc;--color-surface:#fff;--color-surface-elevated:#edf1fa;--color-text-primary:#233b60;--color-text-secondary:#455b79;--color-gold:#79571d;--color-sapphire:#345889;--color-border:#8290a5;--color-focus:#345889}
+@media(prefers-color-scheme:light){:root:not([data-theme]){color-scheme:light;--color-background:#f7f8fc;--color-surface:#fff;--color-surface-elevated:#edf1fa;--color-text-primary:#233b60;--color-text-secondary:#455b79;--color-gold:#79571d;--color-sapphire:#345889;--color-border:#8290a5;--color-focus:#345889}}
+body{min-width:0;overflow-x:clip;background:radial-gradient(ellipse 100% 35% at 50% 21%,color-mix(in srgb,var(--color-sapphire) 12%,transparent),transparent 84%),var(--color-background)}
+html{scroll-padding-top:calc(var(--header-height) + 16px)}
+.site-header{position:sticky;top:0;z-index:30;max-width:none;padding:10px clamp(12px,2vw,32px);min-height:var(--header-height);background:var(--color-surface);border-color:var(--color-border);gap:12px}
+.brand__word,.brand__word span,.nav a,.opening__copy,.portal-detail__desc,.realm-card__desc,.section-heading__copy,.footer,.epilogue p,.scroll-to-gallery,.tree-section__topline,.section-heading__index{color:var(--color-text-secondary)}
+.brand__word,.nav .nav__highlight,.opening h1 em,.opening__discover,.overline,.opening__lights,.tree-section__topline span:first-child,.section-heading__ornament,.section-heading__ornament span,.epilogue h2 em,.epilogue a,.epilogue__star,.footer a,.portal-detail__eyebrow,.portal-detail__crest{color:var(--color-gold)}
+.portal-detail,.realm-card{background:linear-gradient(140deg,var(--color-surface-elevated),var(--color-surface));box-shadow:var(--shadow-card);border-color:var(--color-border)}
+.portal-detail__title,.realm-card__name,.realm-card__cta,.portal-detail__visit{color:var(--color-text-primary)}
+.realm-card__theme,.realm-card__ko,.realm-card__cta span,.gate-index a span{color:var(--color-gold)}
+.gate-index a{background:var(--color-surface);color:var(--color-text-primary);border-color:var(--color-border);white-space:normal;min-height:44px}
+.realm-card__body{padding-top:18px}.realm-card__desc,.portal-detail__desc{font-size:14px;overflow-wrap:anywhere}.portal-detail__visit{min-height:44px;display:inline-flex;align-items:center;white-space:normal;border-color:var(--color-border)}
+.tree-stage{border-radius:50%;background:radial-gradient(ellipse,#101c37 42%,transparent 72%)}.tree-image{mask-image:radial-gradient(ellipse closest-side,#000 84%,transparent 100%)}
+.tree-section::before{opacity:.24}.opening{padding-top:42px}.tree-section__topline{margin-top:18px}
+.nav{gap:4px;flex-wrap:wrap;justify-content:flex-end}.nav a{min-height:44px;padding:8px 10px;font-size:12px;justify-content:center}.nav a:first-child{display:inline-flex}.nav a[aria-current]{border-color:var(--color-gold);text-decoration:underline;text-underline-offset:4px}
+.settings,.language-links{display:flex;gap:4px;flex-wrap:wrap;align-items:center}.settings{border-inline-start:1px solid var(--color-border);padding-inline-start:8px}.theme-control{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12px;color:var(--color-text-primary)}.theme-control[hidden],.menu-toggle[hidden],.nav[hidden]{display:none!important}
+select,.menu-toggle{font:inherit;color:var(--color-text-primary);background:var(--color-surface);border:1px solid var(--color-border);border-radius:8px;min-height:44px;padding:6px 10px}
+:where(a,button,select):focus-visible{outline:2px solid var(--color-focus);outline-offset:3px}.orb:focus-visible{outline-color:#f8dda7}
+.tree-section[data-active] .orb__label{max-width:120px;white-space:normal;overflow-wrap:anywhere}.orb[data-selected="true"]::before{border:2px solid #fff0c5;box-shadow:0 0 16px #fff0c5}
+.about-copy{font-size:14px!important;letter-spacing:normal!important;line-height:1.8}
+@media(max-width:1199px){:root{--header-height:76px}.site-header{flex-wrap:wrap}.menu-toggle{margin-inline-start:auto}.nav{width:100%;justify-content:flex-start}.nav:not([hidden]){max-height:65vh;overflow:auto}.settings{width:100%;border:0;padding:0}.nav a{font-size:13px}.site-header:has(.menu-toggle[hidden]){position:relative}}
+@media(max-width:530px){.nav a{padding:6px 9px}.portal-detail__desc{font-size:13px}.gate-index a{overflow-wrap:anywhere}.tree-section__topline span{letter-spacing:0}.opening{padding-top:28px}.brand__word{letter-spacing:.13em}.brand__word span{letter-spacing:.08em}.portal-detail__visit{font-size:12px}}

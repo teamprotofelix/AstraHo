@@ -1,4 +1,14 @@
 /* Progressive enhancement: static links survive disabled or failed JS. */
 import {worlds} from './src/core/catalog.js';
+import {translations} from './src/core/translations.js';
 import {initWorldTree} from './src/components/world-tree.js';
-initWorldTree(document, worlds);
+import {initTheme} from './src/core/theme.js';
+import {initNavigation} from './src/components/navigation.js';
+const lang=document.documentElement.lang;
+const t=value=>translations[lang]?.[value]??value;
+const localized=worlds.map(w=>({...w,category:t(w.category),localizedName:t(w.localizedName),previewDescription:t(w.previewDescription)}));
+initWorldTree(document,localized,t);
+initTheme(document,window,t);
+initNavigation(document,window);
+const selected=new URL(location.href).searchParams.get('world');
+if(worlds.some(w=>w.id===selected)){const a=[...document.querySelectorAll('.orb')].find(a=>a.dataset.realm===selected);a?.dispatchEvent(new Event('pointerenter'));const clean=new URL(location.href);clean.searchParams.delete('world');history.replaceState(null,'',clean);}

@@ -1,12 +1,18 @@
 <div align="center">
   <img src="assets/og-cover.jpg" alt="ASTRA World Tree" width="900">
-  <h1>ASTRA · The Living World Tree</h1>
+  <h1>ASTRA — The Living World Ecosystem</h1>
   <p><strong>One Tree. Infinite Worlds. Eternal Memories.</strong></p>
   <p>하나의 세계수. 무한한 세계. 영원한 기억.</p>
   <p><a href="https://astra.moip.ai.kr/">공식 포털 · Explore the Worlds</a></p>
-  <p>v2.1.0 · Vanilla JavaScript · Static Web · GitHub Pages</p>
+  <p>v2.2.0 · Celestial Interface · Vanilla JavaScript · Static Web · GitHub Pages</p>
   <p><a href="https://github.com/teamprotofelix/AstraHo/actions/workflows/ci.yml"><img src="https://github.com/teamprotofelix/AstraHo/actions/workflows/ci.yml/badge.svg" alt="ASTRA CI"></a></p>
 </div>
+
+## Celestial Interface · A New Light for Infinite Worlds
+
+Celestial Night / Celestial Dawn / System · [한국어](https://astra.moip.ai.kr/) · [English](https://astra.moip.ai.kr/en/) · [日本語](https://astra.moip.ai.kr/ja/)
+
+정적 다국어 페이지와 로컬 테마 설정을 제공합니다. 실제 화면은 CI의 browser-regression 아티팩트에서 검토합니다. 스크린샷은 검증 후 추가 예정입니다.
 
 ## The Six Worlds · 여섯 세계
 
@@ -54,8 +60,8 @@ npm run verify
 
 | Version | Codename | Goal |
 |---|---|---|
-| v2.1.0 | Infrastructure Hardening | 카탈로그·빌드·CI (이 PR) |
-| v2.2.0 | Celestial Interface | 테마·다국어·UI/UX (계획) |
+| v2.1.0 | Infrastructure Hardening | 카탈로그·빌드·CI (완료) |
+| v2.2.0 | Celestial Interface | 테마·다국어·UI/UX (Draft PR) |
 | v2.3.0 | ASTRA Companion | PWA·개인화 (계획) |
 | v2.4.0 | Living Yggdrasil | 동적 세계수 (계획) |
 | v2.5.0 | World Atlas | 세계 지도 (계획) |

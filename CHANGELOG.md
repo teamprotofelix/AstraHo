@@ -1,6 +1,11 @@
 # Changelog
 
-## v2.1.0 (Draft)
+## v2.2.0 (Draft)
+- Added: System/Light/Dark palette, static Korean/English/Japanese routes, responsive navigation and preference recovery.
+- Changed: first visit follows operating system theme; touch preview keeps external links and separate visit CTA.
+- Validation: pending CI and manual review; no PWA or new worlds.
+
+## v2.1.0
 - Added: world catalog, schema, deterministic static generation, CI, unit and Chromium regression tests.
 - Changed: ES modules and graphical README.
 - Fixed: duplicate world metadata across runtime and markup; missing DOM guards.

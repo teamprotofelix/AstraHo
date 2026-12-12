@@ -59,5 +59,24 @@ try:
         expect(page.locator('.tree-image')).to_have_attribute('alt',r'황금빛과 푸른빛으로 빛나는 웅장한 세계수. 별자리 테두리와 은하의 소용돌이 뿌리를 품고 있다.')
         expect(page.locator('.realm-card')).to_have_count(len(worlds))
         page.close()
+        for width in (320,390,768,1280,1440,1920):
+            for lang in ('ko','en','ja'):
+                for theme in ('light','dark','system'):
+                    page=browser.new_page(viewport={'width':width,'height':900},color_scheme='dark',reduced_motion='reduce')
+                    errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+                    page.goto(url+('' if lang=='ko' else lang+'/'))
+                    expect(page.locator('html')).to_have_attribute('lang',lang)
+                    if width<1200: page.locator('.menu-toggle').click()
+                    page.locator('#theme-select').select_option(theme)
+                    expect(page.locator('html')).to_have_attribute('data-theme','dark' if theme=='system' else theme)
+                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                    expect(page.locator('.orb')).to_have_count(6)
+                    expect(page.locator('.realm-card')).to_have_count(6)
+                    page.reload()
+                    expect(page.locator('html')).to_have_attribute('data-theme','dark' if theme=='system' else theme)
+                    assert not errors,errors
+                    if width in (390,1440) and lang=='ko' and theme!='system':
+                        page.screenshot(path=str(out/f'{width}-{theme}.png'),full_page=True,animations='disabled')
+                    page.close()
         browser.close()
 finally: server.shutdown()
