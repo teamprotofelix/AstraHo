@@ -1,5 +1,5 @@
 """Chromium regression at six viewports; artifacts are real screenshots."""
-import json, threading, os, base64
+import json, threading, os
 from PIL import Image
 from io import BytesIO
 from pathlib import Path
@@ -22,10 +22,6 @@ def screenshot_webp(page,name):
     im.thumbnail((960,960))
     path=out/name
     im.save(path,format='WEBP',quality=72,method=6)
-    if os.environ.get('ASTRA_EXPORT_SHOWCASE')=='1' and name in ('desktop-light.webp','mobile-light.webp'):
-        encoded=base64.b64encode(path.read_bytes()).decode('ascii')
-        for i in range(0,len(encoded),3000):
-            print(f'ASTRA_SHOWCASE {name} {i//3000} {encoded[i:i+3000]}',flush=True)
 try:
     with sync_playwright() as p:
         browser=p.chromium.launch()

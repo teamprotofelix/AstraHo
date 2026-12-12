@@ -23,7 +23,7 @@ Celestial Night / Celestial Dawn / System · [한국어](https://astra.moip.ai.k
 |---|---|
 | <img src="assets/readme/locale-en.webp" alt="English interface" width="480"> | <img src="assets/readme/locale-ja.webp" alt="Japanese interface" width="480"> |
 
-[실제 브라우저 검증 및 캡처 출처](https://github.com/teamprotofelix/AstraHo/actions/runs/48989615117) · [검토 환경](https://astra-pr.moip.ai.kr/)
+[Night/locale 캡처](https://github.com/teamprotofelix/AstraHo/actions/runs/48989615117) · [Dawn 캡처 및 검증](https://github.com/teamprotofelix/AstraHo/actions/runs/48990016590) · [검토 환경](https://astra-pr.moip.ai.kr/)
 
 ## The Six Worlds · 여섯 세계
 
