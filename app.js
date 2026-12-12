@@ -6,7 +6,7 @@ import {initTheme} from './src/core/theme.js';
 import {initNavigation} from './src/components/navigation.js';
 const lang=document.documentElement.lang;
 const t=value=>translations[lang]?.[value]??value;
-const localized=worlds.map(w=>({...w,category:t(w.category),localizedName:t(w.localizedName),previewDescription:t(w.previewDescription)}));
+const localized=worlds.map(w=>({...w,category:t(w.category),localizedName:t(w.localizedName),previewDescription:t(w.previewDescription),cardLabel:t(w.cardLabel)}));
 initWorldTree(document,localized,t);
 initTheme(document,window,t);
 initNavigation(document,window);

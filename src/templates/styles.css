@@ -86,3 +86,10 @@ select,.menu-toggle{font:inherit;color:var(--color-text-primary);background:var(
 .about-copy{font-size:14px!important;letter-spacing:normal!important;line-height:1.8}
 @media(max-width:1199px){:root{--header-height:76px}.site-header{flex-wrap:wrap}.menu-toggle{margin-inline-start:auto}.nav{width:100%;justify-content:flex-start}.nav:not([hidden]){max-height:65vh;overflow:auto}.settings{width:100%;border:0;padding:0}.nav a{font-size:13px}.site-header:has(.menu-toggle[hidden]){position:relative}}
 @media(max-width:530px){.nav a{padding:6px 9px}.portal-detail__desc{font-size:13px}.gate-index a{overflow-wrap:anywhere}.tree-section__topline span{letter-spacing:0}.opening{padding-top:28px}.brand__word{letter-spacing:.13em}.brand__word span{letter-spacing:.08em}.portal-detail__visit{font-size:12px}}
+
+/* CJK wrapping and constrained flex/grid children, including narrow locale menus. */
+html:lang(ja) :is(.opening h1,.opening__copy,.portal-detail__title,.portal-detail__desc,.section-heading h2,.section-heading__copy,.realm-card__desc,.epilogue h2,.about-copy){word-break:normal;overflow-wrap:anywhere}
+:where(.site-header,.nav,.settings,.language-links,.theme-control,.portal-detail__body,.realm-card__body,.section-heading){min-width:0;max-width:100%}
+:where(.opening h1,.opening__copy,.portal-detail__title,.section-heading h2,.realm-card__name,.realm-card__ko,.epilogue h2){overflow-wrap:anywhere}
+.nav a{white-space:normal;max-width:100%}.theme-control select{max-width:100%}.settings{min-width:0}
+@media(max-width:530px){.orb__label{max-width:100px;white-space:normal;overflow-wrap:anywhere}.section-heading__index{gap:8px}.section-heading__index span{text-align:right;min-width:0;overflow-wrap:anywhere}}

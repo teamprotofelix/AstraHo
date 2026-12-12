@@ -31,6 +31,13 @@ class Page(HTMLParser):
     def handle_starttag(self,tag,attrs): self.tags.append((tag,dict(attrs)))
 def run():
     worlds=load('data/worlds.json'); check_catalog(worlds)
+    translations={lang:load('i18n/'+lang+'.json') for lang in ('ko','en','ja')}
+    for lang,dictionary in translations.items():
+        Draft202012Validator(load('schemas/i18n.schema.json')).validate(dictionary)
+        assert dictionary.keys()==translations['ko'].keys(), lang
+    for w in worlds:
+        for field in ('localizedName','category','description','previewDescription','shortName','accessibilityLabel','cardLabel'):
+            assert w[field] in translations['ko'], (w['id'],field)
     if '--catalog-only' in sys.argv: return
     fixture=load('tests/fixtures/visual-v2.json')
     expected={w['id']:w['url'] for w in worlds}
