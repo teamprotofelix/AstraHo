@@ -1,6 +1,7 @@
 # Changelog
 
 ## v2.2.0 (Draft)
+- Review fixes: correct light focus contrast, remove page-wide clipping, constrain navigation, test control bounds and touch/keyboard interaction.
 - Added: System/Light/Dark palette, static Korean/English/Japanese routes, responsive navigation and preference recovery.
 - Changed: first visit follows operating system theme; touch preview keeps external links and separate visit CTA.
 - Validation: pending CI and manual review; no PWA or new worlds.

@@ -1,5 +1,7 @@
 """Chromium regression at six viewports; artifacts are real screenshots."""
-import json, threading, os
+import json, threading, os, base64
+from PIL import Image
+from io import BytesIO
 from pathlib import Path
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from functools import partial
@@ -10,6 +12,21 @@ out=ROOT/'test-results';out.mkdir(exist_ok=True)
 server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(ROOT)))
 threading.Thread(target=server.serve_forever,daemon=True).start()
 url=f'http://127.0.0.1:{server.server_port}/'
+def assert_controls(page, label):
+    bad=page.evaluate("""() => [...document.querySelectorAll('.brand,.menu-toggle,.nav a,.theme-control,select,.portal-detail__visit,.gate-index a,.realm-card,.orb')].filter(e=>e.getClientRects().length && getComputedStyle(e).visibility!=='hidden').flatMap(e=>{const r=e.getBoundingClientRect();return r.left < -1 || r.right > innerWidth+1 || (e.clientWidth>0 && e.scrollWidth>e.clientWidth+2 && !e.classList.contains('orb')) ? [[e.tagName,e.className,r.left,r.right,e.scrollWidth,e.clientWidth]] : []})""")
+    assert not bad,(label,bad)
+def screenshot_webp(page,name):
+    page.evaluate("Promise.all([...document.images].map(i=>{i.loading='eager';return i.decode()}))")
+    raw=page.screenshot(animations='disabled')
+    im=Image.open(BytesIO(raw)).convert('RGB')
+    im.thumbnail((960,960))
+    path=out/name
+    im.save(path,format='WEBP',quality=72,method=6)
+    # Public, generated screenshot bytes for the repository maintainer; no user data.
+    if os.environ.get('ASTRA_EXPORT_SHOWCASE')=='1':
+        encoded=base64.b64encode(path.read_bytes()).decode('ascii')
+        for i in range(0,len(encoded),3000):
+            print(f'ASTRA_SHOWCASE {name} {i//3000} {encoded[i:i+3000]}',flush=True)
 try:
     with sync_playwright() as p:
         browser=p.chromium.launch()
@@ -72,6 +89,7 @@ try:
                     if not page.evaluate('document.documentElement.scrollWidth <= innerWidth'):
                         page.screenshot(path=str(out/f'overflow-{width}-{lang}-{theme}.png'),full_page=True,animations='disabled')
                         raise AssertionError((width,lang,theme,page.evaluate("Array.from(document.querySelectorAll('body *')).filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,15).map(e=>[e.tagName,e.className,e.getBoundingClientRect().right])")))
+                    assert_controls(page,(width,lang,theme))
                     expect(page.locator('.orb')).to_have_count(6)
                     expect(page.locator('.realm-card')).to_have_count(6)
                     page.reload()
@@ -104,5 +122,57 @@ try:
             for w in worlds:
                 expect(nojs.locator(f'.orb[data-realm="{w["id"]}"]')).to_have_attribute('href',w['url'])
             nojs.close()
+        # Keyboard focus color uses the actual computed style, not a CSS source heuristic.
+        page=browser.new_page(viewport={'width':1440,'height':900},color_scheme='light',reduced_motion='reduce')
+        page.goto(url)
+        page.locator('#theme-select').select_option('light')
+        page.locator('.nav a[href="#tree"]').focus()
+        assert page.locator('.nav a[href="#tree"]').evaluate("e=>getComputedStyle(e).outlineColor")=='rgb(52, 88, 137)'
+        page.locator('.realm-card').first.focus()
+        assert page.locator('.realm-card').first.evaluate("e=>getComputedStyle(e).outlineColor")=='rgb(52, 88, 137)'
+        page.locator('#theme-select').select_option('dark')
+        page.locator('.nav a[href="#tree"]').focus()
+        assert page.locator('.nav a[href="#tree"]').evaluate("e=>getComputedStyle(e).outlineColor")=='rgb(248, 221, 167)'
+        page.close()
+        # 200% zoom equivalent layout viewport, breakpoint boundaries and keyboard disclosure.
+        for width in (640,1199,1200,1201):
+            page=browser.new_page(viewport={'width':width,'height':720},reduced_motion='reduce')
+            page.goto(url+'ja/')
+            if width<1200:
+                toggle=page.locator('.menu-toggle')
+                toggle.focus();page.keyboard.press('Enter')
+                expect(toggle).to_have_attribute('aria-expanded','true')
+                assert_controls(page,('breakpoint',width))
+                page.locator('.nav a[href="#tree"]').focus()
+                page.keyboard.press('Escape')
+                expect(toggle).to_have_attribute('aria-expanded','false')
+                expect(toggle).to_be_focused()
+                toggle.click()
+                page.locator('.nav a[href="#tree"]').click()
+                expect(toggle).to_have_attribute('aria-expanded','false')
+            else:
+                assert_controls(page,('breakpoint',width))
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            page.close()
+        # Real Playwright touch events; orb preview does not open external page.
+        page=browser.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,reduced_motion='reduce')
+        page.goto(url)
+        page.locator('.orb[data-realm="marie"]').tap()
+        expect(page.locator('.tree-section')).to_have_attribute('data-active','marie')
+        expect(page.locator('#realm-visit')).to_have_attribute('href',worlds[0]['url'])
+        assert len(page.context.pages)==1
+        page.close()
+        # Capture real browser screenshots for the graphical README (no mockups).
+        for width,height,kind in [(1440,900,'desktop'),(390,844,'mobile')]:
+            for mode in ('dark','light'):
+                page=browser.new_page(viewport={'width':width,'height':height},color_scheme=mode,reduced_motion='reduce')
+                page.goto(url,wait_until='networkidle')
+                screenshot_webp(page,f'{kind}-{mode}.webp')
+                page.close()
+        for lang in ('en','ja'):
+            page=browser.new_page(viewport={'width':960,'height':720},color_scheme='dark',reduced_motion='reduce')
+            page.goto(url+lang+'/',wait_until='networkidle')
+            screenshot_webp(page,f'locale-{lang}.webp')
+            page.close()
         browser.close()
 finally: server.shutdown()
