@@ -110,10 +110,10 @@ def main():
                 with tarfile.open(fileobj=io.BytesIO(archive)) as t:t.extractall(previous,filter='data')
                 release['directory']=previous
                 context=browser.new_context();page=context.new_page();page.goto(url);ready(page,'2.5.0');assert_release(page,previous,'2.5.0')
-                page=switch_release(context,page,release,ROOT,'2.6.0',url,'2.5.0')
+                page=switch_release(context,page,release,ROOT,'2.7.0',url,'2.5.0')
                 context.set_offline(True);page.goto(url+'#family-of-stars');expect(page.locator('#family-of-stars')).to_have_attribute('data-ready','true');context.set_offline(False)
-                page=switch_release(context,page,release,previous,'2.5.0',url,'2.6.0')
-                page=switch_release(context,page,release,ROOT,'2.6.0',url,'2.5.0')
+                page=switch_release(context,page,release,previous,'2.5.0',url,'2.7.0')
+                page=switch_release(context,page,release,ROOT,'2.7.0',url,'2.5.0')
                 context.close()
             browser.close()
     finally:server.shutdown()
