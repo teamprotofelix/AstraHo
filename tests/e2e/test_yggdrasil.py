@@ -120,27 +120,116 @@ def interactions(browser,url):
     expect(page.locator('#realm-visit')).to_have_attribute('href',WORLDS[0]['url'])
     page.close()
     print('PASS Yggdrasil preference, favorites, offline, motion and optional import failure')
-def switch_release(context,page,release,directory,version,url):
+def manifest(directory):
+    return json.loads((directory/'precache.js').read_text().split(' = ',1)[1].strip().removesuffix(';'))
+
+def controller_status(page):
+    return page.evaluate("""() => new Promise(resolve=>{
+      const controller=navigator.serviceWorker.controller;
+      if(!controller){resolve({ready:false,error:'no controller'});return;}
+      const channel=new MessageChannel();
+      const timer=setTimeout(()=>{channel.port1.close();resolve({ready:false,error:'status timeout'});},5000);
+      channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data);};
+      controller.postMessage({type:'ASTRA_STATUS'},[channel.port2]);
+    })""")
+
+def assert_release(page,directory,version):
+    status=controller_status(page)
+    assert status.get('ready') is True and status.get('version')==version,status
+    expected=manifest(directory)
+    assert expected['version']==version
+    # Read and hash the actual cached bytes, not the advertised version alone.
+    result=page.evaluate("""async expected=>{
+      const prefix='astra-companion:'+location.origin+':';
+      const hex=b=>Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('');
+      const name=prefix+hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(expected))));
+      const names=(await caches.keys()).filter(k=>k.startsWith(prefix));
+      if(names.length!==1||names[0]!==name)return {ok:false,names,expected:name};
+      const cache=await caches.open(name),bad=[];
+      for(const [path,sha] of expected.files){
+        const response=await cache.match('/'+path);
+        if(!response){bad.push(path+':missing');continue;}
+        const bytes=await response.arrayBuffer(),head=new TextEncoder().encode('blob '+bytes.byteLength+'\\0');
+        const blob=new Uint8Array(head.length+bytes.byteLength);blob.set(head);blob.set(new Uint8Array(bytes),head.length);
+        if(hex(await crypto.subtle.digest('SHA-1',blob))!==sha)bad.push(path+':hash');
+      }
+      return {ok:bad.length===0,bad,names,count:expected.files.length};
+    }""",expected)
+    assert result['ok'],result
+    # Fetch the live app module through the controller and verify it is from
+    # the same release as the manifest (not merely a cached status message).
+    actual=page.evaluate("""async()=>{
+      const r=await fetch('/app.js');const a=await r.arrayBuffer();
+      const h=new TextEncoder().encode('blob '+a.byteLength+'\\0'),b=new Uint8Array(h.length+a.byteLength);
+      b.set(h);b.set(new Uint8Array(a),h.length);
+      return [...new Uint8Array(await crypto.subtle.digest('SHA-1',b))].map(x=>x.toString(16).padStart(2,'0')).join('');
+    }""")
+    assert actual==dict(expected['files'])['app.js'],(version,actual)
+    ready(page,version)
+    print(f'PASS controller {version}, {result["count"]} cached resource hashes and app.js')
+
+def switch_release(context,page,release,directory,version,url,old_version):
+    # Keep an additional controlled tab alive to verify no forced activation.
+    old_dir=release['directory']
+    other=context.new_page();other.goto(url)
+    ready(other,old_version)
     release['directory']=directory
     page.evaluate('navigator.serviceWorker.getRegistration().then(r=>r.update())')
     page.wait_for_function('navigator.serviceWorker.getRegistration().then(r=>!!r.waiting)',timeout=30000)
-    worker=next(w for w in reversed(context.service_workers) if w.evaluate('self.ASTRA_PRECACHE?.version')==version)
+    assert_release_waiting=other.evaluate('navigator.serviceWorker.getRegistration().then(r=>!!r.waiting)')
+    assert assert_release_waiting
+    assert controller_status(other)['version']==old_version
     page.close()
-    assert worker.evaluate("""async()=>{const end=Date.now()+20000;while(Date.now()<end){if(!self.registration.waiting&&self.registration.active?.state==='activated')return true;await new Promise(r=>setTimeout(r,50));}return false;}""")
-    page=context.new_page();page.goto(url);ready(page,version)
-    return page
+    assert other.evaluate('navigator.serviceWorker.getRegistration().then(r=>!!r.waiting)')
+    assert controller_status(other)['version']==old_version
+    other.close()
+    # Do not treat a registration-wide state observed by a waiting worker as
+    # proof that the new worker controls a document. A real navigation may
+    # cross the activation boundary; verify the controller before a reload.
+    page=context.new_page()
+    first=page.goto(url)
+    try:
+        page.wait_for_function("""async () => {
+          const r=await navigator.serviceWorker.getRegistration();
+          return !!navigator.serviceWorker.controller&&!!r?.active&&!r.waiting&&r.active.state==='activated';
+        }""",timeout=30000)
+        before=controller_status(page)
+        print('First navigation',version,'HTTP',first.status,'controller',before)
+        # Reload after the activated controller takes over, as required by the
+        # existing Companion update contract. The target version is mandatory.
+        page.reload()
+        assert_release(page,directory,version)
+        return page
+    except Exception:
+        try:
+            diag=page.evaluate("""async()=>({url:location.href,body:document.body?.innerText?.slice(0,1800),controller:navigator.serviceWorker.controller?.scriptURL,registration:(await navigator.serviceWorker.getRegistration())?.active?.state,caches:await caches.keys()})""")
+            (OUT/f'ygg-transition-{version}.json').write_text(json.dumps(diag,ensure_ascii=False,indent=2))
+            page.screenshot(path=str(OUT/f'ygg-transition-{version}.png'))
+            print('Release transition diagnostic:',diag)
+        except Exception as diagnostic_error:
+            print('Could not collect transition diagnostic:',diagnostic_error)
+        raise
+
 def transition(browser,url,release,previous):
     release['directory']=previous
     context=browser.new_context();page=context.new_page();page.goto(url);ready(page,'2.3.0')
+    assert_release(page,previous,'2.3.0')
     page.locator('.companion-card button').first.click()
+    page.locator('#theme-select').select_option('dark')
     snapshot=page.evaluate("localStorage.getItem('astra.companion.v1')")
-    page=switch_release(context,page,release,ROOT,'2.4.0',url)
+    preferences=page.evaluate("localStorage.getItem('astra.preferences.v1')")
+    page=switch_release(context,page,release,ROOT,'2.4.0',url,'2.3.0')
     expect(page.locator('.ygg-controls')).to_be_visible()
     mode(page,'constellation')
     assert page.evaluate("localStorage.getItem('astra.companion.v1')")==snapshot
-    page=switch_release(context,page,release,previous,'2.3.0',url)
+    assert page.evaluate("localStorage.getItem('astra.preferences.v1')")==preferences
+    context.set_offline(True);page.reload();ready(page,'2.4.0')
+    expect(page.locator('.tree-section')).to_have_attribute('data-ygg-view','constellation')
+    context.set_offline(False)
+    page=switch_release(context,page,release,previous,'2.3.0',url,'2.4.0')
     expect(page.locator('.ygg-controls')).to_have_count(0)
     assert page.evaluate("localStorage.getItem('astra.companion.v1')")==snapshot
+    assert page.evaluate("localStorage.getItem('astra.preferences.v1')")==preferences
     context.close()
     release['directory']=ROOT
     print('PASS real v2.3.0 to v2.4.0 update and rollback')

@@ -15,3 +15,7 @@ Rolling back to v2.2.0 uses a [replacement service worker](DEPLOYMENT.md#pwa-이
 `npm run build` records Git blob SHA-1 identifiers for every runtime resource. The worker verifies the response bytes before populating an origin-scoped, release-specific cache. These hashes detect inconsistent deployment files. Publisher authentication relies on HTTPS and the site's deployment controls.
 
 Use **Repair offline content** while online to restore missing resources for the current release. Repair verifies the missing files before adding them and leaves local favorites and journey settings intact. If the site has already switched releases, install the new release through the update flow.
+
+## Living Yggdrasil release transition
+
+The optional graphics module remains part of the verified app shell. ASTRA_STATUS now reports the release cache identity and missing paths; status requests are tied to the controller that sent them and refreshed on controller changes, readiness, page restore and visibility. The real archived-release test checks that the last old tab retains its old controller, then checks the new document after activation and reload, hashes all cached resources, checks the served app module, verifies offline mode and preserves Companion/theme settings in both directions. No forced skipWaiting is introduced. CI failure diagnostics are written to test-results.

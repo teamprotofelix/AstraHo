@@ -21,21 +21,23 @@ export function initPwa(doc,win,t){
  if(!sw){status.textContent=t('오프라인 콘텐츠 준비되지 않음');return;}
  function request(type,timeoutMs){
   return new Promise((resolve,reject)=>{
-   if(!sw.controller){reject(new Error('No active service worker'));return;}
+   const controller=sw.controller;
+   if(!controller){reject(new Error('No active service worker'));return;}
    const channel=new MessageChannel();
    const timeout=win.setTimeout(()=>{channel.port1.close();reject(new Error('Service worker timeout'));},timeoutMs);
-   channel.port1.onmessage=e=>{win.clearTimeout(timeout);channel.port1.close();resolve(e.data);};
-   sw.controller.postMessage({type},[channel.port2]);
+   channel.port1.onmessage=e=>{win.clearTimeout(timeout);channel.port1.close();if(sw.controller!==controller){reject(new Error('Service worker changed'));return;}resolve(e.data);};
+   try{controller.postMessage({type},[channel.port2]);}catch(error){win.clearTimeout(timeout);channel.port1.close();reject(error);}
   });
  }
  let statusRequest=0;
  async function ready(){
   const id=++statusRequest;
-  repair.hidden=!sw.controller;
+  const controller=sw.controller;
+  repair.hidden=!controller;
   try{
    const data=await request('ASTRA_STATUS',3000);
-   if(id===statusRequest)status.textContent=data?.ready===true?t('오프라인 콘텐츠 준비 완료')+' · v'+data.version:t('오프라인 콘텐츠 준비되지 않음');
-  }catch{if(id===statusRequest)status.textContent=t('오프라인 콘텐츠 준비되지 않음');}
+   if(id===statusRequest&&sw.controller===controller){status.textContent=data?.ready===true?t('오프라인 콘텐츠 준비 완료')+' · v'+data.version:t('오프라인 콘텐츠 준비되지 않음');status.dataset.release=data?.ready===true?String(data.version):'';}
+  }catch{if(id===statusRequest&&sw.controller===controller){status.textContent=t('오프라인 콘텐츠 준비되지 않음');status.dataset.release='';}}
  }
  repair.addEventListener('click',async()=>{
   repair.disabled=true;
@@ -45,7 +47,10 @@ export function initPwa(doc,win,t){
   }catch{feedback.textContent=t('오프라인 콘텐츠를 복구할 수 없습니다.');}
   finally{repair.disabled=false;await ready();}
  });
- sw.addEventListener('controllerchange',ready);
+ sw.addEventListener('controllerchange',()=>{status.dataset.release='';status.textContent=t('오프라인 준비 확인 중');ready();});
+ sw.ready.then(()=>ready()).catch(()=>{});
+ win.addEventListener('pageshow',ready);
+ doc.addEventListener('visibilitychange',()=>{if(!doc.hidden)ready();});
  sw.register('/sw.js',{scope:'/',updateViaCache:'none'}).then(reg=>{
   const notice=()=>{if(reg.waiting&&sw.controller)update.textContent=t('새 버전이 준비되었습니다. ASTRA의 모든 탭과 앱을 닫은 후 다시 실행하세요.');};
   notice();reg.addEventListener('updatefound',()=>{reg.installing?.addEventListener('statechange',notice);});
