@@ -117,7 +117,7 @@ self.ASTRA_PRECACHE = {
     ],
     [
       "src/components/world-tree.js",
-      "93bed3adcf118cec3c35106a925dd314e394f79e"
+      "d31c0b5633a7ae01af8bda6a48d778626ca71841"
     ],
     [
       "src/components/yggdrasil.js",
