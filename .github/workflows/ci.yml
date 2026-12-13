@@ -190,3 +190,60 @@ jobs:
         with:
           name: mobile-hero-asset
           path: test-results/mobile-hero/
+
+  akashic-quality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: python tools/akashic_quality.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: akashic-quality
+          path: test-results/akashic-quality/
+  akashic-lighthouse:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Compare actual v2.6 and candidate mobile medians
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/astra-v26 test-results/akashic-lighthouse
+          git archive 6bb618c5e248d37f39accc254f4e6c14cc06b524 | tar -x -C /tmp/astra-v26
+          python3 -m http.server 8786 --bind 127.0.0.1 --directory /tmp/astra-v26 >/tmp/akashic-v26.log 2>&1 &
+          python3 -m http.server 8787 --bind 127.0.0.1 >/tmp/akashic-v27.log 2>&1 &
+          export CHROME_PATH="$(command -v google-chrome || command -v chromium)"
+          for run in 1 2 3; do
+            for version in 26 27; do
+              port=$((8760+version))
+              npx --yes lighthouse@12.8.2 "http://127.0.0.1:${port}/" --quiet --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="test-results/akashic-lighthouse/lighthouse-${version}-${run}.json"
+            done
+          done
+          python3 - <<'PY'
+          import json,statistics
+          from pathlib import Path
+          root=Path('test-results/akashic-lighthouse')
+          medians={}
+          for version in (26,27):
+              runs=[json.loads((root/f'lighthouse-{version}-{i}.json').read_text()) for i in (1,2,3)]
+              medians[version]={k:round(statistics.median(r['categories'][k]['score'] for r in runs)*100) for k in runs[0]['categories']}
+          print('AKASHIC_LIGHTHOUSE_MEDIANS',json.dumps(medians))
+          (root/'medians.json').write_text(json.dumps(medians,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: akashic-lighthouse
+          path: test-results/akashic-lighthouse/
