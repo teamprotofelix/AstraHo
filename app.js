@@ -27,6 +27,7 @@ if(atlasSection){
  let pending,observer;
  const loadAtlas=()=>{observer?.disconnect();return pending??=(import('./src/components/world-atlas.js').then(({initWorldAtlas})=>initWorldAtlas(document,window,localized)).catch(error=>{console.warn('Optional World Atlas unavailable',error);atlasSection.dataset.failed='true';}));};
  const open=()=>{if(location.hash==='#world-atlas')loadAtlas();};
+ document.addEventListener('astra:family-atlas',async e=>{const atlas=await loadAtlas();atlas?.openWorld(e.detail.id);});
  window.addEventListener('hashchange',open);
  for(const a of document.querySelectorAll('a[href="#world-atlas"]'))a.addEventListener('click',loadAtlas);
  const go=document.createElement('button');go.type='button';go.className='companion-button';go.textContent=({ko:'세계관 지도에서 보기',en:'Explore in World Atlas',ja:'世界地図で探索'})[lang]??'World Atlas';
@@ -35,4 +36,17 @@ if(atlasSection){
  if(location.hash==='#world-atlas')loadAtlas();
  else if('IntersectionObserver' in window){observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))loadAtlas();},{rootMargin:'240px'});observer.observe(atlasSection);}
  else loadAtlas();
+}
+
+// Family is isolated from the core portal and loaded only on demand.
+const familySection=document.getElementById('family-of-stars');
+if(familySection){
+ let pending,observer;
+ const load=()=>{observer?.disconnect();return pending??=(import('./src/components/family-of-stars.js').then(({initFamily})=>initFamily(document,window,localized)).catch(error=>{familySection.dataset.failed='true';console.warn('Optional Family unavailable',error);}));};
+ for(const a of document.querySelectorAll('a[href="#family-of-stars"]'))a.addEventListener('click',load);
+ window.addEventListener('hashchange',()=>{if(location.hash==='#family-of-stars')load();});
+ document.addEventListener('astra:atlas-family',async e=>{const family=await load();family?.openWorld(e.detail.id);});
+ if(location.hash==='#family-of-stars'||new URL(location.href).searchParams.has('family'))load();
+ else if('IntersectionObserver' in window){observer=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))load();},{rootMargin:'240px'});observer.observe(familySection);}
+ else load();
 }

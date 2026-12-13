@@ -7,6 +7,8 @@
   <meta name="color-scheme" content="light dark">
   <meta name="description" content="一つの世界樹、六つの宇宙。六つの独立した世界へつながるASTRAポータル。">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; form-action 'none'; frame-src 'none'">
+  <link rel="preload" as="image" type="image/webp" href="../assets/world-tree-mobile.webp" media="(max-width: 600px)" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" href="../assets/world-tree.webp" media="(min-width: 601px)" fetchpriority="high">
   <script src="../src/core/theme-bootstrap.js"></script>
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta property="og:type" content="website">
@@ -25,12 +27,11 @@
   <link rel="alternate" hreflang="x-default" href="https://astra.moip.ai.kr/">
   <link rel="apple-touch-icon" href="../assets/icons/astra-apple-180.png">
   <link rel="manifest" href="../site.webmanifest">
-  <link rel="preload" as="image" type="image/webp" href="../assets/world-tree-mobile.webp" media="(max-width: 600px)" fetchpriority="high">
-  <link rel="preload" as="image" type="image/webp" href="../assets/world-tree.webp" media="(min-width: 601px)" fetchpriority="high">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../src/components/world-atlas.css">
   <script type="module" src="../app.js"></script>
   <title>ASTRA — 世界樹・六つの世界への門</title>
+  <link rel="stylesheet" href="../src/components/family-of-stars.css">
 </head>
 <body id="top">
   <a class="skip-link" href="#worlds">六つの世界へスキップ</a>
@@ -42,7 +43,7 @@
     </a>
     <button class="menu-toggle" type="button" aria-controls="celestial-nav" aria-expanded="false" hidden>メニュー</button>
     <nav class="nav" id="celestial-nav" aria-label="ページ内ナビゲーション">
-      <a href="#top">ホーム</a><a href="#tree">世界樹</a><a href="#world-atlas">世界地図</a><a class="nav__highlight" href="#worlds">世界探索</a><a href="#about">ASTRAについて</a>
+      <a href="#top">ホーム</a><a href="#tree">世界樹</a><a href="#world-atlas">世界地図</a><a href="#family-of-stars">星の家族</a><a class="nav__highlight" href="#worlds">世界探索</a><a href="#about">ASTRAについて</a>
       <div class="settings">
         <div class="language-links" aria-label="言語選択"><a href="/" hreflang="ko" lang="ko" data-language="ko">한국어</a><a href="/en/" hreflang="en" lang="en" data-language="en">English</a><a href="/ja/" hreflang="ja" lang="ja" data-language="ja" aria-current="page">日本語</a></div>
         <label class="theme-control" hidden>テーマ選択 <select id="theme-select"><option value="light">☀ ライト</option><option value="dark">☾ ダーク</option><option value="system">▣ システム</option></select><span id="resolved-theme" aria-live="polite"></span></label>
@@ -66,7 +67,7 @@
       <div class="tree-aura" aria-hidden="true"></div>
       <div class="ygg-controls-slot"></div>
       <div class="tree-stage">
-        <picture><source media="(max-width: 600px)" srcset="../assets/world-tree-mobile.webp"><img class="tree-image" src="../assets/world-tree.webp" width="1254" height="1254" alt="金色と青に輝く壮大な世界樹。星座の輪と銀河の渦を思わせる根を持つ。" decoding="async" fetchpriority="high"></picture>
+        <picture><source media="(max-width: 600px)" srcset="../assets/world-tree-mobile.webp"><img class="tree-image" src="../assets/world-tree.webp" width="1254" height="1254" alt="金色と青に輝く壮大な世界樹。星座の輪と銀河の渦を思わせる根を持つ。" decoding="sync" fetchpriority="high"></picture>
         <span class="tree-ring tree-ring--one" aria-hidden="true"></span>
         <span class="tree-ring tree-ring--two" aria-hidden="true"></span>
         <a class="orb orb--marie" data-realm="marie" href="https://marie.moip.ai.kr/" target="_blank" rel="noopener noreferrer" aria-label="01 Marie World、マリーと過ごす小さな宇宙（新しいタブ）">
@@ -148,6 +149,12 @@
           <span class="realm-card__body"><span class="realm-card__theme">星空と休息</span><span class="realm-card__name">The Observatory</span><span class="realm-card__ko">星明かりの展望台レストラン</span><span class="realm-card__desc">果てしない宇宙を眺めながら休む場所。美しい星明かりが待っています。</span><span class="realm-card__cta">世界へ入る <span aria-hidden="true">↗</span></span></span>
         </a>
       </div>
+    </section>
+    <section class="family-section" id="family-of-stars" aria-labelledby="family-title">
+      <p class="family-kicker">THE FAMILY OF STARS · IDENTITY · CONNECTION · GROWTH · MEMORY</p>
+      <h2 id="family-title" tabindex="-1">星の家族</h2>
+      <p>世界の境界を越えて、私たちはつながっています。</p>
+      <div class="family-fallback"><h3>公開資料で確認された人物</h3><ul><li>マリー · SIMULATION — 公開艦橋のマリーは計器の点検、巡回、観測、お茶の準備を行う。</li></ul><a href="#worlds">公式世界一覧</a></div>
     </section>
     <section id="about" class="epilogue" aria-label="ASTRAについて">
       <span class="epilogue__star" aria-hidden="true">✦</span>

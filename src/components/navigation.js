@@ -11,6 +11,6 @@ export function initNavigation(doc,win){
  function active(id){for(const a of anchors){if(a.hash==='#'+id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');}}
  for(const a of anchors)a.addEventListener('click',()=>{active(a.hash.slice(1));if(mq.matches){set(false);button.focus();}});
  active(win.location.hash.slice(1)||'top');
- if('IntersectionObserver' in win){const observer=new win.IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting)active(e.target.id);},{rootMargin:'-20% 0px -55% 0px'});for(const id of ['tree','world-atlas','worlds','my-universe','about']){const el=doc.getElementById(id);if(el)observer.observe(el);}win.addEventListener('scroll',()=>{if(win.scrollY<40)active('top');},{passive:true});}
+ if('IntersectionObserver' in win){const observer=new win.IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting)active(e.target.id);},{rootMargin:'-20% 0px -55% 0px'});for(const id of ['tree','world-atlas','worlds','family-of-stars','my-universe','about']){const el=doc.getElementById(id);if(el)observer.observe(el);}win.addEventListener('scroll',()=>{if(win.scrollY<40)active('top');},{passive:true});}
  for(const a of nav.querySelectorAll('[data-language]'))a.addEventListener('click',()=>{const url=new URL(a.href);const id=doc.querySelector('.tree-section')?.dataset.active;if(id)url.searchParams.set('world',id);else url.searchParams.delete('world');url.hash=win.location.hash;a.href=url.href;});
 }

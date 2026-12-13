@@ -6,7 +6,7 @@ export function initYggdrasil(doc,win,worlds,t){
  const orbs=[...stage.querySelectorAll('.orb[data-realm]')],ids=worlds.map(w=>w.id);
  if(orbs.length!==ids.length||ids.some(id=>!orbs.some(o=>o.dataset.realm===id)))return;
  const store=createCompanionStore(()=>win.localStorage,ids);
- let unsupported=false,visible=false;
+ let unsupported=false,visible=false,painted=false;
  const make=(tag,cls)=>{const e=doc.createElement(tag);if(cls)e.className=cls;return e;};
  const svg=(tag,attrs)=>{const e=doc.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));return e;};
  const status=make('span');status.setAttribute('role','status');
@@ -25,7 +25,7 @@ export function initYggdrasil(doc,win,worlds,t){
  for(const [value,key] of [['auto','자동 효과'],['full','전체 효과'],['reduced','간소화 효과'],['off','정적 모드']]){const o=make('option');o.value=value;o.textContent=t(key);effects.append(o);}
  effects.addEventListener('change',()=>save({...prefs,effects:effects.value}));label.append(effects);controls.append(group,label,status);
  const center=make('span','ygg-center');center.textContent='ASTRA';center.setAttribute('aria-hidden','true');
- function activity(){section.dataset.yggRunning=String(visible&&!doc.hidden&&effectiveEffects(prefs.effects,motion.matches)==='full');}
+ function activity(){section.dataset.yggRunning=String(painted&&visible&&!doc.hidden&&effectiveEffects(prefs.effects,motion.matches)==='full');}
  function paint(){section.dataset.yggView=prefs.viewMode;section.dataset.yggEffects=effectiveEffects(prefs.effects,motion.matches);for(const [mode,b] of buttons)b.setAttribute('aria-pressed',String(mode===prefs.viewMode));effects.value=prefs.effects;const h=prefs.viewMode==='tree'?HEART:{x:50,y:50};heart.setAttribute('transform',`translate(${h.x} ${h.y})`);for(const w of worlds)for(const p of paths.get(w.id))p.setAttribute('d',branchPath(w,prefs.viewMode,worlds.length));activity();}
  function save(next){prefs=normalize(next);status.textContent='';try{if(unsupported)throw Error('Unsupported version');win.localStorage.setItem(KEY,JSON.stringify(prefs));}catch{status.textContent=t('저장소를 사용할 수 없거나 저장에 실패했습니다.');}paint();}
  function describe(orb){const s=orb.querySelector('.ygg-orb-state');if(s)s.textContent=[orb.dataset.selected==='true'?t('선택한 세계'):'',orb.dataset.favorite==='true'?t('즐겨찾기'):''].filter(Boolean).join(' · ');}
@@ -39,4 +39,8 @@ export function initYggdrasil(doc,win,worlds,t){
  doc.addEventListener('visibilitychange',activity);if(motion.addEventListener)motion.addEventListener('change',paint);else motion.addListener?.(paint);
  if('IntersectionObserver' in win)new win.IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting);activity();}).observe(stage);
  paint();resonance();favorites();
+ const firstImage=stage.querySelector('.tree-image');
+ // Wait for the critical artwork, then allow animation only after a paint.
+ const startMotion=()=>win.requestAnimationFrame(()=>win.requestAnimationFrame(()=>{painted=true;activity();}));
+ if(firstImage?.decode)firstImage.decode().then(startMotion,startMotion);else startMotion();
 }

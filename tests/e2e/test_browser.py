@@ -12,6 +12,10 @@ out=ROOT/'test-results';out.mkdir(exist_ok=True)
 release_overrides={}
 
 class ReleaseHandler(SimpleHTTPRequestHandler):
+    def end_headers(self):
+        # Reproduce a realistic fresh HTTP-cache entry for the old stylesheet.
+        if self.path.split('?',1)[0]=='/styles.css':self.send_header('Cache-Control','public, max-age=3600')
+        super().end_headers()
     def do_GET(self):
         path=self.path.split('?',1)[0]
         override=release_overrides.get(path)
@@ -258,7 +262,7 @@ try:
         next_css=original_css+b'\n/* update test */\n'
         precache=(ROOT/'precache.js').read_text()
         manifest=json.loads(precache.split(' = ',1)[1].strip().removesuffix(';'))
-        manifest['version']='2.5.1'
+        manifest['version']='2.6.1'
         for entry in manifest['files']:
             if entry[0]=='styles.css':
                 entry[1]=hashlib.sha1(b'blob '+str(len(next_css)).encode()+b'\0'+next_css).hexdigest()
@@ -274,7 +278,7 @@ try:
         page.goto(url)
         wait_for_worker(page,'navigator.serviceWorker.getRegistration().then(reg => !!reg?.active && !reg.waiting)')
         page.reload()
-        expect(page.get_by_text('오프라인 콘텐츠 준비 완료 · v2.5.1')).to_be_visible(timeout=30000)
+        expect(page.get_by_text('오프라인 콘텐츠 준비 완료 · v2.6.1')).to_be_visible(timeout=30000)
         assert page.evaluate("fetch('/styles.css').then(r=>r.text()).then(css=>css.includes('update test'))")
 
         # A partially published rollback must never replace the active release.
@@ -289,7 +293,12 @@ try:
             if(worker.state==='redundant'||worker.state==='installed')resolve(worker.state==='redundant');
           }));
         }""")
-        expect(page.get_by_text('오프라인 콘텐츠 준비 완료 · v2.5.1')).to_be_visible()
+        expect(page.get_by_text('오프라인 콘텐츠 준비 완료 · v2.6.1')).to_be_visible()
+        assert page.evaluate("fetch('/styles.css').then(r=>r.text()).then(css=>css.includes('update test'))")
+        # A rejected candidate must not leave a partial cache or replace the active worker.
+        assert page.evaluate("(async()=>{const names=(await caches.keys()).filter(k=>k.startsWith('astra-companion:'));return names.length===1})()")
+        assert page.evaluate('navigator.serviceWorker.getRegistration().then(r=>!r.waiting&&!r.installing)')
+        print('PASS partial rollback rejected despite fresh HTTP cache; active release and cache intact')
         release_overrides.clear()
         page.evaluate('navigator.serviceWorker.ready.then(reg => reg.update())')
         wait_for_worker(page,'navigator.serviceWorker.getRegistration().then(reg => !!reg?.waiting)')
@@ -298,7 +307,7 @@ try:
         page.goto(url)
         wait_for_worker(page,'navigator.serviceWorker.getRegistration().then(reg => !!reg?.active && !reg.waiting)')
         page.reload()
-        expect(page.get_by_text('오프라인 콘텐츠 준비 완료 · v2.5.0')).to_be_visible(timeout=30000)
+        expect(page.get_by_text('오프라인 콘텐츠 준비 완료 · v2.6.0')).to_be_visible(timeout=30000)
         assert page.evaluate("fetch('/styles.css').then(r=>r.text()).then(css=>!css.includes('update test'))")
         context.close()
         print('PASS Companion installable manifest, cache repair, two tabs, update and rollback')

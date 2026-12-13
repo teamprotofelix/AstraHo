@@ -21,6 +21,7 @@ export function initCompanion(doc,win,worlds,t){
  art.height=941;
  art.alt='';
  art.loading='lazy';
+ art.fetchPriority='low';
  art.decoding='async';
  const map=make('a',t('세계수'),'companion-button');
  map.href='#tree';

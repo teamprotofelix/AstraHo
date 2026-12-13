@@ -7,6 +7,8 @@
   <meta name="color-scheme" content="light dark">
   <meta name="description" content="One World Tree, six universes. A portal to six independent worlds.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; form-action 'none'; frame-src 'none'">
+  <link rel="preload" as="image" type="image/webp" href="../assets/world-tree-mobile.webp" media="(max-width: 600px)" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" href="../assets/world-tree.webp" media="(min-width: 601px)" fetchpriority="high">
   <script src="../src/core/theme-bootstrap.js"></script>
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta property="og:type" content="website">
@@ -25,12 +27,11 @@
   <link rel="alternate" hreflang="x-default" href="https://astra.moip.ai.kr/">
   <link rel="apple-touch-icon" href="../assets/icons/astra-apple-180.png">
   <link rel="manifest" href="../site.webmanifest">
-  <link rel="preload" as="image" type="image/webp" href="../assets/world-tree-mobile.webp" media="(max-width: 600px)" fetchpriority="high">
-  <link rel="preload" as="image" type="image/webp" href="../assets/world-tree.webp" media="(min-width: 601px)" fetchpriority="high">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../src/components/world-atlas.css">
   <script type="module" src="../app.js"></script>
   <title>ASTRA — The World Tree · Gateway to Six Worlds</title>
+  <link rel="stylesheet" href="../src/components/family-of-stars.css">
 </head>
 <body id="top">
   <a class="skip-link" href="#worlds">Skip to the six worlds</a>
@@ -42,7 +43,7 @@
     </a>
     <button class="menu-toggle" type="button" aria-controls="celestial-nav" aria-expanded="false" hidden>Menu</button>
     <nav class="nav" id="celestial-nav" aria-label="Page navigation">
-      <a href="#top">Home</a><a href="#tree">World Tree</a><a href="#world-atlas">World Atlas</a><a class="nav__highlight" href="#worlds">Explore Worlds</a><a href="#about">About ASTRA</a>
+      <a href="#top">Home</a><a href="#tree">World Tree</a><a href="#world-atlas">World Atlas</a><a href="#family-of-stars">Family of Stars</a><a class="nav__highlight" href="#worlds">Explore Worlds</a><a href="#about">About ASTRA</a>
       <div class="settings">
         <div class="language-links" aria-label="Language"><a href="/" hreflang="ko" lang="ko" data-language="ko">한국어</a><a href="/en/" hreflang="en" lang="en" data-language="en" aria-current="page">English</a><a href="/ja/" hreflang="ja" lang="ja" data-language="ja">日本語</a></div>
         <label class="theme-control" hidden>Theme <select id="theme-select"><option value="light">☀ Light</option><option value="dark">☾ Dark</option><option value="system">▣ System</option></select><span id="resolved-theme" aria-live="polite"></span></label>
@@ -66,7 +67,7 @@
       <div class="tree-aura" aria-hidden="true"></div>
       <div class="ygg-controls-slot"></div>
       <div class="tree-stage">
-        <picture><source media="(max-width: 600px)" srcset="../assets/world-tree-mobile.webp"><img class="tree-image" src="../assets/world-tree.webp" width="1254" height="1254" alt="A majestic golden and blue World Tree with a constellation border and swirling galactic roots." decoding="async" fetchpriority="high"></picture>
+        <picture><source media="(max-width: 600px)" srcset="../assets/world-tree-mobile.webp"><img class="tree-image" src="../assets/world-tree.webp" width="1254" height="1254" alt="A majestic golden and blue World Tree with a constellation border and swirling galactic roots." decoding="sync" fetchpriority="high"></picture>
         <span class="tree-ring tree-ring--one" aria-hidden="true"></span>
         <span class="tree-ring tree-ring--two" aria-hidden="true"></span>
         <a class="orb orb--marie" data-realm="marie" href="https://marie.moip.ai.kr/" target="_blank" rel="noopener noreferrer" aria-label="01 Marie World, A little universe with Marie (new tab)">
@@ -148,6 +149,12 @@
           <span class="realm-card__body"><span class="realm-card__theme">STARGAZING &amp; REST</span><span class="realm-card__name">The Observatory</span><span class="realm-card__ko">Starlight observatory restaurant</span><span class="realm-card__desc">Rest while gazing at the endless cosmos. Beautiful starlight awaits.</span><span class="realm-card__cta">Enter world <span aria-hidden="true">↗</span></span></span>
         </a>
       </div>
+    </section>
+    <section class="family-section" id="family-of-stars" aria-labelledby="family-title">
+      <p class="family-kicker">THE FAMILY OF STARS · IDENTITY · CONNECTION · GROWTH · MEMORY</p>
+      <h2 id="family-title" tabindex="-1">Family of Stars</h2>
+      <p>Beyond worlds, we are connected.</p>
+      <div class="family-fallback"><h3>Publicly documented characters</h3><ul><li>Marie · SIMULATION — Marie performs console checks, patrols, observations and tea preparation in the public bridge experience.</li></ul><a href="#worlds">Official worlds</a></div>
     </section>
     <section id="about" class="epilogue" aria-label="About ASTRA">
       <span class="epilogue__star" aria-hidden="true">✦</span>

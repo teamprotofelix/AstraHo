@@ -15,7 +15,7 @@ def sample(browser,url,version,duration,workload='combined'):
     ctx=browser.new_context(viewport={'width':1440,'height':900},service_workers='block',color_scheme='dark')
     page=ctx.new_page();page.goto(url);expect(page.locator('.ygg-controls')).to_be_visible()
     atlas=page.locator('#world-atlas')
-    if version=='2.5.0':
+    if version!='2.4.0':
         atlas.scroll_into_view_if_needed();expect(atlas).to_have_attribute('data-ready','true')
     cdp=ctx.new_cdp_session(page);cdp.send('Performance.enable')
     samples=[];start=time.monotonic();cycles=0
@@ -29,7 +29,7 @@ def sample(browser,url,version,duration,workload='combined'):
     while time.monotonic()-start<duration:
         for i in (0,1):
             page.locator('.ygg-mode-group button').nth(i).click()
-        if version=='2.5.0':
+        if version!='2.4.0':
             for m in ('realm','portal','expedition'):
                 atlas.locator(f'[data-mode={m}]').click()
             field=atlas.locator('input[type=search]')
@@ -55,8 +55,8 @@ if __name__=='__main__':
         try:
             with sync_playwright() as p:
                 browser=p.chromium.launch()
-                results=[sample(browser,f'http://127.0.0.1:{old.server_port}/','2.4.0',a.duration),sample(browser,f'http://127.0.0.1:{new.server_port}/','2.5.0',a.duration)]
-                if a.soak:results.append(sample(browser,f'http://127.0.0.1:{new.server_port}/','2.5.0',a.soak,'keyboard'))
+                results=[sample(browser,f'http://127.0.0.1:{old.server_port}/','2.4.0',a.duration),sample(browser,f'http://127.0.0.1:{new.server_port}/','2.6.0',a.duration)]
+                if a.soak:results.append(sample(browser,f'http://127.0.0.1:{new.server_port}/','2.6.0',a.soak,'keyboard'))
                 browser.close()
             (OUT/'memory-comparison.json').write_text(json.dumps(results,indent=2))
         finally:old.shutdown();new.shutdown();old.server_close();new.server_close()

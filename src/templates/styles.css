@@ -209,3 +209,33 @@ html{scroll-padding-top:calc(var(--header-height-actual,var(--header-height)) + 
  .orb{filter:drop-shadow(0 0 6px var(--glow))}
  .orb:hover,.orb:focus-visible{filter:drop-shadow(0 0 10px var(--glow))}
 }
+
+/* The world tree stays static until its first image has painted. This also
+   avoids work for no-JS visitors, hidden sections and offscreen decoration. */
+.tree-section:not([data-ygg-running="true"]) .orb img,
+.tree-section:not([data-ygg-running="true"]) .orb::before,
+.tree-section:not([data-ygg-running="true"]) .ygg-flow,
+.tree-section:not([data-ygg-running="true"]) .ygg-root-flow,
+.tree-section:not([data-ygg-running="true"]) .ygg-heart-ring,
+.tree-section:not([data-ygg-running="true"]) .tree-ring,
+.tree-section:not([data-ygg-running="true"]) .scroll-to-gallery span{animation-play-state:paused}
+/* The large below-fold sanctuary and archive artwork are not required for
+   first paint. Content remains in the DOM and accessible with JS disabled. */
+@supports(content-visibility:auto){
+ .family-section,.atlas-section,.realms,.companion-section,.epilogue{content-visibility:auto;contain-intrinsic-size:auto 500px}
+ .family-section:target,.atlas-section:target,.realms:target,.companion-section:target,.epilogue:target{content-visibility:visible}
+}
+
+/* Mobile derivative contains the exact radial alpha fade. Avoid a second
+   full-image mask and replace expensive per-fruit filter layers with halo shadows. */
+@media(max-width:600px){
+ .tree-image{mask-image:none}
+ .orb,.orb:hover,.orb:focus-visible{filter:none}
+ .orb::before{box-shadow:0 0 12px var(--glow),inset 0 0 12px rgba(219,207,195,.10)}
+ .orb:hover::before,.orb:focus-visible::before{box-shadow:0 0 18px var(--glow),inset 0 0 10px rgba(219,207,195,.15)}
+ .portal-detail,.realm-card__number{backdrop-filter:none}
+}
+@supports(content-visibility:auto){
+ .companion{content-visibility:auto;contain-intrinsic-size:auto 650px}
+ .companion:target,.companion:focus-within,.family-section:focus-within,.atlas-section:focus-within,.realms:focus-within{content-visibility:visible}
+}

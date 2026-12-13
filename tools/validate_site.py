@@ -64,7 +64,10 @@ def run():
         with Image.open(ROOT/a['src']) as im: im.verify()
     with Image.open(ROOT/'assets/world-tree-mobile.webp') as im:
         assert im.format=='WEBP' and im.size==(768,768)
+        assert im.mode=='RGBA', 'Mobile baked mask must have alpha'
         im.verify()
+    with Image.open(ROOT/'assets/world-tree-mobile.webp') as im:
+        assert im.getpixel((0,0))[3]==0 and im.getpixel((384,384))[3]==255
     assert (ROOT/'assets/world-tree-mobile.webp').stat().st_size < (ROOT/'assets/world-tree.webp').stat().st_size * 0.4
     assert any(t=='source' and a.get('srcset')=='assets/world-tree-mobile.webp' and a.get('media')=='(max-width: 600px)' for t,a in p.tags)
     for w in worlds:
