@@ -7,14 +7,14 @@
 - 완료 기준: 데이터 단일화 및 6개 화면 회귀
 - 위험: 기존 디자인 퇴행
 
-## v2.2.0 — Celestial Interface
+## v2.2.0 — Celestial Interface (Draft; verification pending)
 - 목표·범위: 테마·다국어·UI/UX
 - 선행: v2.1.0
 - 기술: CSS 변수 및 i18n 카탈로그
 - 완료 기준: 번역 및 접근성 회귀
 - 위험: 테마 대비
 
-## v2.3.0 — ASTRA Companion
+## v2.3.0 — ASTRA Companion (next)
 - 목표·범위: PWA·개인화
 - 선행: v2.2.0
 - 기술: 서비스워커·로컬 저장

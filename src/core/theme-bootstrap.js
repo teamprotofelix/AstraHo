@@ -1,0 +1,2 @@
+/* Initial palette before stylesheet; no inline script, no network. */
+(()=>{let mode='system';try{const p=JSON.parse(localStorage.getItem('astra.preferences.v1'));if(p?.version===1&&['light','dark','system'].includes(p.theme))mode=p.theme;}catch{}const theme=mode==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):mode;document.documentElement.dataset.theme=theme;document.querySelector('meta[name="theme-color"]').content=theme==='dark'?'#050915':'#f7f8fc';})();

@@ -31,6 +31,13 @@ class Page(HTMLParser):
     def handle_starttag(self,tag,attrs): self.tags.append((tag,dict(attrs)))
 def run():
     worlds=load('data/worlds.json'); check_catalog(worlds)
+    translations={lang:load('i18n/'+lang+'.json') for lang in ('ko','en','ja')}
+    for lang,dictionary in translations.items():
+        Draft202012Validator(load('schemas/i18n.schema.json')).validate(dictionary)
+        assert dictionary.keys()==translations['ko'].keys(), lang
+    for w in worlds:
+        for field in ('localizedName','category','description','previewDescription','shortName','accessibilityLabel','cardLabel'):
+            assert w[field] in translations['ko'], (w['id'],field)
     if '--catalog-only' in sys.argv: return
     fixture=load('tests/fixtures/visual-v2.json')
     expected={w['id']:w['url'] for w in worlds}
@@ -48,6 +55,7 @@ def run():
     for a in links:
         href=a['href']
         if href.startswith('#'): assert href[1:] in ids, href
+        elif a.get('data-language'): assert href in ('/','/en/','/ja/') and a.get('hreflang')==a['data-language']
         else: assert href.startswith('https://') and a.get('target')=='_blank' and {'noopener','noreferrer'}<=set(a.get('rel','').split()), href
     assert len(images)==2+2*len(worlds) and len(images)>=fixture['imageCount']
     assert len({a['src'] for a in images})==len(images)
@@ -55,7 +63,11 @@ def run():
         assert 'alt' in a and a['src'].startswith('assets/')
         with Image.open(ROOT/a['src']) as im: im.verify()
     scripts=[a for t,a in p.tags if t=='script']
-    assert scripts==[{'type':'module','src':'app.js'}]
+    assert scripts==[{'src':'src/core/theme-bootstrap.js'},{'type':'module','src':'app.js'}]
+    for lang in ('en','ja'):
+        page=Page();page.feed((ROOT/lang/'index.html').read_text(encoding='utf-8'))
+        assert any(t=='html' and a.get('lang')==lang for t,a in page.tags)
+        for a in [a for t,a in page.tags if t=='a' and 'orb' in a.get('class','').split()]: assert expected[a['data-realm']]==a['href']
     assert (ROOT/'app.js').exists()
     css=(ROOT/'styles.css').read_text(encoding='utf-8')
     assert 'prefers-reduced-motion:reduce' in css

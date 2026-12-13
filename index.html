@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#050915">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="light dark">
+  <script src="src/core/theme-bootstrap.js"></script>
   <meta name="description" content="하나의 세계수, 여섯 개의 우주. 마리 월드, 아스트라호 월드, 스쿨드 랩, 아스트라호 오리진, 세레나의 서재, 별빛 전망대로 이어지는 ASTRA 포털.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; frame-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
-  <meta property="og:site_name" content="ASTRA · The World Tree">
+  <meta property="og:site_name" content="ASTRA — The Living World Ecosystem">
   <meta property="og:title" content="ASTRA — 하나의 세계수, 여섯 개의 우주">
   <meta property="og:description" content="세계수의 빛나는 열매를 따라 여섯 세계로 여행하세요.">
   <meta property="og:image" content="https://astra.moip.ai.kr/assets/og-cover.jpg">
@@ -18,6 +19,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="canonical" href="https://astra.moip.ai.kr/">
+  <link rel="alternate" hreflang="ko" href="https://astra.moip.ai.kr/">
+  <link rel="alternate" hreflang="en" href="https://astra.moip.ai.kr/en/">
+  <link rel="alternate" hreflang="ja" href="https://astra.moip.ai.kr/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://astra.moip.ai.kr/">
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" as="image" type="image/webp" href="assets/world-tree.webp" fetchpriority="high">
   <link rel="stylesheet" href="styles.css">
@@ -30,11 +35,16 @@
   <header class="site-header">
     <a class="brand" href="#top" aria-label="아스트라 세계수 처음으로">
       <img src="assets/original-emblem.webp" alt="" width="56" height="56">
-      <span class="brand__word">ASTRA<span>THE WORLD TREE</span></span>
+      <span class="brand__word">ASTRA<span>LIVING WORLDS</span></span>
     </a>
-    <nav class="nav" aria-label="페이지 이동">
-      <a href="#tree">세계수 <span class="nav-en">THE TREE</span></a>
-      <a class="nav__highlight" href="#worlds">여섯 세계 탐험 <span aria-hidden="true">↗</span></a>
+    <button class="menu-toggle" type="button" aria-controls="celestial-nav" aria-expanded="false" hidden>메뉴</button>
+    <nav class="nav" id="celestial-nav" aria-label="페이지 이동">
+      <a href="#top">홈</a><a href="#tree">세계수</a><a class="nav__highlight" href="#worlds">세계 탐험</a><a href="#about">프로젝트 소개</a>
+      <div class="settings">
+        <div class="language-links" aria-label="언어 선택"><a href="/" hreflang="ko" lang="ko" data-language="ko" aria-current="page">한국어</a><a href="/en/" hreflang="en" lang="en" data-language="en">English</a><a href="/ja/" hreflang="ja" lang="ja" data-language="ja">日本語</a></div>
+        <label class="theme-control" hidden>테마 선택 <select id="theme-select"><option value="light">☀ 라이트</option><option value="dark">☾ 다크</option><option value="system">▣ 시스템</option></select><span id="resolved-theme" aria-live="polite"></span></label>
+        <a href="https://github.com/teamprotofelix/AstraHo" target="_blank" rel="noopener noreferrer" aria-label="GitHub (새 탭)">GitHub ↗</a>
+      </div>
     </nav>
   </header>
 
@@ -128,10 +138,12 @@
         </a>
       </div>
     </section>
-    <section class="epilogue" aria-label="끝맺는 문구">
+    <section id="about" class="epilogue" aria-label="끝맺는 문구">
       <span class="epilogue__star" aria-hidden="true">✦</span>
-      <p>THE CONSTELLATION CONTINUES</p>
+      <p>ASTRA — The Living World Ecosystem</p>
       <h2>모든 길은 세계수에서 만나고,<br><em>모든 이야기는 별이 됩니다.</em></h2>
+      <p class="about-copy">하나의 세계수에서 세계, 이야기, 지식과 기억이 이어집니다.</p>
+      <p>One Tree. Infinite Worlds. Eternal Memories.</p>
       <a href="#top">세계수로 돌아가기 <span aria-hidden="true">↑</span></a>
     </section>
   </main>

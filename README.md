@@ -1,12 +1,29 @@
 <div align="center">
   <img src="assets/og-cover.jpg" alt="ASTRA World Tree" width="900">
-  <h1>ASTRA · The Living World Tree</h1>
+  <h1>ASTRA — The Living World Ecosystem</h1>
   <p><strong>One Tree. Infinite Worlds. Eternal Memories.</strong></p>
   <p>하나의 세계수. 무한한 세계. 영원한 기억.</p>
   <p><a href="https://astra.moip.ai.kr/">공식 포털 · Explore the Worlds</a></p>
-  <p>v2.1.0 · Vanilla JavaScript · Static Web · GitHub Pages</p>
+  <p>v2.2.0 · Celestial Interface · Vanilla JavaScript · Static Web · GitHub Pages</p>
   <p><a href="https://github.com/teamprotofelix/AstraHo/actions/workflows/ci.yml"><img src="https://github.com/teamprotofelix/AstraHo/actions/workflows/ci.yml/badge.svg" alt="ASTRA CI"></a></p>
 </div>
+
+## Celestial Interface · A New Light for Infinite Worlds
+
+Celestial Night / Celestial Dawn / System · [한국어](https://astra.moip.ai.kr/) · [English](https://astra.moip.ai.kr/en/) · [日本語](https://astra.moip.ai.kr/ja/)
+
+정적 다국어 페이지와 로컬 테마 설정을 제공합니다. 아래 이미지는 PR #2의 실제 Chromium 렌더링 화면입니다(브라우저 에뮬레이션, 콘셉트 이미지 아님).
+
+| Celestial Night | Celestial Dawn |
+|---|---|
+| <img src="assets/readme/desktop-dark.webp" alt="Desktop dark theme" width="480"> | <img src="assets/readme/desktop-light.webp" alt="Desktop light theme" width="480"> |
+| <img src="assets/readme/mobile-dark.webp" alt="Mobile dark theme" width="240"> | <img src="assets/readme/mobile-light.webp" alt="Mobile light theme" width="240"> |
+
+| English | 日本語 |
+|---|---|
+| <img src="assets/readme/locale-en.webp" alt="English interface" width="480"> | <img src="assets/readme/locale-ja.webp" alt="Japanese interface" width="480"> |
+
+[Night/locale 캡처](https://github.com/teamprotofelix/AstraHo/actions/runs/48989615117) · [Dawn 캡처 및 검증](https://github.com/teamprotofelix/AstraHo/actions/runs/48990016590) · [검토 환경](https://astra-pr.moip.ai.kr/)
 
 ## The Six Worlds · 여섯 세계
 
@@ -54,8 +71,8 @@ npm run verify
 
 | Version | Codename | Goal |
 |---|---|---|
-| v2.1.0 | Infrastructure Hardening | 카탈로그·빌드·CI (이 PR) |
-| v2.2.0 | Celestial Interface | 테마·다국어·UI/UX (계획) |
+| v2.1.0 | Infrastructure Hardening | 카탈로그·빌드·CI (완료) |
+| v2.2.0 | Celestial Interface | 테마·다국어·UI/UX (Draft PR) |
 | v2.3.0 | ASTRA Companion | PWA·개인화 (계획) |
 | v2.4.0 | Living Yggdrasil | 동적 세계수 (계획) |
 | v2.5.0 | World Atlas | 세계 지도 (계획) |
