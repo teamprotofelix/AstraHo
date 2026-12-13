@@ -249,3 +249,7 @@ html{scroll-padding-top:calc(var(--header-height-actual,var(--header-height)) + 
  .companion{content-visibility:auto;contain-intrinsic-size:auto 650px}
  .companion:target,.companion:focus-within,.family-section:focus-within,.atlas-section:focus-within,.realms:focus-within{content-visibility:visible}
 }
+
+/* The portal may expose multiple independent actions; keep them in available tracks. */
+.portal-detail>.companion-button{min-width:0;max-width:100%;overflow-wrap:anywhere}
+@media(max-width:530px){.portal-detail>.companion-button{grid-column:2;width:100%;justify-self:stretch}}

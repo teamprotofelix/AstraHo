@@ -7,6 +7,20 @@ from pathlib import Path
 import io,subprocess,tarfile,json,time
 from playwright.sync_api import sync_playwright,expect
 from test_yggdrasil import ROOT,OUT,Handler,ready,assert_release,switch_release
+def assert_no_overflow(page,case):
+    diagnostic=page.evaluate("""()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,offenders:[...document.querySelectorAll('body *')].filter(e=>e.getClientRects().length).map(e=>{const r=e.getBoundingClientRect();return {tag:e.tagName,id:e.id,cls:typeof e.className==='string'?e.className:'svg',left:Math.round(r.left),right:Math.round(r.right),width:Math.round(r.width),scroll:e.scrollWidth,client:e.clientWidth}}).filter(x=>x.right>innerWidth+1||x.left< -1).slice(0,30)})""")
+    assert diagnostic['scroll']<=diagnostic['width'],(case,diagnostic)
+
+def fallback_links(browser,url):
+    for lang in ('ko','en','ja'):
+        ctx=browser.new_context(viewport={'width':320,'height':640},java_script_enabled=False,service_workers='block')
+        page=ctx.new_page();page.goto(url+('' if lang=='ko' else lang+'/')+'#akashic-intelligence')
+        links=page.locator('.akashic-fallback ul a');expect(links).to_have_count(6)
+        assert links.evaluate_all("links=>links.every(a=>a.getBoundingClientRect().height>=44&&a.target==='_blank'&&a.rel.includes('noopener')&&a.rel.includes('noreferrer'))")
+        assert_no_overflow(page,('fallback',lang))
+        ctx.close()
+    print('PASS three-language no-JS links and 44px touch targets')
+
 def cross_links(browser,url):
     context=browser.new_context(viewport={'width':390,'height':844},service_workers='block',reduced_motion='reduce')
     page=context.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
@@ -39,6 +53,7 @@ def main():
     try:
         with sync_playwright() as p:
             browser=p.chromium.launch()
+            fallback_links(browser,url)
             cross_links(browser,url)
             count=0
             for width in (320,390,768,1280,1440,1920):
@@ -54,7 +69,7 @@ def main():
                         assert s.locator('.akashic-recent h3').count()==1
                         for mode in ('archive','graph','chronicle','sources','canon'):
                             b=s.locator(f'[data-akashic-mode={mode}]');b.click();expect(b).to_have_attribute('aria-pressed','true')
-                            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(width,lang,theme,mode)
+                            assert_no_overflow(page,(width,lang,theme,mode))
                             count+=1
                         s.locator('[data-akashic-mode=archive]').click()
                         for q in ('마리','Marie','Ｍａｒｉｅ','マリー'):

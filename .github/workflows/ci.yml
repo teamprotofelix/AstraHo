@@ -281,6 +281,10 @@ jobs:
                   audit=report['audits'][ref['id']]
                   if audit.get('score') is not None and audit['score']<1:
                       print('AKASHIC_ACCESSIBILITY_AUDIT',i,ref['id'],json.dumps(audit.get('details',{}),ensure_ascii=False)[:12000])
+          for version in (26,27):
+              for i in (1,2,3):
+                  report=json.loads((root/f'lighthouse-{version}-{i}.json').read_text())
+                  print('AKASHIC_PERFORMANCE_DIAGNOSTIC',version,i,json.dumps({key:report['audits'][key].get('details',{}) for key in ('largest-contentful-paint-element','lcp-discovery-insight','lcp-breakdown-insight','network-dependency-tree-insight') if key in report['audits']},ensure_ascii=False)[:14000])
           assert medians[27]['accessibility']>=95,medians
           (root/'medians.json').write_text(json.dumps(medians,indent=2))
           PY

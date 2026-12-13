@@ -19,3 +19,15 @@
 #akashic-intelligence h3{color:var(--color-gold)}
 #akashic-intelligence button[aria-pressed=true]{font-weight:700;border-color:var(--color-focus)}
 #akashic-intelligence input[type=checkbox]{min-height:24px;width:24px;accent-color:var(--color-sapphire)}
+
+/* Keep intrinsic form widths and graph/list contents inside their grid tracks. */
+#akashic-intelligence{box-sizing:border-box;width:min(1320px,calc(100% - 24px));min-width:0;margin-inline:auto}
+.akashic-panel,.akashic-tools,.akashic-view,.akashic-detail,.akashic-recent{min-width:0;max-width:100%;box-sizing:border-box}
+.akashic-tools label{grid-template-columns:minmax(0,1fr);max-width:100%;box-sizing:border-box}
+#akashic-intelligence :is(button,input,select){box-sizing:border-box;min-width:0;max-width:100%;overflow-wrap:anywhere}
+#akashic-intelligence .akashic-tools label :is(input[type=search],select){width:100%}
+.akashic-view>*,.akashic-detail>*,.akashic-recent>*{min-width:0;max-width:100%}
+.akashic-detail button,.akashic-recent button{max-width:calc(100% - 8px)}
+.akashic-fallback ul{display:grid;gap:6px;padding-inline-start:1.3rem}
+.akashic-fallback a,.akashic-card a,.akashic-detail a{display:inline-flex;align-items:center;min-height:44px;max-width:100%;overflow-wrap:anywhere;padding-block:4px}
+@media(max-width:530px){.akashic-view{grid-template-columns:minmax(0,1fr)}.akashic-tools label{flex:1 1 100%}.akashic-tools button{min-width:0}}

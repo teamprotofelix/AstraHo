@@ -11,3 +11,10 @@
 /* Original decorative celestial archive artwork; never used as a portrait. */
 .family-section{background-color:#101d32;background-image:linear-gradient(90deg,rgba(9,17,33,.95),rgba(9,17,33,.72)),url('../../assets/family/family-night.webp');background-position:center;background-size:cover}
 html[data-theme=light] .family-section{background-color:#e8eff9;background-image:linear-gradient(90deg,rgba(239,244,251,.97),rgba(239,244,251,.75)),url('../../assets/family/family-dawn.webp')}
+
+/* Prevent long localized labels and native controls from widening narrow layouts. */
+.family-section :is(.family-tools,.family-modes,.family-list,.family-panel,.family-profile){min-width:0;max-width:100%;box-sizing:border-box}
+.family-section :is(button,select,input[type=search]){min-width:0;overflow-wrap:anywhere}
+.family-list button>span{min-width:0;overflow-wrap:anywhere}
+.family-list button>img{flex:0 1 80px;min-width:0;object-fit:contain}
+@media(max-width:530px){.family-tools label{flex:1 1 100%;min-width:0}.family-tools label :is(select,input[type=search]){max-width:100%;width:100%}}

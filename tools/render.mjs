@@ -11,7 +11,7 @@ function render(worlds,template,cssTemplate){
           <picture class="orb-art"><source media="(max-width: 600px)" srcset="${esc(w.orbImage.replace(/\.webp$/,"-mobile.webp"))}"><img src="${esc(w.orbImage)}" alt="" width="480" height="480" decoding="async" fetchpriority="low"></picture><span class="orb__label">${n(w.order)} · ${esc(w.orbLabel)}</span>
         </a>`;
  const gate=w=>`        <a ${link(w)} data-realm="${w.id}"><span>${n(w.order)}</span> ${esc(w.shortName)}</a>`;
- const card=w=>`        <a class="realm-card realm-card--${w.id}" ${link(w)} aria-label="${esc(w.cardLabel)}">
+ const card=w=>`        <a class="realm-card realm-card--${w.id}" ${link(w)} aria-description="${esc(w.cardLabel)}">
           <span class="realm-card__visual"><img src="${esc(w.artwork)}" alt="" width="1254" height="1254" loading="lazy" decoding="async"><span class="realm-card__number">${n(w.order)} / ${total}</span></span>
           <span class="realm-card__body"><span class="realm-card__theme">${esc(w.category)}</span><span class="realm-card__name">${esc(w.name)}</span><span class="realm-card__ko">${esc(w.localizedName)}</span><span class="realm-card__desc">${esc(w.description)}</span><span class="realm-card__cta">세계로 들어가기 <span aria-hidden="true">↗</span></span></span>
         </a>`;

@@ -161,7 +161,7 @@ self.ASTRA_PRECACHE = {
     ],
     [
       "en/index.html",
-      "5111769bc67dea9366c392f3220e37cf0c1d0b22"
+      "3e6c1e9ff7f7f4ea2cc779c6fa4ac1783d57285b"
     ],
     [
       "generated/akashic/catalog.json",
@@ -189,11 +189,11 @@ self.ASTRA_PRECACHE = {
     ],
     [
       "index.html",
-      "d77846f91b0052a689d688cc4ee8b8354ec3819e"
+      "9ba21bddc01e77639f3f60e1395a06e5466ef943"
     ],
     [
       "ja/index.html",
-      "db8ae5aa4de747f1da010b46fbb01e318a8cd13e"
+      "b7e52fdce81fe3d2b66219df2279b65b7e6299a6"
     ],
     [
       "site.webmanifest",
@@ -201,7 +201,7 @@ self.ASTRA_PRECACHE = {
     ],
     [
       "src/components/akashic-intelligence.css",
-      "b125e26f48c6260b1060b84c8432c2bef0a55af7"
+      "b20b343689beda6a2e2b8fef0facc738027fd4d5"
     ],
     [
       "src/components/akashic-intelligence.js",
@@ -209,11 +209,11 @@ self.ASTRA_PRECACHE = {
     ],
     [
       "src/components/family-of-stars.css",
-      "af9cd131e240d334dcbbb3e084fdf230f802c8da"
+      "9f9c14e5c3acb91ab849deb46ddb6a251e90fe0b"
     ],
     [
       "src/components/family-of-stars.js",
-      "5a02017aa20c3447ced18e7d7a7746bf00ab6aeb"
+      "1028771d5f0c2b9b6eb75cd7b0b1b6d8a400793c"
     ],
     [
       "src/components/my-universe.js",
@@ -297,7 +297,7 @@ self.ASTRA_PRECACHE = {
     ],
     [
       "styles.css",
-      "b924575aa33b734d6e2add533b51879c858affbd"
+      "a7cb16ffada8911e1bfa64144d8754abba348f4c"
     ]
   ]
 };
