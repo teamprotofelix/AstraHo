@@ -209,3 +209,19 @@ html{scroll-padding-top:calc(var(--header-height-actual,var(--header-height)) + 
  .orb{filter:drop-shadow(0 0 6px var(--glow))}
  .orb:hover,.orb:focus-visible{filter:drop-shadow(0 0 10px var(--glow))}
 }
+
+/* The world tree stays static until its first image has painted. This also
+   avoids work for no-JS visitors, hidden sections and offscreen decoration. */
+.tree-section:not([data-ygg-running="true"]) .orb img,
+.tree-section:not([data-ygg-running="true"]) .orb::before,
+.tree-section:not([data-ygg-running="true"]) .ygg-flow,
+.tree-section:not([data-ygg-running="true"]) .ygg-root-flow,
+.tree-section:not([data-ygg-running="true"]) .ygg-heart-ring,
+.tree-section:not([data-ygg-running="true"]) .tree-ring,
+.tree-section:not([data-ygg-running="true"]) .scroll-to-gallery span{animation-play-state:paused}
+/* The large below-fold sanctuary and archive artwork are not required for
+   first paint. Content remains in the DOM and accessible with JS disabled. */
+@supports(content-visibility:auto){
+ .family-section,.atlas-section,.realms,.companion-section,.epilogue{content-visibility:auto;contain-intrinsic-size:auto 500px}
+ .family-section:target,.atlas-section:target,.realms:target,.companion-section:target,.epilogue:target{content-visibility:visible}
+}

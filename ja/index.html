@@ -7,6 +7,8 @@
   <meta name="color-scheme" content="light dark">
   <meta name="description" content="一つの世界樹、六つの宇宙。六つの独立した世界へつながるASTRAポータル。">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; form-action 'none'; frame-src 'none'">
+  <link rel="preload" as="image" type="image/webp" href="../assets/world-tree-mobile.webp" media="(max-width: 600px)" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" href="../assets/world-tree.webp" media="(min-width: 601px)" fetchpriority="high">
   <script src="../src/core/theme-bootstrap.js"></script>
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta property="og:type" content="website">
@@ -25,8 +27,6 @@
   <link rel="alternate" hreflang="x-default" href="https://astra.moip.ai.kr/">
   <link rel="apple-touch-icon" href="../assets/icons/astra-apple-180.png">
   <link rel="manifest" href="../site.webmanifest">
-  <link rel="preload" as="image" type="image/webp" href="../assets/world-tree-mobile.webp" media="(max-width: 600px)" fetchpriority="high">
-  <link rel="preload" as="image" type="image/webp" href="../assets/world-tree.webp" media="(min-width: 601px)" fetchpriority="high">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../src/components/world-atlas.css">
   <script type="module" src="../app.js"></script>
@@ -67,7 +67,7 @@
       <div class="tree-aura" aria-hidden="true"></div>
       <div class="ygg-controls-slot"></div>
       <div class="tree-stage">
-        <picture><source media="(max-width: 600px)" srcset="../assets/world-tree-mobile.webp"><img class="tree-image" src="../assets/world-tree.webp" width="1254" height="1254" alt="金色と青に輝く壮大な世界樹。星座の輪と銀河の渦を思わせる根を持つ。" decoding="async" fetchpriority="high"></picture>
+        <picture><source media="(max-width: 600px)" srcset="../assets/world-tree-mobile.webp"><img class="tree-image" src="../assets/world-tree.webp" width="1254" height="1254" alt="金色と青に輝く壮大な世界樹。星座の輪と銀河の渦を思わせる根を持つ。" decoding="sync" fetchpriority="high"></picture>
         <span class="tree-ring tree-ring--one" aria-hidden="true"></span>
         <span class="tree-ring tree-ring--two" aria-hidden="true"></span>
         <a class="orb orb--marie" data-realm="marie" href="https://marie.moip.ai.kr/" target="_blank" rel="noopener noreferrer" aria-label="01 Marie World、マリーと過ごす小さな宇宙（新しいタブ）">

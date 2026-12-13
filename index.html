@@ -7,6 +7,8 @@
   <meta name="color-scheme" content="light dark">
   <meta name="description" content="하나의 세계수, 여섯 개의 우주. 마리 월드, 아스트라호 월드, 스쿨드 랩, 아스트라호 오리진, 세레나의 서재, 별빛 전망대로 이어지는 ASTRA 포털.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; form-action 'none'; frame-src 'none'">
+  <link rel="preload" as="image" type="image/webp" href="assets/world-tree-mobile.webp" media="(max-width: 600px)" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" href="assets/world-tree.webp" media="(min-width: 601px)" fetchpriority="high">
   <script src="src/core/theme-bootstrap.js"></script>
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta property="og:type" content="website">
@@ -25,8 +27,6 @@
   <link rel="alternate" hreflang="x-default" href="https://astra.moip.ai.kr/">
   <link rel="apple-touch-icon" href="assets/icons/astra-apple-180.png">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="preload" as="image" type="image/webp" href="assets/world-tree-mobile.webp" media="(max-width: 600px)" fetchpriority="high">
-  <link rel="preload" as="image" type="image/webp" href="assets/world-tree.webp" media="(min-width: 601px)" fetchpriority="high">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="src/components/world-atlas.css">
   <script type="module" src="app.js"></script>
@@ -67,7 +67,7 @@
       <div class="tree-aura" aria-hidden="true"></div>
       <div class="ygg-controls-slot"></div>
       <div class="tree-stage">
-        <picture><source media="(max-width: 600px)" srcset="assets/world-tree-mobile.webp"><img class="tree-image" src="assets/world-tree.webp" width="1254" height="1254" alt="황금빛과 푸른빛으로 빛나는 웅장한 세계수. 별자리 테두리와 은하의 소용돌이 뿌리를 품고 있다." decoding="async" fetchpriority="high"></picture>
+        <picture><source media="(max-width: 600px)" srcset="assets/world-tree-mobile.webp"><img class="tree-image" src="assets/world-tree.webp" width="1254" height="1254" alt="황금빛과 푸른빛으로 빛나는 웅장한 세계수. 별자리 테두리와 은하의 소용돌이 뿌리를 품고 있다." decoding="sync" fetchpriority="high"></picture>
         <span class="tree-ring tree-ring--one" aria-hidden="true"></span>
         <span class="tree-ring tree-ring--two" aria-hidden="true"></span>
         <a class="orb orb--marie" data-realm="marie" href="https://marie.moip.ai.kr/" target="_blank" rel="noopener noreferrer" aria-label="01 마리 월드, 마리와 함께하는 작은 우주 (새 탭)">

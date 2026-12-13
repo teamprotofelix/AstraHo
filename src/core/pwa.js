@@ -58,5 +58,19 @@ export function initPwa(doc,win,t){
   check.hidden=false;check.addEventListener('click',async()=>{try{await reg.update();notice();ready();}catch{update.textContent=t('업데이트를 확인할 수 없습니다.');}});
   ready();
  }).catch(()=>{status.textContent=t('오프라인 콘텐츠 준비되지 않음');});
- if(doc.readyState==='complete')register();else win.addEventListener('load',register,{once:true});
+ // Existing installations still check for updates promptly. A first visit
+ // starts the full verified offline download only after the hero has painted
+ // and the browser yields an idle slot. It remains automatic and bounded.
+ let started=false;
+ const begin=()=>{if(started)return;started=true;register();};
+ const schedule=()=>{if(sw.controller){begin();return;}
+  const idle=()=>{if(typeof win.requestIdleCallback==='function')win.requestIdleCallback(begin,{timeout:2000});else win.setTimeout(begin,0);};
+  const afterPaint=()=>win.requestAnimationFrame(()=>win.requestAnimationFrame(idle));
+  const image=doc.querySelector('.tree-image');
+  if(image?.decode)image.decode().then(afterPaint,afterPaint);else afterPaint();
+ };
+ if(doc.readyState==='complete')schedule();else win.addEventListener('load',schedule,{once:true});
+ // A direct offline/install request must never wait for idle rendering.
+ section.addEventListener('pointerdown',begin,{once:true,passive:true});
+ section.addEventListener('keydown',begin,{once:true});
 }
