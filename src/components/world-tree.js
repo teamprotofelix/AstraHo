@@ -7,7 +7,11 @@ export function initWorldTree(doc,worlds,t=x=>x) {
  initialized.add(doc);
  const all=[...doc.querySelectorAll('.orb[data-realm], .gate-index a[data-realm]')];
  for(const link of all) {
-  for(const event of ['pointerenter','focus','pointerdown']) link.addEventListener(event,()=>preview.activate(link));
+  // Layout/scroll can fire trusted pointerenter without user motion. Do not
+  // let that overwrite keyboard focus or a selection during mode switches.
+  link.addEventListener('pointerenter',e=>{if(!e.isTrusted)preview.activate(link);});
+  link.addEventListener('pointermove',e=>{if(e.pointerType!=='touch'&&doc.querySelector('.tree-section')?.dataset.active!==link.dataset.realm)preview.activate(link);});
+  for(const event of ['focus','pointerdown'])link.addEventListener(event,()=>preview.activate(link));
   if(link.classList.contains('orb')){
    let touch=false;
    link.addEventListener('pointerdown',e=>{touch=e.pointerType==='touch';});

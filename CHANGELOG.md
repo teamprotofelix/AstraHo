@@ -1,6 +1,9 @@
 # Changelog
 
-## v2.3.0 (Draft; verification pending)
+## v2.4.0 (Draft; verification pending)
+- SVG energy paths, heart, constellation mode, effects controls and accessible favorite markers. Refined geometry against the official artwork, isolated optional module loading, added dedicated browser and real release transition tests. PWA status is controller-scoped; real release tests verify two-tab waiting, exact controller version, complete cached resource hashes and the served app module. Added optimized light/dark constellation WebP backgrounds to the verified cache; real transition tests now wait for tab-local registration propagation and verify exact target activation before navigation. CI and visual review pending.
+
+## v2.3.0 (merged PR #3)
 - Added: local Companion data, favorites, recent link openings, install assistance and version-verified app shell.
 - Added: Offline Sanctuary artwork, official standard and maskable icons, Apple touch icon, localized status and cache repair.
 - Fixed: rolling back to the pre-PWA v2.2.0 release replaces the Companion worker, clears its caches, and reloads earlier site files while preserving browser personalization.

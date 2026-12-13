@@ -1,0 +1,3 @@
+# Yggdrasil artwork
+
+The existing official World Tree and six worlds remain byte-for-byte unchanged. Two procedural star-field and celestial-geometry backgrounds were created at 1920×1080 with Pillow, then resized and WebP-optimized at 960×540 for the portal's maximum stage width of approximately 970px. They are decorative background art, not interface screenshots or canon. The dark asset is 4096 bytes and the light asset is 2996 bytes; both are listed in the verified PWA app shell and tested for offline image decoding. Original high-resolution concept files are retained separately; only the optimized delivery variants are committed.

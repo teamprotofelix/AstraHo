@@ -58,7 +58,7 @@ self.addEventListener('message',event=>{
     const recovered=await Promise.all(missing.map(([path,sha])=>verified(path,sha)));
     for(const [path,res] of recovered)await cache.put(path,res);
    }
-   port.postMessage({ready:type==='ASTRA_REPAIR'||missing.length===0,version:self.ASTRA_PRECACHE.version});
+   port.postMessage({ready:type==='ASTRA_REPAIR'||missing.length===0,version:self.ASTRA_PRECACHE.version,releaseCache:await cacheName,missing: type==='ASTRA_REPAIR'?[]:missing.map(([path])=>path)});
   }catch{port.postMessage({ready:false,version:self.ASTRA_PRECACHE.version});}
  })());
 });

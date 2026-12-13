@@ -140,3 +140,56 @@ html{scroll-padding-top:calc(var(--header-height-actual,var(--header-height)) + 
 .companion-sanctuary img{display:block;width:100%;height:auto;aspect-ratio:1672/941;max-height:340px;object-fit:cover;border-radius:14px}
 .companion-sanctuary a{display:inline-flex;align-items:center;text-decoration:underline}
 .companion-button:disabled{cursor:wait}
+
+/* Living Yggdrasil */
+.ygg-controls{position:relative;z-index:15;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin:12px auto 38px;padding-inline:12px;color:var(--color-text-secondary)}
+.ygg-mode-group{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.ygg-controls button,.ygg-controls select{font:inherit;color:inherit;background:var(--color-surface,#14233b);border:1px solid var(--color-gold);border-radius:8px;padding:9px 12px;min-height:44px}
+.ygg-controls button[aria-pressed="true"]{outline:2px solid var(--color-focus);outline-offset:2px;font-weight:700}
+.ygg-controls label{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+.ygg-energy{position:absolute;inset:0;width:100%;height:100%;z-index:1;overflow:visible;pointer-events:none}
+.ygg-branch,.ygg-flow,.ygg-root{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:.32;opacity:.48}
+.ygg-root{stroke:#eac77f;opacity:.45}
+.ygg-flow{stroke-width:.55;stroke-dasharray:1 8;opacity:.8;animation:ygg-flow 9s linear infinite}
+.ygg-branch[data-active="true"]{stroke-width:.65;opacity:1}
+.ygg-flow[data-active="true"]{stroke-width:1;opacity:1;animation-duration:4s}
+.ygg-heart-ring{fill:#ffe7ad;fill-opacity:.13;stroke:#f7d58a;stroke-width:.45;animation:ygg-pulse 5s ease-in-out infinite}
+.ygg-heart-core{fill:#fff1ce;stroke:#d6ae62;stroke-width:.35}
+.ygg-heart[data-active="true"] .ygg-heart-ring{stroke-width:.85;fill-opacity:.28}
+@keyframes ygg-flow{to{stroke-dashoffset:-36}}
+@keyframes ygg-pulse{50%{opacity:.48}}
+.ygg-center{display:none}
+.ygg-favorite{display:none;position:absolute;top:0;right:0;color:#ffe19a;background:#15213b;border-radius:50%;padding:2px 5px;font-size:12px;z-index:4}
+.orb[data-favorite="true"] .ygg-favorite{display:block}
+.tree-section[data-ygg-view="constellation"] .tree-stage{background:radial-gradient(ellipse,#243c65 0%,#101c37 46%,transparent 73%)}
+.tree-section[data-ygg-view="constellation"] .tree-image,.tree-section[data-ygg-view="constellation"] .tree-ring,.tree-section[data-ygg-view="constellation"] .ygg-root{visibility:hidden}
+.tree-section[data-ygg-view="constellation"] .ygg-center{display:block;position:absolute;top:56%;left:50%;transform:translateX(-50%);color:#ffe3a8;font-weight:700;font-size:clamp(11px,2vw,20px);letter-spacing:.16em}
+.tree-section[data-ygg-view="constellation"] .orb__label{opacity:1;transform:translate(-50%,5px);white-space:normal;max-width:100px;width:max-content}
+.tree-section[data-ygg-running="false"] .orb img,.tree-section[data-ygg-running="false"] .orb::before,.tree-section[data-ygg-running="false"] .ygg-flow,.tree-section[data-ygg-running="false"] .ygg-heart-ring,.tree-section[data-ygg-running="false"] .tree-ring{animation-play-state:paused}
+.tree-section[data-ygg-effects="off"] .ygg-flow,.tree-section[data-ygg-effects="reduced"] .ygg-flow{display:none}
+.tree-section[data-ygg-effects="off"] .orb img,.tree-section[data-ygg-effects="reduced"] .orb img,.tree-section[data-ygg-effects="off"] .orb::before,.tree-section[data-ygg-effects="reduced"] .orb::before,.tree-section[data-ygg-effects="off"] .ygg-heart-ring,.tree-section[data-ygg-effects="reduced"] .ygg-heart-ring{animation:none}
+:root[data-theme="light"] .ygg-controls button,:root[data-theme="light"] .ygg-controls select{background:#fff;color:#173154}
+:root[data-theme="light"] .tree-section[data-ygg-view="constellation"] .tree-stage{background:radial-gradient(ellipse,#f9f1dc 0%,#d5e5f6 47%,transparent 73%)}
+:root[data-theme="light"] .ygg-center{color:#173154}
+:root[data-theme="light"] .ygg-branch{filter:brightness(.48)}
+@media(max-width:530px){.ygg-controls{margin-bottom:18px}.tree-section[data-ygg-view="constellation"] .orb__label{max-width:78px;font-size:8px}}
+{{YGGDRASIL_ORBITS}}
+
+/* Refined Living Yggdrasil: artwork-aligned glow and bounded motion. */
+.ygg-root-flow{stroke-dasharray:.7 6;stroke-width:.5;animation:ygg-flow 12s linear infinite;opacity:.8}
+.tree-section[data-ygg-running="false"] .ygg-root-flow,.tree-section[data-ygg-running="false"] .scroll-to-gallery span{animation-play-state:paused}
+.tree-section[data-ygg-effects="off"] .ygg-root-flow,.tree-section[data-ygg-effects="reduced"] .ygg-root-flow{display:none}
+.tree-section[data-ygg-effects="off"] .scroll-to-gallery span,.tree-section[data-ygg-effects="reduced"] .scroll-to-gallery span{animation:none}
+.tree-section[data-ygg-effects="off"] .orb,.tree-section[data-ygg-effects="reduced"] .orb,.tree-section[data-ygg-effects="off"] .orb__label,.tree-section[data-ygg-effects="reduced"] .orb__label{transition:none}
+.tree-section[data-ygg-effects="off"] .orb:hover,.tree-section[data-ygg-effects="off"] .orb:focus-visible,.tree-section[data-ygg-effects="reduced"] .orb:hover,.tree-section[data-ygg-effects="reduced"] .orb:focus-visible{scale:1}
+.tree-section[data-ygg-view="constellation"] .tree-stage{background:radial-gradient(ellipse,#142e55aa 0%,#101c37d9 45%,transparent 73%),url("assets/cosmos-ambient.webp") center/cover no-repeat; border-radius:50%;overflow:visible}
+.tree-section[data-ygg-view="constellation"] .orb{width:clamp(44px,11%,105px)}
+.tree-section[data-ygg-view="constellation"] .orb__label{font-size:clamp(8px,1.3vw,11px);width:max-content;max-width:min(100px,26vw)}
+:root[data-theme="light"] .tree-section[data-ygg-view="constellation"] .tree-stage{background:radial-gradient(ellipse,#fff9e9 0%,#d5e5f6 48%,transparent 73%)}
+:root[data-theme="light"] .tree-section[data-ygg-view="constellation"] .ygg-flow{filter:brightness(.56)}
+.ygg-controls button[aria-pressed="true"]{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:530px){.tree-section[data-ygg-view="constellation"] .orb__label{max-width:76px}.tree-section[data-ygg-view="constellation"] .orb{width:clamp(42px,12%,60px)}}
+
+/* Optimized constellation artwork; the SVG and HTML remain interactive. */
+.tree-section[data-ygg-view="constellation"] .tree-stage{background:radial-gradient(ellipse,transparent 32%,rgba(7,14,30,.20) 60%,transparent 75%),url("assets/yggdrasil/constellation-dark.webp") center/cover no-repeat}
+:root[data-theme="light"] .tree-section[data-ygg-view="constellation"] .tree-stage{background:radial-gradient(ellipse,transparent 40%,rgba(238,244,251,.22) 72%),url("assets/yggdrasil/constellation-light.webp") center/cover no-repeat}
