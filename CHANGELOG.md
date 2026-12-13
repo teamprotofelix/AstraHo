@@ -27,4 +27,4 @@
 ## Unreleased — v2.5.0 World Atlas
 
 - Initial public graph and schema, SVG map, filters, conservative route discovery and independent Atlas enhancement.
-- Existing v2.4.0 release version retained during draft development; no release or preview deployment claimed.
+- Target version metadata is 2.5.0 in the development branch; no release or preview deployment claimed.

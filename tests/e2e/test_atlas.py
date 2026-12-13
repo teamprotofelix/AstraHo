@@ -1,0 +1,115 @@
+"""Atlas viewport matrix, isolation and real v2.4.0 release transition."""
+import io,json,subprocess,tarfile,threading
+from functools import partial
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from http.server import ThreadingHTTPServer
+from playwright.sync_api import sync_playwright,expect
+from PIL import Image
+from test_yggdrasil import ROOT,OUT,Handler,ready,assert_release,switch_release
+BASE='be89e0f4adc775f6c4ee853e697d620e0ef2ad81'
+def matrix(browser,url):
+    count=0
+    for width in (320,390,768,1280,1440,1920):
+        for lang in ('ko','en','ja'):
+            for theme in ('light','dark','system'):
+                page=browser.new_page(viewport={'width':width,'height':900},color_scheme='dark',reduced_motion='reduce',service_workers='block')
+                page.goto(url+('' if lang=='ko' else lang+'/')+'#world-atlas')
+                atlas=page.locator('#world-atlas')
+                expect(atlas).to_have_attribute('data-ready','true')
+                if width<1200: page.locator('.menu-toggle').click()
+                page.locator('#theme-select').select_option(theme)
+                if width<1200 and page.locator('.menu-toggle').get_attribute('aria-expanded')=='true': page.locator('.menu-toggle').click()
+                for mode in ('realm','portal','expedition'):
+                    atlas.locator('[data-mode="'+mode+'"]').click()
+                    expect(atlas.locator('[data-mode="'+mode+'"]')).to_have_attribute('aria-pressed','true')
+                    expect(atlas.locator('.atlas-list button')).to_have_count(8)
+                    expect(atlas.locator('.atlas-node')).to_have_count(8)
+                    expect(atlas.locator('.atlas-edge')).to_have_count(6 if mode=='realm' else 0)
+                    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(width,lang,theme,mode)
+                    count+=1
+                    if width in (390,1440) and theme in ('light','dark') and lang=='ko':
+                        atlas.scroll_into_view_if_needed()
+                        image=Image.open(io.BytesIO(page.screenshot(animations='disabled'))).convert('RGB')
+                        image.save(OUT/f'atlas-{mode}-{theme}-{width}.webp',format='WEBP',quality=85)
+                page.close()
+    assert count==162
+    print('PASS Atlas 162 viewport/theme/language/mode combinations')
+def interactions(browser,url):
+    context=browser.new_context(viewport={'width':1280,'height':900},service_workers='block')
+    page=context.new_page();page.goto(url)
+    atlas=page.locator('#world-atlas')
+    expect(atlas).to_have_attribute('data-ready','true')
+    atlas.locator('.atlas-list button[data-id="marie"]').focus()
+    page.keyboard.press('Enter')
+    expect(atlas.locator('.atlas-node[data-selected="true"]')).to_have_count(1)
+    expect(atlas.locator('.atlas-detail a[href="https://marie.moip.ai.kr/"]')).to_have_count(1)
+    expect(atlas.locator('.atlas-detail')).not_to_have_count(0)
+    atlas.locator('input[type=search]').fill('ＭＡＲＩＥ')
+    expect(atlas.locator('.atlas-list button')).to_have_count(1)
+    atlas.locator('input[type=search]').fill('no-result-993')
+    expect(atlas.locator('.atlas-node')).to_have_count(0)
+    expect(atlas.locator('.atlas-list button')).to_have_count(0)
+    atlas.locator('input[type=search]').fill('')
+    atlas.locator('.atlas-controls select').nth(2).select_option('OPEN')
+    expect(atlas.locator('.atlas-list button')).to_have_count(0)
+    atlas.locator('.atlas-controls select').nth(2).select_option('')
+    atlas.locator('.atlas-detail button').last.click()
+    expect(atlas.locator('[data-mode="portal"]')).to_have_attribute('aria-pressed','true')
+    assert page.evaluate("JSON.parse(localStorage.getItem('astra.companion.v1')||'{\"recents\":[]}').recents.length===0")
+    context.close()
+    context=browser.new_context(java_script_enabled=False,service_workers='block')
+    page=context.new_page();page.goto(url)
+    expect(page.locator('.atlas-fallback a')).to_be_visible()
+    expect(page.locator('.realm-card')).to_have_count(6)
+    context.close()
+    context=browser.new_context(service_workers='block')
+    page=context.new_page();page.route('**/data/atlas/graph.json',lambda route:route.abort())
+    page.goto(url);expect(page.locator('.atlas-fallback a')).to_be_visible()
+    expect(page.locator('.ygg-controls')).to_be_visible();expect(page.locator('.realm-card')).to_have_count(6)
+    context.close()
+    print('PASS Atlas filter, keyboard, no inferred visit, no-JS and failure isolation')
+def transition(browser,url,release,previous):
+    release['directory']=previous
+    context=browser.new_context()
+    page=context.new_page();page.goto(url);ready(page,'2.4.0');assert_release(page,previous,'2.4.0')
+    page.locator('.companion-card button').first.click()
+    page.locator('#theme-select').select_option('dark')
+    snapshot=page.evaluate("localStorage.getItem('astra.companion.v1')")
+    prefs=page.evaluate("localStorage.getItem('astra.preferences.v1')")
+    page=switch_release(context,page,release,ROOT,'2.5.0',url,'2.4.0')
+    expect(page.locator('#world-atlas')).to_have_attribute('data-ready','true')
+    context.set_offline(True)
+    for lang in ('','en/','ja/'):
+        page.goto(url+lang+'#world-atlas')
+        expect(page.locator('#world-atlas')).to_have_attribute('data-ready','true')
+        expect(page.locator('.atlas-node')).to_have_count(8)
+    context.set_offline(False)
+    page.goto(url)
+    page=switch_release(context,page,release,previous,'2.4.0',url,'2.5.0')
+    expect(page.locator('#world-atlas')).to_have_count(0)
+    assert page.evaluate("localStorage.getItem('astra.companion.v1')")==snapshot
+    assert page.evaluate("localStorage.getItem('astra.preferences.v1')")==prefs
+    page=switch_release(context,page,release,ROOT,'2.5.0',url,'2.4.0')
+    expect(page.locator('#world-atlas')).to_have_attribute('data-ready','true')
+    assert page.evaluate("localStorage.getItem('astra.companion.v1')")==snapshot
+    assert page.evaluate("localStorage.getItem('astra.preferences.v1')")==prefs
+    context.close()
+    print('PASS actual v2.4.0 → v2.5.0 → v2.4.0 → v2.5.0')
+if __name__=='__main__':
+    release={'directory':ROOT}
+    server=ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,release=release))
+    threading.Thread(target=server.serve_forever,daemon=True).start()
+    url=f'http://127.0.0.1:{server.server_port}/'
+    try:
+        with sync_playwright() as p:
+            browser=p.chromium.launch()
+            matrix(browser,url)
+            interactions(browser,url)
+            archive=subprocess.check_output(['git','archive',BASE],cwd=ROOT)
+            with TemporaryDirectory() as d:
+                with tarfile.open(fileobj=io.BytesIO(archive)) as tar: tar.extractall(d,filter='data')
+                transition(browser,url,release,Path(d))
+            browser.close()
+    finally:
+        server.shutdown();server.server_close()
