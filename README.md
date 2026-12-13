@@ -27,7 +27,9 @@ Celestial Night / Celestial Dawn / System · [한국어](https://astra.moip.ai.k
 
 ## ASTRA Companion · Carry Your Universe With You.
 
-개발 브랜치: 나의 별자리, 최근 항해, 로컬 개인화 저장과 검증된 버전별 오프라인 App Shell을 구현 중입니다. 연결된 외부 세계 자체는 오프라인에 복제하지 않습니다. 설치·업데이트 검증과 새 아트워크 쇼케이스는 아직 완료되지 않았습니다.
+나의 우주에서 즐겨찾기와 최근 항해를 관리합니다. 오프라인 성소에서 세계수 지도로 돌아갈 수 있으며, 브라우저에서 ASTRA를 설치하고 오프라인 콘텐츠 상태를 확인할 수 있습니다. [PWA 사용 및 캐시 갱신](docs/PWA.md) · [개인화 설정](docs/PERSONALIZATION.md)
+
+<img src="assets/companion-sanctuary.webp" alt="황금빛 세계수 아래의 오프라인 성소 콘셉트 아트" width="900">
 
 ## The Six Worlds · 여섯 세계
 

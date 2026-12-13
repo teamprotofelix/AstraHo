@@ -46,6 +46,19 @@ self.addEventListener('fetch',event=>{
  })());
 });
 self.addEventListener('message',event=>{
- if(event.data?.type!=='ASTRA_STATUS'||!event.ports[0])return;
- event.waitUntil((async()=>{const cache=await caches.open(await cacheName);const ready=(await Promise.all([...entries.keys()].map(p=>cache.match(p)))).every(Boolean);event.ports[0].postMessage({ready,version:self.ASTRA_PRECACHE.version});})());
+ const type=event.data?.type;
+ const port=event.ports[0];
+ if(!port||!['ASTRA_STATUS','ASTRA_REPAIR'].includes(type))return;
+ event.waitUntil((async()=>{
+  try{
+   const cache=await caches.open(await cacheName);
+   const missing=[];
+   for(const [path,sha] of entries)if(!(await cache.match(path)))missing.push([path,sha]);
+   if(type==='ASTRA_REPAIR'){
+    const recovered=await Promise.all(missing.map(([path,sha])=>verified(path,sha)));
+    for(const [path,res] of recovered)await cache.put(path,res);
+   }
+   port.postMessage({ready:type==='ASTRA_REPAIR'||missing.length===0,version:self.ASTRA_PRECACHE.version});
+  }catch{port.postMessage({ready:false,version:self.ASTRA_PRECACHE.version});}
+ })());
 });

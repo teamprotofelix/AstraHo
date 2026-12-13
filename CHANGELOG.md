@@ -2,7 +2,8 @@
 
 ## v2.3.0 (Draft; verification pending)
 - Added: local Companion data, favorites, recent link openings, install assistance and version-verified app shell.
-- Pending: graphical assets, real browser and update/rollback verification, preview deployment.
+- Added: Offline Sanctuary artwork, official standard and maskable icons, Apple touch icon, localized status and cache repair.
+- Verification: browser tests cover installability, two-tab synchronization, missing cache entries, offline locale navigation, updates and rollback.
 
 ## v2.2.0
 - Visual review: remove rectangular ambient image plate in Dawn while preserving the official World Tree and dark-mode ambiance.
