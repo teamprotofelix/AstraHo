@@ -62,6 +62,18 @@ def run():
     for a in images:
         assert 'alt' in a and a['src'].startswith('assets/')
         with Image.open(ROOT/a['src']) as im: im.verify()
+    with Image.open(ROOT/'assets/world-tree-mobile.webp') as im:
+        assert im.format=='WEBP' and im.size==(768,768)
+        im.verify()
+    assert (ROOT/'assets/world-tree-mobile.webp').stat().st_size < (ROOT/'assets/world-tree.webp').stat().st_size * 0.4
+    assert any(t=='source' and a.get('srcset')=='assets/world-tree-mobile.webp' and a.get('media')=='(max-width: 600px)' for t,a in p.tags)
+    for w in worlds:
+        derivative=w['orbImage'].replace('.webp','-mobile.webp')
+        with Image.open(ROOT/derivative) as im:
+            assert im.format=='WEBP' and im.size==(192,192)
+            im.verify()
+        assert (ROOT/derivative).stat().st_size<(ROOT/w['orbImage']).stat().st_size*.3
+        assert any(t=='source' and a.get('srcset')==derivative and a.get('media')=='(max-width: 600px)' for t,a in p.tags)
     scripts=[a for t,a in p.tags if t=='script']
     assert scripts==[{'src':'src/core/theme-bootstrap.js'},{'type':'module','src':'app.js'}]
     for lang in ('en','ja'):

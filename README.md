@@ -4,19 +4,25 @@
   <p><strong>One Tree. Infinite Worlds. Eternal Memories.</strong></p>
   <p>하나의 세계수. 무한한 세계. 영원한 기억.</p>
   <p><a href="https://astra.moip.ai.kr/">공식 포털 · Explore the Worlds</a></p>
-  <p>v2.4.0 · Living Yggdrasil (Draft; verification pending) · Vanilla JavaScript · Static Web · GitHub Pages</p>
+  <p>v2.5.0 · World Atlas (Draft PR #5) · Vanilla JavaScript · Static Web · GitHub Pages</p>
   <p><a href="https://github.com/teamprotofelix/AstraHo/actions/workflows/ci.yml"><img src="https://github.com/teamprotofelix/AstraHo/actions/workflows/ci.yml/badge.svg" alt="ASTRA CI"></a></p>
 </div>
 
 ## Living Yggdrasil · The World Tree Awakens.
 
-공식 세계수의 SVG 에너지 경로와 심장, 별자리 모드, 효과 설정 및 즐겨찾기 표시. 신규 Chromium 화면 및 측정 자료는 [PR #4의 CI browser-regression artifact](https://github.com/teamprotofelix/AstraHo/pull/4/checks)로 제공합니다. 아래는 실제 인터페이스 캡처가 아닌 별자리 모드용 배경 자산입니다.
+공식 세계수의 SVG 에너지 경로와 심장, 별자리 모드, 효과 설정 및 즐겨찾기 표시. 실제 Chromium 화면은 아래에 포함하며 측정 자료는 [PR #4의 CI browser-regression artifact](https://github.com/teamprotofelix/AstraHo/pull/4/checks)로 제공합니다. 아래는 실제 인터페이스 캡처가 아닌 별자리 모드용 배경 자산입니다.
 
 | Celestial Night background | Celestial Dawn background |
 |---|---|
 | <img src="assets/yggdrasil/constellation-dark.webp" alt="Dark constellation background" width="480"> | <img src="assets/yggdrasil/constellation-light.webp" alt="Light constellation background" width="480"> |
 
- [설계 및 제한사항](docs/YGGDRASIL.md).
+**실제 v2.4.0 Chromium 캡처** — 별자리 모드, 운영 기준 커밋 be89e0f.
+ 
+| Celestial Night | Celestial Dawn |
+|---|---|
+| <img src="assets/readme/yggdrasil-desktop-dark.webp" alt="Actual desktop constellation dark" width="480"> | <img src="assets/readme/yggdrasil-desktop-light.webp" alt="Actual desktop constellation light" width="480"> |
+| <img src="assets/readme/yggdrasil-mobile.webp" alt="Actual mobile constellation" width="260"> | [설계 및 제한사항](docs/YGGDRASIL.md) |
+
 
 ## Celestial Interface · A New Light for Infinite Worlds
 
@@ -95,9 +101,9 @@ npm run verify
 |---|---|---|
 | v2.1.0 | Infrastructure Hardening | 카탈로그·빌드·CI (완료) |
 | v2.2.0 | Celestial Interface | 테마·다국어·UI/UX (완료) |
-| v2.3.0 | ASTRA Companion | PWA·개인화 (Draft, 검증 중) |
-| v2.4.0 | Living Yggdrasil | 동적 세계수 (계획) |
-| v2.5.0 | World Atlas | 세계 지도 (계획) |
+| v2.3.0 | ASTRA Companion | PWA·개인화 (완료) |
+| v2.4.0 | Living Yggdrasil | 동적 세계수 (완료) |
+| v2.5.0 | World Atlas | 세계 지도 (Draft PR #5) |
 | v2.6.0 | The Family of Stars | 승무원 아카이브 (계획) |
 | v2.7.0 | Akashic Intelligence | 기록 검색 (계획) |
 | v2.8.0 | Persistent Voyage | 항해 기억 (계획) |
@@ -105,3 +111,40 @@ npm run verify
 | v3.0.0 | The Living World Ecosystem | 통합 생태계 (계획) |
 
 운영: https://astra.moip.ai.kr/ · 검토 예정: https://astra-pr.moip.ai.kr/
+
+## World Atlas — v2.5.0 development preview
+
+Initial public graph, SVG realm/portal/expedition views, search, filters and route candidate logic are under development. The original celestial chart ornament below is decorative vector artwork, not a canonical map or screenshot.
+
+<img src="assets/atlas/celestial-chart.svg" alt="Decorative celestial cartography grid" width="800">
+
+### Celestial Cartography — original decorative WebP
+| Night | Dawn |
+|---|---|
+| <img src="assets/atlas/atlas-night.webp" width="480" alt="Original night map artwork"> | <img src="assets/atlas/atlas-dawn.webp" width="480" alt="Original dawn map artwork"> |
+
+1920 × 1080 decorative artwork; not a canonical map or screenshot. The SVG nodes and relations are separate and interactive.
+
+### Actual Chromium captures
+| Desktop · Night | Desktop · Dawn |
+|---|---|
+| <img src="assets/readme/atlas-desktop-dark.webp" width="480" alt="Actual Korean desktop Atlas, dark"> | <img src="assets/readme/atlas-desktop-light.webp" width="480" alt="Actual Korean desktop Atlas, light"> |
+| <img src="assets/readme/atlas-mobile-dark.webp" width="260" alt="Actual mobile Atlas, dark"> | Mobile viewport 390 px · real rendered map controls |
+
+| English | 日本語 |
+|---|---|
+| <img src="assets/readme/atlas-en.webp" width="480" alt="Actual English Atlas"> | <img src="assets/readme/atlas-ja.webp" width="480" alt="Actual Japanese Atlas"> |
+
+Captures were produced from the candidate stylesheet by Chromium in [CI run 49107197479](https://github.com/teamprotofelix/AstraHo/actions/runs/49107197479), not from a design mockup. [Review site](https://astra-pr.moip.ai.kr/#world-atlas).
+
+```mermaid
+flowchart LR
+ Catalog["Official catalog"] --> Atlas["World Atlas"]
+ Graph["Public graph · canon/source"] --> Atlas
+ Atlas --> Realm["Realm map"]
+ Atlas --> Portal["Verified portal records"]
+ Atlas --> Expedition["Approved expedition archive"]
+ Atlas <--> Tree["Living Yggdrasil"]
+ Atlas <--> Companion["Companion favorites"]
+```
+No approved portal or expedition records are currently asserted; empty archive states are intentional. The six official links remain in `data/worlds.json`. Public catalog connections are not dimensional travel. No story expeditions or access rights are asserted without approved evidence. See [World Atlas](docs/WORLD_ATLAS.md). This is a draft, not a completed release.

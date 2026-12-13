@@ -74,7 +74,7 @@ def matrix(browser,url):
     print('PASS Yggdrasil 108 viewport/theme/language/mode combinations')
 def interactions(browser,url):
     context=browser.new_context(viewport={'width':1280,'height':900},reduced_motion='no-preference')
-    page=context.new_page();page.goto(url);ready(page,'2.4.0')
+    page=context.new_page();page.goto(url);ready(page,'2.5.0')
     section=page.locator('.tree-section');expect(page.locator('.ygg-controls')).to_be_visible()
     page.locator('.orb[data-realm="marie"]').focus()
     mode(page,'constellation')
@@ -230,7 +230,7 @@ def switch_release(context,page,release,directory,version,url,old_version):
             print('Could not collect transition diagnostic:',diagnostic_error)
         raise
 
-def transition(browser,url,release,previous):
+def transition(browser,url,release,previous,target):
     release['directory']=previous
     context=browser.new_context();page=context.new_page();page.goto(url);ready(page,'2.3.0')
     assert_release(page,previous,'2.3.0')
@@ -238,7 +238,7 @@ def transition(browser,url,release,previous):
     page.locator('#theme-select').select_option('dark')
     snapshot=page.evaluate("localStorage.getItem('astra.companion.v1')")
     preferences=page.evaluate("localStorage.getItem('astra.preferences.v1')")
-    page=switch_release(context,page,release,ROOT,'2.4.0',url,'2.3.0')
+    page=switch_release(context,page,release,target,'2.4.0',url,'2.3.0')
     expect(page.locator('.ygg-controls')).to_be_visible()
     mode(page,'constellation')
     assert page.evaluate("localStorage.getItem('astra.companion.v1')")==snapshot
@@ -266,7 +266,10 @@ if __name__=='__main__':
             archive=subprocess.check_output(['git','archive',BASE],cwd=ROOT)
             with TemporaryDirectory() as d:
                 with tarfile.open(fileobj=io.BytesIO(archive)) as tar: tar.extractall(d,filter='data')
-                transition(browser,url,release,Path(d))
+                with TemporaryDirectory() as target:
+                    archived=subprocess.check_output(['git','archive','be89e0f4adc775f6c4ee853e697d620e0ef2ad81'],cwd=ROOT)
+                    with tarfile.open(fileobj=io.BytesIO(archived)) as tar: tar.extractall(target,filter='data')
+                    transition(browser,url,release,Path(d),Path(target))
             browser.close()
     finally:
         server.shutdown()

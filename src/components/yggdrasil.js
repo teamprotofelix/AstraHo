@@ -32,7 +32,7 @@ export function initYggdrasil(doc,win,worlds,t){
  function resonance(){for(const [id,lines] of paths)for(const p of lines)p.dataset.active=String(section.dataset.active===id);heart.dataset.active=String(ids.includes(section.dataset.active));for(const orb of orbs)describe(orb);}
  function favorites(state=store.read().state){for(const orb of orbs){orb.dataset.favorite=String(state.favorites.includes(orb.dataset.realm));describe(orb);}}
  for(const orb of orbs){const mark=make('span','ygg-favorite');mark.textContent='★';mark.setAttribute('aria-hidden','true');const desc=make('span','sr-only ygg-orb-state');desc.id='ygg-state-'+orb.dataset.realm;orb.setAttribute('aria-describedby',desc.id);orb.append(mark,desc);}
- stage.prepend(overlay);stage.append(center);stage.before(controls);section.dataset.yggdrasil='true';
+ stage.prepend(overlay);stage.append(center);const slot=section.querySelector('.ygg-controls-slot');if(slot)slot.append(controls);else stage.before(controls);section.dataset.yggdrasil='true';
  new win.MutationObserver(resonance).observe(section,{attributes:true,attributeFilter:['data-active']});
  doc.addEventListener('astra:companion',e=>favorites(e.detail));
  win.addEventListener('storage',e=>{if(e.key===COMPANION_KEY||e.key===null)favorites();if(e.key===KEY||e.key===null){prefs=read();paint();}});

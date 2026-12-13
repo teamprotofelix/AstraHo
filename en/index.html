@@ -25,8 +25,10 @@
   <link rel="alternate" hreflang="x-default" href="https://astra.moip.ai.kr/">
   <link rel="apple-touch-icon" href="../assets/icons/astra-apple-180.png">
   <link rel="manifest" href="../site.webmanifest">
-  <link rel="preload" as="image" type="image/webp" href="../assets/world-tree.webp" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" href="../assets/world-tree-mobile.webp" media="(max-width: 600px)" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" href="../assets/world-tree.webp" media="(min-width: 601px)" fetchpriority="high">
   <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../src/components/world-atlas.css">
   <script type="module" src="../app.js"></script>
   <title>ASTRA — The World Tree · Gateway to Six Worlds</title>
 </head>
@@ -40,7 +42,7 @@
     </a>
     <button class="menu-toggle" type="button" aria-controls="celestial-nav" aria-expanded="false" hidden>Menu</button>
     <nav class="nav" id="celestial-nav" aria-label="Page navigation">
-      <a href="#top">Home</a><a href="#tree">World Tree</a><a class="nav__highlight" href="#worlds">Explore Worlds</a><a href="#about">About ASTRA</a>
+      <a href="#top">Home</a><a href="#tree">World Tree</a><a href="#world-atlas">World Atlas</a><a class="nav__highlight" href="#worlds">Explore Worlds</a><a href="#about">About ASTRA</a>
       <div class="settings">
         <div class="language-links" aria-label="Language"><a href="/" hreflang="ko" lang="ko" data-language="ko">한국어</a><a href="/en/" hreflang="en" lang="en" data-language="en" aria-current="page">English</a><a href="/ja/" hreflang="ja" lang="ja" data-language="ja">日本語</a></div>
         <label class="theme-control" hidden>Theme <select id="theme-select"><option value="light">☀ Light</option><option value="dark">☾ Dark</option><option value="system">▣ System</option></select><span id="resolved-theme" aria-live="polite"></span></label>
@@ -62,27 +64,28 @@
       <div class="tree-section__topline" aria-hidden="true"><span>✧ THE CELESTIAL TREE ✧</span><span>DISCOVER SIX WORLDS</span></div>
       <h2 class="sr-only" id="tree-title">Six fruits of the ASTRA World Tree</h2>
       <div class="tree-aura" aria-hidden="true"></div>
+      <div class="ygg-controls-slot"></div>
       <div class="tree-stage">
-        <img class="tree-image" src="../assets/world-tree.webp" width="1254" height="1254" alt="A majestic golden and blue World Tree with a constellation border and swirling galactic roots." decoding="async" fetchpriority="high">
+        <picture><source media="(max-width: 600px)" srcset="../assets/world-tree-mobile.webp"><img class="tree-image" src="../assets/world-tree.webp" width="1254" height="1254" alt="A majestic golden and blue World Tree with a constellation border and swirling galactic roots." decoding="async" fetchpriority="high"></picture>
         <span class="tree-ring tree-ring--one" aria-hidden="true"></span>
         <span class="tree-ring tree-ring--two" aria-hidden="true"></span>
         <a class="orb orb--marie" data-realm="marie" href="https://marie.moip.ai.kr/" target="_blank" rel="noopener noreferrer" aria-label="01 Marie World, A little universe with Marie (new tab)">
-          <img src="../assets/orb-marie.webp" alt="" width="480" height="480" decoding="async"><span class="orb__label">01 · MARIE WORLD</span>
+          <picture class="orb-art"><source media="(max-width: 600px)" srcset="../assets/orb-marie-mobile.webp"><img src="../assets/orb-marie.webp" alt="" width="480" height="480" decoding="async" fetchpriority="low"></picture><span class="orb__label">01 · MARIE WORLD</span>
         </a>
         <a class="orb orb--skuld" data-realm="skuld" href="https://skuldlab.moip.ai.kr/" target="_blank" rel="noopener noreferrer" aria-label="03 Skuld Lab, Skuld’s dimensional laboratory (new tab)">
-          <img src="../assets/orb-skuld.webp" alt="" width="480" height="480" decoding="async"><span class="orb__label">03 · SKULD LAB</span>
+          <picture class="orb-art"><source media="(max-width: 600px)" srcset="../assets/orb-skuld-mobile.webp"><img src="../assets/orb-skuld.webp" alt="" width="480" height="480" decoding="async" fetchpriority="low"></picture><span class="orb__label">03 · SKULD LAB</span>
         </a>
         <a class="orb orb--astraho" data-realm="astraho" href="https://astraho.moip.ai.kr/" target="_blank" rel="noopener noreferrer" aria-label="02 AstraHo World, The living divine ark (new tab)">
-          <img src="../assets/orb-astraho.webp" alt="" width="480" height="480" decoding="async"><span class="orb__label">02 · ASTRAHO WORLD</span>
+          <picture class="orb-art"><source media="(max-width: 600px)" srcset="../assets/orb-astraho-mobile.webp"><img src="../assets/orb-astraho.webp" alt="" width="480" height="480" decoding="async" fetchpriority="low"></picture><span class="orb__label">02 · ASTRAHO WORLD</span>
         </a>
         <a class="orb orb--serena" data-realm="serena" href="https://protofelix.moip.ai.kr/serena/" target="_blank" rel="noopener noreferrer" aria-label="05 Serena Library, Serena’s eternal library (new tab)">
-          <img src="../assets/orb-serena.webp" alt="" width="480" height="480" decoding="async"><span class="orb__label">05 · SERENA LIBRARY</span>
+          <picture class="orb-art"><source media="(max-width: 600px)" srcset="../assets/orb-serena-mobile.webp"><img src="../assets/orb-serena.webp" alt="" width="480" height="480" decoding="async" fetchpriority="low"></picture><span class="orb__label">05 · SERENA LIBRARY</span>
         </a>
         <a class="orb orb--observatory" data-realm="observatory" href="https://protofelix.moip.ai.kr/observatory/" target="_blank" rel="noopener noreferrer" aria-label="06 The Observatory, Starlight observatory restaurant (new tab)">
-          <img src="../assets/orb-observatory.webp" alt="" width="480" height="480" decoding="async"><span class="orb__label">06 · OBSERVATORY</span>
+          <picture class="orb-art"><source media="(max-width: 600px)" srcset="../assets/orb-observatory-mobile.webp"><img src="../assets/orb-observatory.webp" alt="" width="480" height="480" decoding="async" fetchpriority="low"></picture><span class="orb__label">06 · OBSERVATORY</span>
         </a>
         <a class="orb orb--astra" data-realm="astra" href="https://protofelix.moip.ai.kr/astra/" target="_blank" rel="noopener noreferrer" aria-label="04 AstraHo Origin, The beginning of AstraHo lore (new tab)">
-          <img src="../assets/orb-astra.webp" alt="" width="480" height="480" decoding="async"><span class="orb__label">04 · ASTRAHO ORIGIN</span>
+          <picture class="orb-art"><source media="(max-width: 600px)" srcset="../assets/orb-astra-mobile.webp"><img src="../assets/orb-astra.webp" alt="" width="480" height="480" decoding="async" fetchpriority="low"></picture><span class="orb__label">04 · ASTRAHO ORIGIN</span>
         </a>
       </div>
       <div class="portal-detail" aria-label="Selected world preview">
@@ -103,6 +106,13 @@
         <a href="https://protofelix.moip.ai.kr/observatory/" target="_blank" rel="noopener noreferrer" data-realm="observatory"><span>06</span> Observatory</a>
       </div>
       <a class="scroll-to-gallery" href="#worlds">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a>
+    </section>
+
+    <section class="atlas-section" id="world-atlas" aria-labelledby="atlas-title">
+      <p>WORLD ATLAS · COSMIC CARTOGRAPHY</p>
+      <h2 id="atlas-title" tabindex="-1">World Atlas</h2>
+      <p>Public website links are not dimensional travel or expeditions.</p>
+      <p class="atlas-fallback"><a href="#worlds">Browse the six official worlds</a></p>
     </section>
 
     <section class="realms" id="worlds" aria-labelledby="worlds-title">

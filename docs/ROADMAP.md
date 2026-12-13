@@ -21,18 +21,18 @@
 - 완료 기준: 오프라인 한·영·일, 설치 가능성, 캐시 복구, 다중 탭 업데이트와 롤백
 - 위험: 캐시 정체
 
-## v2.4.0 — Living Yggdrasil (Draft; verification pending)
+## v2.4.0 — Living Yggdrasil (merged PR #4; outstanding performance and physical-device checks)
 - 목표·범위: 동적 세계수
 - 선행: v2.3.0
 - 기술: SVG/CSS 애니메이션
 - 완료 기준: 동작 감소 및 성능
 - 위험: 모션 과다
 
-## v2.5.0 — World Atlas
+## v2.5.0 — World Atlas (draft PR #5; not released)
 - 목표·범위: 세계 지도
 - 선행: v2.4.0
 - 기술: 그래프 데이터
-- 완료 기준: 경로·세계 간 관계 검증
+- 완료 기준: 경로·세계 간 관계, 실제 WebP·README, 성능 및 공개 HTTPS 검증
 - 위험: 복잡한 탐색
 
 ## v2.6.0 — The Family of Stars

@@ -35,3 +35,51 @@ jobs:
           name: browser-regression
           path: test-results/
           if-no-files-found: ignore
+  atlas-quality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m playwright install --with-deps chromium
+      - name: Isolate DOM retention and capture heap evidence
+        run: python tools/atlas_dom_diagnostics.py
+      - name: Compare actual release memory and rendering
+        run: python tools/atlas_quality.py --duration 120 --soak 300
+      - name: Lighthouse mobile comparison
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/astra-v24 test-results/atlas-quality
+          git archive be89e0f4adc775f6c4ee853e697d620e0ef2ad81 | tar -x -C /tmp/astra-v24
+          python -m http.server 8764 --bind 127.0.0.1 --directory /tmp/astra-v24 >/tmp/astra-v24.log 2>&1 &
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/astra-v25.log 2>&1 &
+          export CHROME_PATH="$(command -v google-chrome || command -v chromium)"
+          for version in 24 25; do
+            port=$((8740+version))
+            npx --yes lighthouse@12.8.2 "http://127.0.0.1:${port}/" --quiet --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="test-results/atlas-quality/lighthouse-${version}.json"
+          done
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          for path in sorted(Path('test-results/atlas-quality').glob('lighthouse-*.json')):
+              j=json.loads(path.read_text())
+              print('ATLASLIGHTHOUSE',path.name,json.dumps({k:round(v['score']*100) if v['score'] is not None else None for k,v in j['categories'].items()}))
+              for key in ('largest-contentful-paint-element','lcp-discovery-insight','lcp-breakdown-insight','cls-culprits-insight','network-dependency-tree-insight'):
+                  if key in j['audits']:print('ATLASDETAIL',key,json.dumps(j['audits'][key].get('details',{}),ensure_ascii=False)[:9000])
+              for key,value in j['audits'].items():
+                  if value.get('scoreDisplayMode') in ('binary','numeric') and value.get('score') is not None and value['score']<1:
+                      print('ATLASAUDIT',key,value.get('score'),value.get('displayValue',''))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: atlas-quality-report
+          path: test-results/atlas-quality/

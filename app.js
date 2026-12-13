@@ -19,4 +19,20 @@ const selected=new URL(location.href).searchParams.get('world');
 if(worlds.some(w=>w.id===selected)){const a=[...document.querySelectorAll('.orb')].find(a=>a.dataset.realm===selected);a?.dispatchEvent(new Event('pointerenter'));const clean=new URL(location.href);clean.searchParams.delete('world');history.replaceState(null,'',clean);}
 
 // Optional graphics must not block core links, companion or PWA.
-import('./src/components/yggdrasil.js').then(({initYggdrasil})=>initYggdrasil(document,window,localized,t)).catch(error=>console.warn('Optional Yggdrasil unavailable',error));
+import('./src/components/yggdrasil.js').then(({initYggdrasil})=>initYggdrasil(document,window,localized,t)).catch(error=>{const slot=document.querySelector('.ygg-controls-slot');if(slot)slot.dataset.failed='true';console.warn('Optional Yggdrasil unavailable',error);});
+
+// Fetch Atlas only when the user approaches it or explicitly navigates there.
+const atlasSection=document.getElementById('world-atlas');
+if(atlasSection){
+ let pending,observer;
+ const loadAtlas=()=>{observer?.disconnect();return pending??=(import('./src/components/world-atlas.js').then(({initWorldAtlas})=>initWorldAtlas(document,window,localized)).catch(error=>{console.warn('Optional World Atlas unavailable',error);atlasSection.dataset.failed='true';}));};
+ const open=()=>{if(location.hash==='#world-atlas')loadAtlas();};
+ window.addEventListener('hashchange',open);
+ for(const a of document.querySelectorAll('a[href="#world-atlas"]'))a.addEventListener('click',loadAtlas);
+ const go=document.createElement('button');go.type='button';go.className='companion-button';go.textContent=({ko:'세계관 지도에서 보기',en:'Explore in World Atlas',ja:'世界地図で探索'})[lang]??'World Atlas';
+ go.addEventListener('click',async()=>{const id=document.querySelector('.tree-section')?.dataset.active;const atlas=await loadAtlas();if(atlas)atlas.openWorld(id);else atlasSection.scrollIntoView();});
+ document.querySelector('.portal-detail')?.append(go);
+ if(location.hash==='#world-atlas')loadAtlas();
+ else if('IntersectionObserver' in window){observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))loadAtlas();},{rootMargin:'240px'});observer.observe(atlasSection);}
+ else loadAtlas();
+}
