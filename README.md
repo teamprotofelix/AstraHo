@@ -4,7 +4,7 @@
   <p><strong>One Tree. Infinite Worlds. Eternal Memories.</strong></p>
   <p>하나의 세계수. 무한한 세계. 영원한 기억.</p>
   <p><a href="https://astra.moip.ai.kr/">공식 포털 · Explore the Worlds</a></p>
-  <p>v2.5.0 · World Atlas (merged PR #5) · v2.6.0 draft · Vanilla JavaScript · Static Web · GitHub Pages</p>
+  <p>v2.6.0 · The Family of Stars (merged PR #6) · v2.7.0 review candidate · Vanilla JavaScript · Static Web · GitHub Pages</p>
   <p><a href="https://github.com/teamprotofelix/AstraHo/actions/workflows/ci.yml"><img src="https://github.com/teamprotofelix/AstraHo/actions/workflows/ci.yml/badge.svg" alt="ASTRA CI"></a></p>
 </div>
 
@@ -104,8 +104,8 @@ npm run verify
 | v2.3.0 | ASTRA Companion | PWA·개인화 (완료) |
 | v2.4.0 | Living Yggdrasil | 동적 세계수 (완료) |
 | v2.5.0 | World Atlas | 세계 지도 (merged PR #5) |
-| v2.6.0 | The Family of Stars | 승무원 아카이브 (Draft PR #6) |
-| v2.7.0 | Akashic Intelligence | 기록 검색 (계획) |
+| v2.6.0 | The Family of Stars | 승무원 아카이브 (merged PR #6) |
+| v2.7.0 | Akashic Intelligence | 공개 기록 검색·연대기·판본·정전 관제 (PR #7 검토 중) |
 | v2.8.0 | Persistent Voyage | 항해 기억 (계획) |
 | v2.9.0 | Dimensional Yggdrasil | 선택형 3D (계획) |
 | v3.0.0 | The Living World Ecosystem | 통합 생태계 (계획) |
@@ -175,3 +175,7 @@ Generated from candidate runtime with the new artwork in [CI run 49116547940](ht
 <img src="assets/akashic/knowledge-network.svg" alt="Original decorative celestial knowledge network, not canonical artwork">
 
 Public knowledge archive · multilingual local search · source ledger · knowledge graph · independent continuity. Static resources: [manifest](generated/akashic/manifest.json), [catalog](generated/akashic/catalog.json), [graph](generated/akashic/graph.json). [Review interface](https://astra-pr.moip.ai.kr/#akashic-intelligence) · [Implementation status](docs/AKASHIC_INTELLIGENCE.md). Draft; no production release claimed.
+
+### Akashic public review evidence
+
+The previous verified candidate `7fb9c1f` passed 756 browser combinations, 8 CI jobs and public HTTPS checks. [Actual Chromium review images and reports (CI artifacts)](https://github.com/teamprotofelix/AstraHo/actions/runs/49136908677). The current candidate expands all 16 type registrations and separates chronological domains, public historical editions and explicit conflicts. No new fictional public records are invented. Latest results are required before release.

@@ -70,6 +70,8 @@ def main():
                         for mode in ('archive','graph','chronicle','sources','canon'):
                             b=s.locator(f'[data-akashic-mode={mode}]');b.click();expect(b).to_have_attribute('aria-pressed','true')
                             assert_no_overflow(page,(width,lang,theme,mode))
+                            if mode=='chronicle':expect(s.locator('[data-time-domain]')).to_have_count(4)
+                            if mode=='canon':expect(s.locator('.akashic-full')).to_have_count(1)
                             count+=1
                         s.locator('[data-akashic-mode=archive]').click()
                         for q in ('마리','Marie','Ｍａｒｉｅ','マリー'):

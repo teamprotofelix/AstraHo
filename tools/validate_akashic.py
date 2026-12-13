@@ -13,7 +13,12 @@ def main():
     assert sources<=ids
     for r in catalog['records']:
         assert set(r['sourceRefs'])<=sources
-        assert set(r.get('worldRefs',[])+r.get('relatedRecordRefs',[]))<=ids
+        assert set(r.get('worldRefs',[])+r.get('relatedRecordRefs',[])+r.get('characterRefs',[])+r.get('organizationRefs',[]))<=ids
+    for collection in ('editions','conflicts'):
+        assert len({e['id'] for e in catalog[collection]})==len(catalog[collection])
+        for e in catalog[collection]:
+            assert set(e['sourceRefs'])<=sources
+            assert set(e.get('recordRefs',[e.get('recordId')]))<=ids
     for e in catalog['relations']:
         assert e['from'] in ids and e['to'] in ids and set(e['sourceRefs'])<=sources
     assert manifest['recordCount']==len(ids) and manifest['sourceCount']==len(sources)

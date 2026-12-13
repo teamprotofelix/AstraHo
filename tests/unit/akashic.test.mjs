@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {deriveCatalog} from '../../src/core/akashic-catalog.js';
+import {deriveCatalog,chronologyGroups,RECORD_TYPES} from '../../src/core/akashic-catalog.js';
 import {createIndex,search} from '../../src/core/akashic-search.js';
 const read=p=>JSON.parse(readFileSync(new URL('../../'+p,import.meta.url),'utf8'));
 const input=()=>({worlds:read('data/worlds.json'),atlas:read('data/atlas/graph.json'),family:read('data/family/catalog.json'),dictionaries:Object.fromEntries(['ko','en','ja'].map(l=>[l,read('i18n/'+l+'.json')]))});
@@ -32,7 +32,7 @@ test('private, dangling, duplicate and unsupported source data fail closed',()=>
  x=input();x.atlas.relations[0].to='missing';assert.throws(()=>deriveCatalog(x),/endpoint/);
  x=input();x.family.characters[0].sourceRefs=['missing'];assert.throws(()=>deriveCatalog(x),/unknown source/);
  x=input();x.atlas.realms.push(x.atlas.realms[0]);assert.throws(()=>deriveCatalog(x),/duplicate/);
- x=input();x.family.organizations.push({id:'synthetic',publicationStatus:'PUBLIC'});assert.throws(()=>deriveCatalog(x),/unsupported/);
+ x=input();x.family.organizations.push({id:'synthetic',publicationStatus:'PUBLIC'});assert.throws(()=>deriveCatalog(x),/missing organization worldRefs/);
  x=input();x.family.sources[0].url='javascript:alert(1)';assert.throws(()=>deriveCatalog(x),/unsafe/);
 });
 test('index/catalog ID mismatch fails rather than returning stale results',()=>{
@@ -44,4 +44,12 @@ test('1000 synthetic records: exact multilingual retrieval and bounded output',(
  const data={schemaVersion:1,records,sources:base.sources},index=createIndex(data,'ko');
  const times=[];for(let i=0;i<100;i++){const q='alias-'+(i*7),start=performance.now(),result=search(data,index,{query:q,limit:10});times.push(performance.now()-start);assert.equal(result.results[0].record.id,'synthetic:'+(i*7));}
  times.sort((a,b)=>a-b);console.log('AKASHIC_BENCHMARK',JSON.stringify({records:1000,queries:100,exactTop1:100,p95Ms:times[94]}));assert.equal(search(data,index,{limit:500}).results.length,100);
+});
+
+test('approved fixture events, editions, conflicts and non-public rejection',()=>{
+ const x=input(),base=deriveCatalog(x),sid=base.sources[0].id,localizedTitle={ko:'검사',en:'Fixture',ja:'検査'};
+ const record=(id,recordType,chronology)=>({id,recordType,entityRef:{system:'approved',id},localizedTitle,aliases:[],canonClass:'UNKNOWN',sourceRefs:[sid],edition:'test-current',publicationStatus:'PUBLIC',...(chronology?{chronology}:{})});
+ x.approved={records:[record('event-real','EVENT',{timeDomain:'REAL_TIME',start:'2026-01-01'}),record('event-story','EVENT',{timeDomain:'NARRATIVE_ORDER',sequence:2}),record('event-unknown','EVENT',{timeDomain:'UNKNOWN'}),...['LORE','TECHNOLOGY','LOCATION','DOCUMENT'].map(t=>record('test-'+t.toLowerCase(),t))],editions:[{id:'old',recordId:'event:event-real',edition:'test-previous',recordStatus:'SUPERSEDED',localizedSummary:localizedTitle,sourceRefs:[sid],publicationStatus:'PUBLIC'}],conflicts:[{id:'conflict',recordRefs:['event:event-real','event:event-story'],sourceRefs:[sid],status:'OPEN',localizedSummary:localizedTitle,publicationStatus:'PUBLIC'}]};
+ const result=deriveCatalog(x);assert.equal(RECORD_TYPES.length,16);assert.equal(result.editions.length,1);assert.equal(result.conflicts.length,1);assert.deepEqual(chronologyGroups(result).map(g=>g.domain),['REAL_TIME','NARRATIVE_ORDER','UNKNOWN']);
+ x.approved.editions[0].publicationStatus='PRIVATE';assert.throws(()=>deriveCatalog(x),/non-public/);x.approved.editions[0].publicationStatus='PUBLIC';x.approved.conflicts[0].recordRefs.push('missing');assert.throws(()=>deriveCatalog(x),/invalid conflict/);
 });

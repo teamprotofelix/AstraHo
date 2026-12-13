@@ -52,9 +52,20 @@
             "enum": [
               "WORLD",
               "CHARACTER",
-              "CONTINUITY",
+              "ORGANIZATION",
+              "AFFILIATION",
+              "EVENT",
+              "RELATIONSHIP",
               "REALM_RELATION",
-              "SOURCE"
+              "PORTAL",
+              "EXPEDITION",
+              "GROWTH",
+              "LORE",
+              "TECHNOLOGY",
+              "LOCATION",
+              "DOCUMENT",
+              "SOURCE",
+              "CONTINUITY"
             ]
           },
           "entityRef": {
@@ -70,7 +81,8 @@
                   "worlds",
                   "atlas",
                   "family",
-                  "provenance"
+                  "provenance",
+                  "approved"
                 ]
               },
               "id": {
@@ -192,6 +204,101 @@
             "type": "string",
             "format": "uri",
             "pattern": "^https://"
+          },
+          "localizedContent": {
+            "type": "object",
+            "required": [
+              "ko",
+              "en",
+              "ja"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "ko": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              },
+              "ja": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "characterRefs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9:-]*$"
+            },
+            "uniqueItems": true
+          },
+          "organizationRefs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9:-]*$"
+            },
+            "uniqueItems": true
+          },
+          "eventType": {
+            "type": "string",
+            "minLength": 1
+          },
+          "chronology": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "timeDomain"
+            ],
+            "properties": {
+              "timeDomain": {
+                "enum": [
+                  "WORLD_TIME",
+                  "REAL_TIME",
+                  "NARRATIVE_ORDER",
+                  "UNKNOWN"
+                ]
+              },
+              "calendarId": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9:-]*$"
+              },
+              "sequence": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "start": {
+                "type": "string",
+                "format": "date"
+              },
+              "localizedLabel": {
+                "type": "object",
+                "required": [
+                  "ko",
+                  "en",
+                  "ja"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "ko": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "en": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "ja": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
           }
         },
         "allOf": [
@@ -333,11 +440,147 @@
     },
     "editions": {
       "type": "array",
-      "maxItems": 0
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "publicationStatus",
+          "recordId",
+          "edition",
+          "recordStatus",
+          "localizedSummary",
+          "sourceRefs"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9:-]*$"
+          },
+          "publicationStatus": {
+            "const": "PUBLIC"
+          },
+          "recordId": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9:-]*$"
+          },
+          "edition": {
+            "type": "string",
+            "minLength": 1
+          },
+          "recordStatus": {
+            "enum": [
+              "SUPERSEDED",
+              "ARCHIVED",
+              "DISPUTED"
+            ]
+          },
+          "localizedSummary": {
+            "type": "object",
+            "required": [
+              "ko",
+              "en",
+              "ja"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "ko": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              },
+              "ja": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "sourceRefs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9:-]*$"
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          }
+        }
+      }
     },
     "conflicts": {
       "type": "array",
-      "maxItems": 0
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "publicationStatus",
+          "recordRefs",
+          "sourceRefs",
+          "status",
+          "localizedSummary"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9:-]*$"
+          },
+          "publicationStatus": {
+            "const": "PUBLIC"
+          },
+          "recordRefs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9:-]*$"
+            },
+            "uniqueItems": true,
+            "minItems": 2
+          },
+          "sourceRefs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9:-]*$"
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          },
+          "status": {
+            "enum": [
+              "OPEN",
+              "RESOLVED",
+              "UNCONFIRMED"
+            ]
+          },
+          "localizedSummary": {
+            "type": "object",
+            "required": [
+              "ko",
+              "en",
+              "ja"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "ko": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              },
+              "ja": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
     }
   }
 }

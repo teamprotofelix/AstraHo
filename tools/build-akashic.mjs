@@ -4,7 +4,7 @@ import {deriveCatalog} from '../src/core/akashic-catalog.js';
 import {createIndex} from '../src/core/akashic-search.js';
 const root=new URL('../',import.meta.url),read=p=>JSON.parse(readFileSync(new URL(p,root),'utf8'));
 const supportedLanguages=['ko','en','ja'];
-const catalog=deriveCatalog({worlds:read('data/worlds.json'),atlas:read('data/atlas/graph.json'),family:read('data/family/catalog.json'),dictionaries:Object.fromEntries(supportedLanguages.map(l=>[l,read('i18n/'+l+'.json')]))});
+const catalog=deriveCatalog({worlds:read('data/worlds.json'),atlas:read('data/atlas/graph.json'),family:read('data/family/catalog.json'),approved:read('data/akashic/public.json'),dictionaries:Object.fromEntries(supportedLanguages.map(l=>[l,read('i18n/'+l+'.json')]))});
 const json=x=>JSON.stringify(x,null,2)+'\n';
 const outputs={'catalog.json':json(catalog),'graph.json':json({schemaVersion:1,nodes:catalog.records.map(r=>({id:r.id,recordType:r.recordType,localizedTitle:r.localizedTitle})),relations:catalog.relations})};
 for(const lang of supportedLanguages)outputs['index-'+lang+'.json']=json(createIndex(catalog,lang));

@@ -42,7 +42,7 @@
 - 완료 기준: 정전 및 출처 분리
 - 위험: 정전 충돌
 
-## v2.7.0 — Akashic Intelligence (development foundation; incomplete)
+## v2.7.0 — Akashic Intelligence (expanded review candidate; verification pending)
 - 목표·범위: 기록 검색
 - 선행: v2.6.0
 - 기술: 검색 인덱스

@@ -1,4 +1,5 @@
 import {createIndex,search} from '../core/akashic-search.js';
+import {RECORD_TYPES,RECORD_STATES,TIME_DOMAINS,chronologyGroups} from '../core/akashic-catalog.js';
 const labels={
 ko:['검색 및 아카이브','지식 그래프','통합 연대기','출처 원장','정전 관제','검색','기록 유형','정전 분류','연속성','출처','전체','등록된 공개 기록 없음','즐겨찾기','즐겨찾기만','관련 기록','검색 초기화','이전','다음','기록','저장 실패','공개 자료만 사용합니다. 정전과 체험은 구별됩니다.','등록된 공개 충돌 없음','원문','판본','명시적 연결','탐색 추천','기록 ID','공개 세계','인물','출처','최근 열람'],
 en:['Search & Archive','Knowledge Graph','Akashic Chronicle','Provenance Ledger','Canon Observatory','Search','Record type','Canon class','Continuity','Source','All','No public records registered','Favorite','Favorites only','Related records','Reset search','Previous','Next','records','Storage unavailable','Public material only. Canon and simulations remain distinct.','No public conflicts registered','Original source','Edition','Explicit links','Discovery suggestions','Record ID','Official worlds','Characters','Sources','Recently viewed'],
@@ -8,6 +9,7 @@ const modes=['archive','graph','chronicle','sources','canon'];
 export async function initAkashic(doc,win){
  const section=doc.getElementById('akashic-intelligence');if(!section)return;
  const lang=doc.documentElement.lang,L=labels[lang]??labels.en;
+ const A=({ko:['세계','인물','조직','기록 상태','사건 유형','태그','정렬','관련성','제목','현실 시간','현재 판본','이전 공개 판본','판본 비교','공개 충돌','세계관 내부 시간','현실 시간','이야기 순서','미확정 시간','등록된 이전 판본 없음','공개 범위','시간 영역','연속성별 분리','상세 내용','연결된 기록','출처 참조 기록'],en:['World','Character','Organization','Record state','Event type','Tag','Sort','Relevance','Title','Real time','Current edition','Previous public editions','Edition comparison','Public conflicts','World time','Real time','Narrative order','Unknown time','No previous public editions','Publication scope','Time domain','Separated by continuity','Details','Connected records','Records citing source'],ja:['世界','人物','組織','記録状態','事件の種類','タグ','並べ替え','関連性','題名','現実時間','現在の版','以前の公開版','版の比較','公開矛盾','世界内時間','現実時間','物語順','未確定時間','以前の公開版なし','公開範囲','時間領域','連続性別','詳細','接続記録','出典参照記録']})[lang]??[];
  const read=async p=>{const res=await fetch(new URL(p,root));if(!res.ok)throw Error('Akashic data unavailable');return res.json();};
  const manifest=await read('generated/akashic/manifest.json');if(manifest.schemaVersion!==1||manifest.targetReleaseVersion!=='2.7.0')throw Error('Akashic manifest mismatch');
  const verified=async name=>{const res=await fetch(new URL('generated/akashic/'+name,root));if(!res.ok)throw Error('Akashic data unavailable');const bytes=await res.arrayBuffer();const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(x=>x.toString(16).padStart(2,'0')).join('');if(hash!==manifest.contentDigests[name])throw Error('Akashic resource digest mismatch');return JSON.parse(new TextDecoder().decode(bytes));};
@@ -25,25 +27,32 @@ export async function initAkashic(doc,win){
  const persist=()=>{try{win.localStorage.setItem(KEY,JSON.stringify(state));saveStatus.textContent='';}catch{saveStatus.textContent=L[19];}};
  const input=el('input');input.type='search';input.maxLength=200;
  const select=(values)=>{const s=el('select');for(const [value,name] of [['',L[10]],...values]){const o=el('option',name);o.value=value;s.append(o);}return s;};
- const type=select([...new Set(catalog.records.map(r=>r.recordType))].sort().map(x=>[x,x])),canon=select(['CANON','WORLD','BRANCH','SIMULATION','UNKNOWN'].map(x=>[x,x])),continuity=select([...new Set(catalog.records.map(r=>r.continuityId).filter(Boolean))].sort().map(x=>[x,x])),source=select(catalog.sources.map(x=>[x.id,x.title])),fav=el('input');fav.type='checkbox';
+ const type=select(RECORD_TYPES.map(x=>[x,x])),canon=select(['CANON','WORLD','BRANCH','SIMULATION','UNKNOWN'].map(x=>[x,x])),continuity=select([...new Set(catalog.records.map(r=>r.continuityId).filter(Boolean))].sort().map(x=>[x,x])),source=select(catalog.sources.map(x=>[x.id,x.title])),fav=el('input');fav.type='checkbox';
+ const optionsFor=kind=>catalog.records.filter(r=>r.recordType===kind).map(r=>[r.id,loc(r.localizedTitle)]);
+ const world=select(optionsFor('WORLD')),character=select(optionsFor('CHARACTER')),organization=select(optionsFor('ORGANIZATION')),recordState=select(RECORD_STATES.map(x=>[x,x])),event=select([...new Set(catalog.records.map(r=>r.eventType).filter(Boolean))].sort().map(x=>[x,x])),tag=select([...new Set(catalog.records.flatMap(r=>r.tags??[]))].sort().map(x=>[x,x])),sort=select([['relevance',A[7]],['title',A[8]],['real-time',A[9]]]);const extraControls=[world,character,organization,recordState,event,tag,sort];extraControls.forEach((c,i)=>c.dataset.akashicFilter=['world','character','organization','state','event','tag','sort'][i]);
  const wrap=(text,control)=>{const l=el('label',text);l.append(control);return l;};
- const reset=()=>{for(const c of [input,type,canon,continuity,source])c.value='';fav.checked=false;offset=0;};
+ const reset=()=>{for(const c of [input,type,canon,continuity,source,...extraControls])c.value='';fav.checked=false;offset=0;};
  const choose=(id,focus=false)=>{if(!byId.has(id))return;state.selected=id;state.recent=[id,...state.recent.filter(x=>x!==id)].slice(0,20);persist();paintDetail();paintRecent();if(focus)detail.focus();};
  const buttons=modes.map((mode,i)=>{const b=btn(L[i],()=>{state.mode=mode;offset=0;paint();persist();});b.dataset.akashicMode=mode;tabs.append(b);return b;});
  tools.append(wrap(L[5],input),wrap(L[6],type),wrap(L[7],canon),wrap(L[8],continuity),wrap(L[9],source),wrap(L[13],fav),btn(L[15],()=>{reset();state.selected=null;paint();persist();}));
+ const advanced=el('details',null,'akashic-advanced');advanced.append(el('summary',A[6]+' · '+L[6]));const advancedTools=el('div',null,'akashic-tools');extraControls.forEach((c,i)=>advancedTools.append(wrap(A[i],c)));advanced.append(advancedTools);tools.append(advanced);
  const changed=()=>{offset=0;state.selected=null;paint();persist();};
- input.addEventListener('compositionstart',()=>composing=true);input.addEventListener('compositionend',()=>{composing=false;changed();});input.addEventListener('input',()=>{if(!composing)changed();});for(const c of [type,canon,continuity,source,fav])c.addEventListener('change',changed);
+ input.addEventListener('compositionstart',()=>composing=true);input.addEventListener('compositionend',()=>{composing=false;changed();});input.addEventListener('input',()=>{if(!composing)changed();});for(const c of [type,canon,continuity,source,fav,...extraControls])c.addEventListener('change',changed);
  const openRecord=(id)=>{if(!byId.has(id))return;reset();state.mode='archive';state.selected=id;paint();section.scrollIntoView({block:'start'});choose(id,true);};
  const recordButton=(id,description)=>{const b=btn(description??loc(byId.get(id)?.localizedTitle),()=>openRecord(id));b.dataset.akashicRecord=id;return b;};
  const related=id=>catalog.relations.filter(e=>e.from===id||e.to===id).map(e=>({edge:e,id:e.from===id?e.to:e.from}));
  function paintDetail(){
   detail.replaceChildren();const r=byId.get(state.selected);if(!r)return;
   detail.append(el('h3',loc(r.localizedTitle)),el('p',[r.recordType,r.canonClass,r.recordStatus,r.continuityId].filter(Boolean).join(' · ')),el('p',L[26]+': '+r.id));
-  if(r.localizedSummary)detail.append(el('p',loc(r.localizedSummary)));
+  if(r.localizedSummary)detail.append(el('p',loc(r.localizedSummary)));if(r.localizedContent)detail.append(el('h4',A[22]),el('p',loc(r.localizedContent)));if(r.tags?.length)detail.append(el('p',A[5]+': '+r.tags.join(' · ')));detail.append(el('p',A[19]+': '+r.publicationStatus));
   const favorite=btn(L[12],()=>{state.favorites=state.favorites.includes(r.id)?state.favorites.filter(x=>x!==r.id):[...state.favorites,r.id];if(fav.checked&&!state.favorites.includes(r.id)){state.selected=null;offset=0;}persist();paint();(detail.querySelector('button')??fav).focus();});favorite.setAttribute('aria-pressed',String(state.favorites.includes(r.id)));detail.append(favorite);
   if(r.url)detail.append(el('p'),link(L[22],r.url));
   detail.append(el('h4',L[9]+' · '+L[23]));
   for(const id of r.sourceRefs){const s=sources.get(id);if(!s)continue;const p=el('p');p.append(link(s.title,s.url),doc.createTextNode(' · '+s.edition));detail.append(p);}
+  detail.append(el('h4',A[10]),el('p',r.edition),el('h4',A[11]));
+  const history=catalog.editions.filter(e=>e.recordId===r.id);
+  if(!history.length)detail.append(el('p',A[18]));
+  for(const e of history){const box=el('details',null,'akashic-edition');box.dataset.akashicEdition=e.id;box.append(el('summary',e.edition+' · '+e.recordStatus),el('h4',A[12]),el('p',A[11]+': '+loc(e.localizedSummary)),el('p',A[10]+': '+(loc(r.localizedSummary)||L[11])));for(const id of e.sourceRefs){const s=sources.get(id);box.append(link(s.title,s.url),el('p',s.edition));}detail.append(box);}
   detail.append(el('h4',L[24]));const list=el('ul');
   for(const x of related(r.id).slice(0,40)){const li=el('li');li.append(recordButton(x.id),doc.createTextNode(' · '+x.edge.type+' · '+x.edge.sourceRefs.map(s=>sources.get(s)?.title).filter(Boolean).join(', ')));list.append(li);}if(!list.children.length)list.append(el('li',L[11]));detail.append(list);
   const linked=new Set(related(r.id).map(x=>x.id));const suggestions=catalog.records.filter(x=>x.id!==r.id&&!linked.has(x.id)&&x.recordType!=='SOURCE'&&x.sourceRefs.some(s=>r.sourceRefs.includes(s))).slice(0,5);if(suggestions.length){detail.append(el('h4',L[25]+' · '+L[9]));for(const x of suggestions)detail.append(recordButton(x.id));}
@@ -64,14 +73,19 @@ export async function initAkashic(doc,win){
  function paint(){
   for(let i=0;i<buttons.length;i++)buttons[i].setAttribute('aria-pressed',String(state.mode===modes[i]));tools.hidden=state.mode!=='archive';view.replaceChildren();status.textContent='';
   if(state.mode==='archive'){
-   const result=search(catalog,index,{query:input.value,type:type.value,canon:canon.value,continuity:continuity.value,source:source.value,favorites:fav.checked?state.favorites:null,limit:12,offset});
+   const result=search(catalog,index,{query:input.value,type:type.value,canon:canon.value,continuity:continuity.value,source:source.value,world:world.value,character:character.value,organization:organization.value,state:recordState.value,event:event.value,tag:tag.value,sort:sort.value,favorites:fav.checked?state.favorites:null,limit:12,offset});
    status.textContent=result.total+' '+L[18];if(!result.total)view.append(el('p',L[11]));
    for(const {record:r,reasons} of result.results){const card=el('article',null,'akashic-card'),b=btn(loc(r.localizedTitle),()=>choose(r.id,true));b.dataset.akashicRecord=r.id;card.append(b,el('p',r.recordType+' · '+r.canonClass),el('p',loc(r.localizedSummary)));if(reasons.length)card.append(el('small',reasons.join(' · ')));view.append(card);}
    if(offset>0)view.append(btn(L[16],()=>{offset=Math.max(0,offset-12);paint();}));if(offset+12<result.total)view.append(btn(L[17],()=>{offset+=12;paint();}));
   }else if(state.mode==='graph')graph();
-  else if(state.mode==='sources'){for(const s of catalog.sources){const p=el('article',null,'akashic-card');p.append(recordButton(s.id,s.title),el('p',s.edition),link(L[22],s.url));view.append(p);}}
-  else if(state.mode==='chronicle')view.append(el('p',L[11]));
-  else if(state.mode==='canon'){view.append(el('p',L[21]));for(const c of ['CANON','WORLD','BRANCH','SIMULATION','UNKNOWN'])view.append(el('p',c+' · '+catalog.records.filter(r=>r.canonClass===c).length));}
+  else if(state.mode==='sources'){for(const s of catalog.sources){const p=el('article',null,'akashic-card');p.append(recordButton(s.id,s.title),el('p',s.edition+' · '+s.publicationStatus),link(L[22],s.url),el('p',A[24]+': '+catalog.records.filter(r=>r.id!==s.id&&r.sourceRefs.includes(s.id)).length));view.append(p);}}
+  else if(state.mode==='chronicle'){
+   view.append(el('p',A[21], 'akashic-full'));const groups=chronologyGroups(catalog);
+   for(const domain of TIME_DOMAINS){const area=el('section',null,'akashic-time-domain');area.dataset.timeDomain=domain;area.append(el('h3',A[14+TIME_DOMAINS.indexOf(domain)]));
+    const rows=groups.filter(g=>g.domain===domain);if(!rows.length)area.append(el('p',L[11]));
+    for(const g of rows){area.append(el('h4',[g.continuity,g.calendar].filter(Boolean).join(' · ')||A[17]));for(const r of g.records){const row=el('article',null,'akashic-card');row.append(recordButton(r.id),el('p',[r.chronology?.start,r.chronology?.sequence,loc(r.chronology?.localizedLabel)].filter(x=>x!==undefined&&x!=='').join(' · ')||A[17]),el('p',loc(r.localizedSummary)));area.append(row);}}view.append(area);}
+  }
+  else if(state.mode==='canon'){view.append(el('p',L[21]));for(const c of ['CANON','WORLD','BRANCH','SIMULATION','UNKNOWN'])view.append(el('p',c+' · '+catalog.records.filter(r=>r.canonClass===c).length));const box=el('section',null,'akashic-full');box.append(el('h3',A[13]));if(!catalog.conflicts.length)box.append(el('p',L[21]));for(const c of catalog.conflicts){const item=el('article',null,'akashic-card');item.dataset.akashicConflict=c.id;item.append(el('h4',c.id+' · '+c.status),el('p',loc(c.localizedSummary)));for(const id of c.recordRefs)item.append(recordButton(id));for(const id of c.sourceRefs){const s=sources.get(id);item.append(link(s.title,s.url));}box.append(item);}for(const state of RECORD_STATES)box.append(el('p',state+' · '+catalog.records.filter(r=>r.recordStatus===state).length));view.append(box);}
   paintDetail();paintRecent();
  }
  const stats=el('p',catalog.records.filter(r=>r.id.startsWith('world:')).length+' '+L[27]+' · '+catalog.records.filter(r=>r.recordType==='CHARACTER').length+' '+L[28]+' · '+catalog.sources.length+' '+L[29]);
