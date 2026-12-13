@@ -112,7 +112,7 @@ export async function initWorldAtlas(doc,win,worlds){
  function paintDetails(){
   const r=byId.get(selected);if(!r){reconcile(detail,[emptyDetail]);return;}
   if(detailCache.has(r.id)){const items=detailCache.get(r.id);const bookmark=items.find(x=>x.hasAttribute('data-atlas-bookmark'));if(bookmark)bookmark.setAttribute('aria-pressed',String(bookmarks.includes(r.id)));reconcile(detail,items);return;}
-  const items=[];
+  const items=[btn(({ko:'아카식 기록 보기',en:'View Akashic record',ja:'アカシック記録を見る'})[lang],()=>doc.dispatchEvent(new CustomEvent('astra:request-akashic',{detail:{id:'realm:'+r.id}})))];
   if(r.id==='asteria-ii-public')items.push(btn(({ko:'관련 공개 인물 보기',en:'View public characters',ja:'公開人物を見る'})[lang],()=>doc.dispatchEvent(new CustomEvent('astra:atlas-family',{detail:{id:r.id}}))));
   items.push(create('h3',r.name),create('p',r.summary),create('p',T.type+': '+r.entityType),create('p',T.canon+': '+r.canonClass+' · '+T.exploration+': '+r.explorationStatus),create('p',T.laws+': '+(r.worldLaws?.[lang]??T.unknown)),create('h4',T.source),sourceList(r.sourceRefs));
   const w=byWorld.get(r.worldRef);if(w){items.push(link(T.visit,w.url),btn(T.back,()=>{const orb=[...doc.querySelectorAll('.orb')].find(a=>a.dataset.realm===w.id);orb?.focus();doc.getElementById('tree')?.scrollIntoView();}));}

@@ -46,6 +46,7 @@ if(familySection){
  for(const a of document.querySelectorAll('a[href="#family-of-stars"]'))a.addEventListener('click',load);
  window.addEventListener('hashchange',()=>{if(location.hash==='#family-of-stars')load();});
  document.addEventListener('astra:atlas-family',async e=>{const family=await load();family?.openWorld(e.detail.id);});
+ document.addEventListener('astra:akashic-family',async e=>{const family=await load();family?.openCharacter(e.detail.id);});
  if(location.hash==='#family-of-stars'||new URL(location.href).searchParams.has('family'))load();
  else if('IntersectionObserver' in window){observer=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))load();},{rootMargin:'240px'});observer.observe(familySection);}
  else load();

@@ -169,3 +169,9 @@ Every Star Has a Name. Every Soul Has a Story. Four views, source-based profiles
 | <img src="assets/readme/family-desktop.webp" width="480" alt="Actual desktop Family archive"> | <img src="assets/readme/family-mobile.webp" width="260" alt="Actual mobile Family bonds"> |
 
 Generated from candidate runtime with the new artwork in [CI run 49116547940](https://github.com/teamprotofelix/AstraHo/actions/runs/49116547940). Only the public simulation record appears; synthetic graph fixtures never enter public data.
+
+## Akashic Intelligence — v2.7.0 review candidate
+
+<img src="assets/akashic/knowledge-network.svg" alt="Original decorative celestial knowledge network, not canonical artwork">
+
+Public knowledge archive · multilingual local search · source ledger · knowledge graph · independent continuity. Static resources: [manifest](generated/akashic/manifest.json), [catalog](generated/akashic/catalog.json), [graph](generated/akashic/graph.json). [Review interface](https://astra-pr.moip.ai.kr/#akashic-intelligence) · [Implementation status](docs/AKASHIC_INTELLIGENCE.md). Draft; no production release claimed.

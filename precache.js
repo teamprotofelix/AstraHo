@@ -5,7 +5,11 @@ self.ASTRA_PRECACHE = {
   "files": [
     [
       "app.js",
-      "608c30f4ca81a7d7c6000f23daf82aa3de6015c1"
+      "e0e196a73a5178ade27e467dd5f6eb312ee5b8b7"
+    ],
+    [
+      "assets/akashic/knowledge-network.svg",
+      "5c5569bc0474420db91cb1868eebd1efd6ee44fc"
     ],
     [
       "assets/atlas/atlas-dawn.webp",
@@ -197,11 +201,11 @@ self.ASTRA_PRECACHE = {
     ],
     [
       "src/components/akashic-intelligence.css",
-      "3a8d9e84d8aede7d299f8a6f50484ea4d6e0f1f3"
+      "73bb2cdc060bbaf1795ca37f3c02bc82db3743e4"
     ],
     [
       "src/components/akashic-intelligence.js",
-      "448b87e8009349908d289bc73fc43a210de741ba"
+      "829f9defb6ca6d17ce028f0193186a8206934697"
     ],
     [
       "src/components/family-of-stars.css",
@@ -209,7 +213,7 @@ self.ASTRA_PRECACHE = {
     ],
     [
       "src/components/family-of-stars.js",
-      "0e5637e76598c12cc48824d9657016175db1ce53"
+      "3b709c3c151e54866be74bed8bd2b799893ce9d5"
     ],
     [
       "src/components/my-universe.js",
@@ -225,7 +229,7 @@ self.ASTRA_PRECACHE = {
     ],
     [
       "src/components/world-atlas.js",
-      "06dcb664cb8e4dba8c98c2dc8d62df8cdb0fc140"
+      "90512ae9f78a683e630d728902b4521e4d3cab7a"
     ],
     [
       "src/components/world-preview.js",

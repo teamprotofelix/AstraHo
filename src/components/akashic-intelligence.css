@@ -9,3 +9,5 @@
 .akashic-card,.akashic-detail{border:1px solid var(--color-border,#8b774d);border-radius:12px;padding:15px;min-width:0}
 .akashic-card p,.akashic-detail p{margin:.65rem 0}.akashic-detail{margin-top:18px}.akashic-detail:empty{display:none}.akashic-detail button{margin:4px}.akashic-graph{width:100%;max-height:420px;grid-column:1/-1}.akashic-view ul{grid-column:1/-1;padding-left:22px}
 @media(max-width:530px){#akashic-intelligence{margin:2rem 12px}.akashic-tools label{flex-basis:100%}.akashic-tools button{flex:1 1 130px}}
+
+#akashic-intelligence::before{content:'';display:block;width:100%;aspect-ratio:32/9;background:url('../../assets/akashic/knowledge-network.svg') center/contain no-repeat;border-radius:12px;margin-bottom:18px}.akashic-recent button{margin:4px}.akashic-view>.akashic-tools{grid-column:1/-1}
