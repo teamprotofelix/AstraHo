@@ -1,6 +1,10 @@
 # Changelog
 
-## v2.4.0 (Draft; verification pending)
+## Unreleased — v2.6.0 The Family of Stars
+- Added public simulation character catalog, four localized views, source validation, SVG graph, local favorites, Atlas links and static fallback.
+- Added browser matrix and release transition test definitions. Actual CI and preview verification are separate; no release claimed.
+
+## v2.4.0 (merged PR #4)
 - SVG energy paths, heart, constellation mode, effects controls and accessible favorite markers. Refined geometry against the official artwork, isolated optional module loading, added dedicated browser and real release transition tests. PWA status is controller-scoped; real release tests verify two-tab waiting, exact controller version, complete cached resource hashes and the served app module. Added optimized light/dark constellation WebP backgrounds to the verified cache; real transition tests now wait for tab-local registration propagation and verify exact target activation before navigation. CI and visual review pending.
 
 ## v2.3.0 (merged PR #3)
@@ -24,7 +28,7 @@
 - Security: existing CSP and local-only runtime retained.
 - Testing: independent baseline URL and artwork hash fixtures; six emulated viewports. See CI for actual results.
 
-## Unreleased — v2.5.0 World Atlas
+## v2.5.0 World Atlas (merged PR #5)
 
 - Initial public graph and schema, SVG map, filters, conservative route discovery and independent Atlas enhancement.
 - Fixed: route state invalidates on selection/filter/mode changes, routes respect visible realms and access filters, and keyboard focus survives bookmark changes.
@@ -33,4 +37,4 @@
 - Performance review: reuse Atlas SVG nodes and artwork across repeated paints, defer first service worker registration until load, and prioritize the official world-tree image over orb images. Re-measure on the same CI environment.
 - Performance remediation: responsive tree derivative, stable control space, lazy Atlas loading, bounded HTML node caches, isolated DOM/heap diagnostics and cold-start regression.
 - Performance: six verified 192px mobile orb derivatives, reduced mobile blur surfaces, equal-workload plain-input controls and five-minute keyboard soak.
-- Target version metadata is 2.5.0 in the development branch; no release or preview deployment claimed.
+- PR #5 merged; public deployment status is independent.

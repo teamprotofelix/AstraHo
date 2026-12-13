@@ -4,7 +4,7 @@
   <p><strong>One Tree. Infinite Worlds. Eternal Memories.</strong></p>
   <p>하나의 세계수. 무한한 세계. 영원한 기억.</p>
   <p><a href="https://astra.moip.ai.kr/">공식 포털 · Explore the Worlds</a></p>
-  <p>v2.5.0 · World Atlas (Draft PR #5) · Vanilla JavaScript · Static Web · GitHub Pages</p>
+  <p>v2.5.0 · World Atlas (merged PR #5) · v2.6.0 draft · Vanilla JavaScript · Static Web · GitHub Pages</p>
   <p><a href="https://github.com/teamprotofelix/AstraHo/actions/workflows/ci.yml"><img src="https://github.com/teamprotofelix/AstraHo/actions/workflows/ci.yml/badge.svg" alt="ASTRA CI"></a></p>
 </div>
 
@@ -103,8 +103,8 @@ npm run verify
 | v2.2.0 | Celestial Interface | 테마·다국어·UI/UX (완료) |
 | v2.3.0 | ASTRA Companion | PWA·개인화 (완료) |
 | v2.4.0 | Living Yggdrasil | 동적 세계수 (완료) |
-| v2.5.0 | World Atlas | 세계 지도 (Draft PR #5) |
-| v2.6.0 | The Family of Stars | 승무원 아카이브 (계획) |
+| v2.5.0 | World Atlas | 세계 지도 (merged PR #5) |
+| v2.6.0 | The Family of Stars | 승무원 아카이브 (Draft PR #6) |
 | v2.7.0 | Akashic Intelligence | 기록 검색 (계획) |
 | v2.8.0 | Persistent Voyage | 항해 기억 (계획) |
 | v2.9.0 | Dimensional Yggdrasil | 선택형 3D (계획) |
@@ -147,4 +147,10 @@ flowchart LR
  Atlas <--> Tree["Living Yggdrasil"]
  Atlas <--> Companion["Companion favorites"]
 ```
-No approved portal or expedition records are currently asserted; empty archive states are intentional. The six official links remain in `data/worlds.json`. Public catalog connections are not dimensional travel. No story expeditions or access rights are asserted without approved evidence. See [World Atlas](docs/WORLD_ATLAS.md). This is a draft, not a completed release.
+No approved portal or expedition records are currently asserted; empty archive states are intentional. The six official links remain in `data/worlds.json`. Public catalog connections are not dimensional travel. No story expeditions or access rights are asserted without approved evidence. See [World Atlas](docs/WORLD_ATLAS.md). PR #5 merged; public deployment verification is tracked separately.
+
+## The Family of Stars — v2.6.0 development preview
+
+<img src="assets/family/symbols/unknown-person.svg" width="160" alt="Decorative neutral constellation symbol, not a character portrait">
+
+Every Star Has a Name. Every Soul Has a Story. Four views, source-based profiles, independent local favorites and Atlas integration. Initial public scope: one ASTERIA-II simulation character; no approved organizations, bonds or growth records. [Review interface](https://astra-pr.moip.ai.kr/#family-of-stars) · [Design and remaining checks](docs/FAMILY_OF_STARS.md) · [Canon policy](docs/WORLD_CANON.md). Actual screenshots and performance results must be collected from CI; no release claimed.

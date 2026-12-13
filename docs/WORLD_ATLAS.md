@@ -1,4 +1,4 @@
-# World Atlas — v2.5.0 (Draft PR #5)
+# World Atlas — v2.5.0 (merged PR #5)
 
 The six official service references resolve from the existing catalog. ASTRA is a public catalog hub; the ASTERIA-II public bridge is classified SIMULATION from its pinned public README. No private archive content is committed. UNKNOWN means unconfirmed, not unvisited. Initial data: eight realms, six catalog relations, zero verified travel portals and zero approved expeditions. No fabricated access or dates.
 
