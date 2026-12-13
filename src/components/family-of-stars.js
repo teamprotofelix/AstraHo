@@ -1,4 +1,4 @@
-import {filterCharacters,visibleRelationships,readFamilyState} from '../core/family-catalog.js';
+import {filterCharacters,visibleRelationships,readFamilyState,emptyFilters} from '../core/family-catalog.js';
 const labels={
  ko:['인물 아카이브','별의 인연','조직','성장 연대기','검색','세계','정전','연속성','조직','활동 상태','즐겨찾기만','전체','초기화','공개 기록 없음','즐겨찾기','지도에서 보기','출처 및 판본','정보 미확정','확대','축소','중앙 정렬','저장 실패','관계 유형','관련 인물','전문 분야'],
  en:['Crew Archive','Stellar Bonds','Organization','Growth Chronicle','Search','World','Canon','Continuity','Organization','Activity','Favorites only','All','Reset','No public records','Favorite','View in Atlas','Sources and edition','Unknown','Zoom in','Zoom out','Center','Storage unavailable','Relationship type','Characters','Specialties'],
@@ -17,19 +17,26 @@ export async function initFamily(doc,win,worlds){
  const wrap=(text,control)=>{const l=el('label',text);l.append(control);return l;};
  const options=(values)=>{const s=el('select');for(const [v,t] of [['',L[11]],...values]){const o=el('option',t);o.value=v;s.append(o);}return s;};
  const sourceMap=new Map(data.sources.map(s=>[s.id,s]));
- const worldName=id=>worlds.find(w=>w.id===id)?.localizedName??(id==='asteria-ii-public'?'ASTERIA-II':id);
+ const worldName=id=>worlds.find(w=>w.id===id)?.name??(id==='asteria-ii-public'?'ASTERIA-II':id);
  const panel=el('div',null,'family-panel'),detail=el('div',null,'family-profile'),list=el('div',null,'family-list'),status=el('p'),saveStatus=el('p'),view=el('div'),tools=el('div',null,'family-tools'),tabs=el('div',null,'family-modes');
  status.setAttribute('role','status');saveStatus.setAttribute('role','status');
  const search=el('input');search.type='search';const worldFilter=options([...new Set(data.characters.flatMap(c=>c.worldRefs))].map(id=>[id,worldName(id)]));
  const canon=options(['CANON','WORLD','BRANCH','SIMULATION','UNKNOWN'].map(x=>[x,x])),continuity=options(data.continuities.map(c=>[c.id,loc(c.localizedName)])),org=options(data.organizations.map(c=>[c.id,loc(c.localizedName)])),activity=options(['ACTIVE','INACTIVE','UNKNOWN'].map(x=>[x,x])),type=options([...new Set(data.relationships.map(r=>r.relationshipType))].map(x=>[x,x]));
  const fav=el('input');fav.type='checkbox';
  const persist=()=>{try{win.localStorage.setItem(KEY,JSON.stringify(state));saveStatus.textContent='';}catch{saveStatus.textContent=L[21];}};
- const select=id=>{state.selected=id;persist();paint();};
+ const select=id=>{state.selected=id;paint();persist();};
  const tabButtons=modes.map((m,i)=>{const b=button(L[i],()=>{state.mode=m;persist();paint();});b.dataset.familyMode=m;tabs.append(b);return b;});
- const clearFilters=()=>{search.value=worldFilter.value=canon.value=continuity.value=org.value=activity.value=type.value='';fav.checked=false;};
- const reset=()=>{clearFilters();state.selected=null;state.favorites=[];state.mode='archive';persist();paint();};
- tools.append(wrap(L[4],search),wrap(L[5],worldFilter),wrap(L[6],canon),wrap(L[7],continuity),wrap(L[8],org),wrap(L[9],activity),wrap(L[22],type),wrap(L[10],fav),button(L[12],reset));
- search.addEventListener('input',paint);for(const e of [worldFilter,canon,continuity,org,activity,type,fav])e.addEventListener('change',paint);
+ const controls={query:search,world:worldFilter,canon,continuity,organization:org,activity,type};
+ const applyFilters=()=>{for(const [k,c] of Object.entries(controls)){c.value=state.filters[k];if(c.tagName==='SELECT'&&c.selectedIndex<0)c.value='';}fav.checked=state.filters.favoritesOnly;};
+ const saveFilters=()=>{state.filters={...Object.fromEntries(Object.entries(controls).map(([k,c])=>[k,c.value])),favoritesOnly:fav.checked};};
+ const clearFilters=()=>{state.filters=emptyFilters();applyFilters();};
+ const reset=()=>{clearFilters();paint();persist();};
+ const resetPersonalization=()=>{clearFilters();state.selected=null;state.favorites=[];state.mode='archive';paint();persist();};
+ const resetLabel=({ko:'개인화 전체 초기화',en:'Reset all personalization',ja:'個人設定をすべてリセット'})[lang];
+ const resetConfirm=({ko:'즐겨찾기와 모든 개인 설정을 삭제하시겠습니까?',en:'Delete favorites and all personal settings?',ja:'お気に入りと個人設定をすべて削除しますか？'})[lang];
+ search.maxLength=200;applyFilters();
+ tools.append(wrap(L[4],search),wrap(L[5],worldFilter),wrap(L[6],canon),wrap(L[7],continuity),wrap(L[8],org),wrap(L[9],activity),wrap(L[22],type),wrap(L[10],fav),button(L[12],reset),button(resetLabel,()=>{if(win.confirm(resetConfirm))resetPersonalization();}));
+ const changed=()=>{saveFilters();paint();persist();};search.addEventListener('input',changed);for(const e of [worldFilter,canon,continuity,org,activity,type,fav])e.addEventListener('change',changed);
  const svg=doc.createElementNS('http://www.w3.org/2000/svg','svg');svg.classList.add('family-graph');svg.setAttribute('role','group');svg.setAttribute('aria-label',L[1]);
  const sv=(tag,attrs)=>{const n=doc.createElementNS(svg.namespaceURI,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));return n;};
  const defs=sv('defs',{}),arrow=sv('marker',{id:'family-arrow',viewBox:'0 0 10 10',refX:10,refY:5,markerWidth:5,markerHeight:5,orient:'auto-start-reverse'});arrow.append(sv('path',{d:'M 0 0 L 10 5 L 0 10 z',fill:'currentColor'}));defs.append(arrow);
@@ -37,15 +44,17 @@ export async function initFamily(doc,win,worlds){
  const graphTools=el('div',null,'family-tools');graphTools.append(button(L[18],()=>{zoom=Math.min(4,zoom*1.25);camera();}),button(L[19],()=>{zoom=Math.max(.5,zoom/1.25);camera();}),button(L[20],()=>{zoom=1;[cx,cy]=coords.get(state.selected)??[320,180];camera();}));
  svg.setAttribute('tabindex','0');svg.addEventListener('keydown',e=>{if(e.target!==svg)return;const move={ArrowLeft:[-30,0],ArrowRight:[30,0],ArrowUp:[0,-30],ArrowDown:[0,30]}[e.key];if(move){e.preventDefault();cx+=move[0]/zoom;cy+=move[1]/zoom;camera();}});
  const pointers=new Map();let dragged=false;
- svg.addEventListener('pointerdown',e=>{if(e.button!==0||pointers.size>=2)return;if(!pointers.size)dragged=false;pointers.set(e.pointerId,[e.clientX,e.clientY]);svg.setPointerCapture(e.pointerId);});
- svg.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;const old=pointers.get(e.pointerId),next=[e.clientX,e.clientY],other=[...pointers].find(([k])=>k!==e.pointerId)?.[1],rect=svg.getBoundingClientRect();if(!rect.width)return;if(Math.hypot(next[0]-old[0],next[1]-old[1])>2)dragged=true;if(other){const d=Math.hypot(old[0]-other[0],old[1]-other[1]);if(d>0)zoom=Math.max(.5,Math.min(4,zoom*Math.hypot(next[0]-other[0],next[1]-other[1])/d));}else{cx-=(next[0]-old[0])*640/(rect.width*zoom);cy-=(next[1]-old[1])*640/(rect.width*zoom);}pointers.set(e.pointerId,next);camera();});
- for(const event of ['pointerup','pointercancel','lostpointercapture'])svg.addEventListener(event,e=>pointers.delete(e.pointerId));
+ svg.addEventListener('pointerdown',e=>{if(e.button!==0||pointers.size>=2)return;if(!pointers.size)dragged=false;pointers.set(e.pointerId,[e.clientX,e.clientY,e.clientX,e.clientY]);if(pointers.size===2){dragged=true;for(const id of pointers.keys())svg.setPointerCapture(id);}});
+ svg.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;const old=pointers.get(e.pointerId),next=[e.clientX,e.clientY],other=[...pointers].find(([k])=>k!==e.pointerId)?.[1],rect=svg.getBoundingClientRect();if(!rect.width)return;if(!dragged&&Math.hypot(next[0]-old[2],next[1]-old[3])<6)return;if(!dragged){dragged=true;svg.setPointerCapture(e.pointerId);}if(other){const d=Math.hypot(old[0]-other[0],old[1]-other[1]);if(d>0)zoom=Math.max(.5,Math.min(4,zoom*Math.hypot(next[0]-other[0],next[1]-other[1])/d));}else{cx-=(next[0]-old[0])*640/(rect.width*zoom);cy-=(next[1]-old[1])*640/(rect.width*zoom);}pointers.set(e.pointerId,[...next,old[2],old[3]]);camera();});
+ for(const event of ['pointerup','pointercancel','lostpointercapture'])win.addEventListener(event,e=>pointers.delete(e.pointerId));
+ svg.addEventListener('pointerleave',e=>{if(!svg.hasPointerCapture(e.pointerId))pointers.delete(e.pointerId);});
  camera();
  const reconcile=(parent,items)=>{for(const child of [...parent.children])if(!items.includes(child))child.remove();for(let i=0;i<items.length;i++)if(parent.children[i]!==items[i])parent.insertBefore(items[i],parent.children[i]??null);};
  const portrait=c=>{const image=el('img');image.alt='';image.width=80;image.height=80;image.loading='lazy';const fallback=new URL('assets/family/symbols/unknown-person.svg',root).href;image.src=c.portrait?.path?.match(/^assets\/family\/portraits\/[a-z0-9-]+\.webp$/)?new URL(c.portrait.path,root).href:fallback;image.addEventListener('error',()=>{if(image.src!==fallback)image.src=fallback;},{once:true});return image;};
  function sources(refs){const ul=el('ul');for(const id of refs){const s=sourceMap.get(id);if(!s||s.publicationStatus!=='PUBLIC'||!s.url.startsWith('https://'))continue;const li=el('li'),a=el('a',s.title+' · '+s.edition);a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';li.append(a);ul.append(li);}return ul;}
  function graph(){
-  coords=new Map(visible.map((c,i)=>{const a=2*Math.PI*i/Math.max(1,visible.length)-Math.PI/2;return [c.id,visible.length===1?[320,180]:[320+235*Math.cos(a),180+125*Math.sin(a)]];}));
+  const n=visible.length,cols=Math.ceil(Math.sqrt(n*16/9)),spacing=76;
+  coords=new Map(visible.map((c,i)=>{if(n>12)return [320+(i%cols-(cols-1)/2)*spacing,180+(Math.floor(i/cols)-(Math.ceil(n/cols)-1)/2)*spacing];const a=2*Math.PI*i/Math.max(1,n)-Math.PI/2;return [320+(n===1?0:235*Math.cos(a)),180+(n===1?0:125*Math.sin(a))];}).map((xy,i)=>[visible[i].id,xy]));
   const relations=visibleRelationships(data,visible,type.value),children=[defs];
   for(const r of relations){if(!edges.has(r.id))edges.set(r.id,sv('line',{}));const e=edges.get(r.id),[x1,y1]=coords.get(r.fromCharacterId),[x2,y2]=coords.get(r.toCharacterId),d=Math.hypot(x2-x1,y2-y1)||1;for(const [k,v] of Object.entries({x1,y1,x2:x2-20*(x2-x1)/d,y2:y2-20*(y2-y1)/d}))e.setAttribute(k,v);if(r.direction==='DIRECTED')e.setAttribute('marker-end','url(#family-arrow)');else e.removeAttribute('marker-end');e.setAttribute('data-active',String([r.fromCharacterId,r.toCharacterId].includes(state.selected)));children.push(e);}
   for(const c of visible){if(!nodes.has(c.id)){const g=sv('g',{role:'button',tabindex:0,'aria-label':loc(c.localizedName)}),circle=sv('circle',{r:17}),t=sv('text',{y:33,'text-anchor':'middle'});t.textContent=loc(c.localizedName);g.append(circle,t);g.addEventListener('click',()=>{if(!dragged)select(c.id);});g.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();select(c.id);}});nodes.set(c.id,g);}const g=nodes.get(c.id);g.setAttribute('transform','translate('+coords.get(c.id).join(' ')+')');g.setAttribute('data-active',String(c.id===state.selected));g.setAttribute('aria-pressed',String(c.id===state.selected));children.push(g);}
@@ -74,8 +83,8 @@ export async function initFamily(doc,win,worlds){
   else panel.replaceChildren(el('p',visible.length?L[23]:L[13]));
   profile();if(old&&!visible.some(c=>c.id===old))search.focus();if(wasFav&&!state.selected)fav.focus();
  }
- win.addEventListener('storage',e=>{if(e.key===KEY||e.key===null){state=read();paint();}});
+ win.addEventListener('storage',e=>{if(e.key===KEY||e.key===null){state=read();applyFilters();paint();}});
  view.append(tabs,tools,status,saveStatus,list,panel,detail);section.append(view);section.querySelector('.family-fallback').hidden=true;section.dataset.ready='true';
- const deep=new URL(win.location.href).searchParams.get('family');if(ids.has(deep))state.selected=deep;paint();
- return {openWorld(id){clearFilters();state.selected=null;state.mode='archive';worldFilter.value=id;paint();section.scrollIntoView();section.querySelector('h2').focus();}};
+ const deep=new URL(win.location.href).searchParams.get('family');if(ids.has(deep)){clearFilters();state.selected=deep;}paint();
+ return {openWorld(id){clearFilters();state.selected=null;state.mode='archive';worldFilter.value=id;saveFilters();paint();persist();section.scrollIntoView();section.querySelector('h2').focus();}};
 }
