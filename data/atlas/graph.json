@@ -1,0 +1,210 @@
+{
+  "realms": [
+    {
+      "id": "atlas-origin",
+      "entityType": "ORIGIN",
+      "localizedName": {
+        "ko": "아스트라 · 세계수",
+        "en": "ASTRA · Yggdrasil",
+        "ja": "アストラ · 世界樹"
+      },
+      "localizedSummary": {
+        "ko": "여섯 공개 세계로 이어지는 관문.",
+        "en": "Gateway to six public worlds.",
+        "ja": "六つの公開世界への入口。"
+      },
+      "canonClass": "UNKNOWN",
+      "explorationStatus": "UNKNOWN",
+      "continuityId": "public-portal",
+      "sourceRefs": [
+        "portal"
+      ],
+      "publicationStatus": "PUBLIC"
+    },
+    {
+      "id": "marie",
+      "entityType": "OFFICIAL_LINK",
+      "worldRef": "marie",
+      "canonClass": "UNKNOWN",
+      "explorationStatus": "UNKNOWN",
+      "continuityId": "public-portal",
+      "sourceRefs": [
+        "portal"
+      ],
+      "publicationStatus": "PUBLIC"
+    },
+    {
+      "id": "astraho",
+      "entityType": "OFFICIAL_LINK",
+      "worldRef": "astraho",
+      "canonClass": "UNKNOWN",
+      "explorationStatus": "UNKNOWN",
+      "continuityId": "public-portal",
+      "sourceRefs": [
+        "portal"
+      ],
+      "publicationStatus": "PUBLIC"
+    },
+    {
+      "id": "skuld",
+      "entityType": "OFFICIAL_LINK",
+      "worldRef": "skuld",
+      "canonClass": "UNKNOWN",
+      "explorationStatus": "UNKNOWN",
+      "continuityId": "public-portal",
+      "sourceRefs": [
+        "portal"
+      ],
+      "publicationStatus": "PUBLIC"
+    },
+    {
+      "id": "astra",
+      "entityType": "OFFICIAL_LINK",
+      "worldRef": "astra",
+      "canonClass": "UNKNOWN",
+      "explorationStatus": "UNKNOWN",
+      "continuityId": "public-portal",
+      "sourceRefs": [
+        "portal"
+      ],
+      "publicationStatus": "PUBLIC"
+    },
+    {
+      "id": "serena",
+      "entityType": "OFFICIAL_LINK",
+      "worldRef": "serena",
+      "canonClass": "UNKNOWN",
+      "explorationStatus": "UNKNOWN",
+      "continuityId": "public-portal",
+      "sourceRefs": [
+        "portal"
+      ],
+      "publicationStatus": "PUBLIC"
+    },
+    {
+      "id": "observatory",
+      "entityType": "OFFICIAL_LINK",
+      "worldRef": "observatory",
+      "canonClass": "UNKNOWN",
+      "explorationStatus": "UNKNOWN",
+      "continuityId": "public-portal",
+      "sourceRefs": [
+        "portal"
+      ],
+      "publicationStatus": "PUBLIC"
+    },
+    {
+      "id": "asteria-ii-public",
+      "entityType": "PUBLIC_SIMULATION",
+      "localizedName": {
+        "ko": "아스테리아-II 공개 함교",
+        "en": "ASTERIA-II public bridge",
+        "ja": "ASTERIA-II 公開艦橋"
+      },
+      "localizedSummary": {
+        "ko": "가상 항해 및 관측 시뮬레이션. 본편 원정과 별개.",
+        "en": "Fictional voyage and observation simulation; separate from canon.",
+        "ja": "架空の航海・観測シミュレーション。本編の遠征とは別。"
+      },
+      "canonClass": "SIMULATION",
+      "explorationStatus": "UNKNOWN",
+      "continuityId": "asteria-ii-public",
+      "sourceRefs": [
+        "bridge"
+      ],
+      "publicationStatus": "PUBLIC"
+    }
+  ],
+  "relations": [
+    {
+      "id": "link-marie",
+      "from": "atlas-origin",
+      "to": "marie",
+      "relationType": "CONNECTED_TO",
+      "direction": "DIRECTED",
+      "canonClass": "UNKNOWN",
+      "sourceRefs": [
+        "portal"
+      ],
+      "publicationStatus": "PUBLIC"
+    },
+    {
+      "id": "link-astraho",
+      "from": "atlas-origin",
+      "to": "astraho",
+      "relationType": "CONNECTED_TO",
+      "direction": "DIRECTED",
+      "canonClass": "UNKNOWN",
+      "sourceRefs": [
+        "portal"
+      ],
+      "publicationStatus": "PUBLIC"
+    },
+    {
+      "id": "link-skuld",
+      "from": "atlas-origin",
+      "to": "skuld",
+      "relationType": "CONNECTED_TO",
+      "direction": "DIRECTED",
+      "canonClass": "UNKNOWN",
+      "sourceRefs": [
+        "portal"
+      ],
+      "publicationStatus": "PUBLIC"
+    },
+    {
+      "id": "link-astra",
+      "from": "atlas-origin",
+      "to": "astra",
+      "relationType": "CONNECTED_TO",
+      "direction": "DIRECTED",
+      "canonClass": "UNKNOWN",
+      "sourceRefs": [
+        "portal"
+      ],
+      "publicationStatus": "PUBLIC"
+    },
+    {
+      "id": "link-serena",
+      "from": "atlas-origin",
+      "to": "serena",
+      "relationType": "CONNECTED_TO",
+      "direction": "DIRECTED",
+      "canonClass": "UNKNOWN",
+      "sourceRefs": [
+        "portal"
+      ],
+      "publicationStatus": "PUBLIC"
+    },
+    {
+      "id": "link-observatory",
+      "from": "atlas-origin",
+      "to": "observatory",
+      "relationType": "CONNECTED_TO",
+      "direction": "DIRECTED",
+      "canonClass": "UNKNOWN",
+      "sourceRefs": [
+        "portal"
+      ],
+      "publicationStatus": "PUBLIC"
+    }
+  ],
+  "portals": [],
+  "expeditions": [],
+  "sources": [
+    {
+      "id": "portal",
+      "title": "ASTRA public catalog",
+      "url": "https://astra.moip.ai.kr/",
+      "edition": "be89e0f4adc775f6c4ee853e697d620e0ef2ad81",
+      "publicationStatus": "PUBLIC"
+    },
+    {
+      "id": "bridge",
+      "title": "ASTERIA II — Living Starship README",
+      "url": "https://github.com/teamprotofelix/asteria_bridge/blob/46f693e847030d354631735cd29b48ecabd9b8ff/README.md",
+      "edition": "46f693e847030d354631735cd29b48ecabd9b8ff",
+      "publicationStatus": "PUBLIC"
+    }
+  ]
+}

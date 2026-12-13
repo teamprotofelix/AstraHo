@@ -1,0 +1,515 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "realms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "sourceRefs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "publicationStatus": {
+            "const": "PUBLIC"
+          },
+          "canonClass": {
+            "enum": [
+              "CANON",
+              "WORLD",
+              "BRANCH",
+              "SIMULATION",
+              "UNKNOWN"
+            ]
+          },
+          "entityType": {
+            "enum": [
+              "ORIGIN",
+              "OFFICIAL_LINK",
+              "PUBLIC_SIMULATION",
+              "STORY_REALM"
+            ]
+          },
+          "worldRef": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "localizedName": {
+            "type": "object",
+            "required": [
+              "ko",
+              "en",
+              "ja"
+            ],
+            "properties": {
+              "ko": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              },
+              "ja": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          },
+          "localizedSummary": {
+            "type": "object",
+            "required": [
+              "ko",
+              "en",
+              "ja"
+            ],
+            "properties": {
+              "ko": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              },
+              "ja": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          },
+          "explorationStatus": {
+            "enum": [
+              "VISITED",
+              "OBSERVED",
+              "CANDIDATE",
+              "UNEXPLORED",
+              "UNKNOWN"
+            ]
+          },
+          "continuityId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "worldLaws": {
+            "type": "object",
+            "required": [
+              "ko",
+              "en",
+              "ja"
+            ],
+            "properties": {
+              "ko": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              },
+              "ja": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "sourceRefs",
+          "publicationStatus",
+          "canonClass",
+          "entityType",
+          "explorationStatus",
+          "continuityId"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "entityType": {
+                  "const": "OFFICIAL_LINK"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "worldRef"
+              ],
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "localizedName"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "localizedSummary"
+                    ]
+                  }
+                ]
+              }
+            },
+            "else": {
+              "required": [
+                "localizedName",
+                "localizedSummary"
+              ],
+              "not": {
+                "required": [
+                  "worldRef"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "sourceRefs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "publicationStatus": {
+            "const": "PUBLIC"
+          },
+          "canonClass": {
+            "enum": [
+              "CANON",
+              "WORLD",
+              "BRANCH",
+              "SIMULATION",
+              "UNKNOWN"
+            ]
+          },
+          "from": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "to": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "relationType": {
+            "enum": [
+              "CONNECTED_TO",
+              "ORIGIN_OF",
+              "ALLIED_WITH",
+              "EXPEDITION_ROUTE",
+              "PORTAL_LINK",
+              "OBSERVES",
+              "BRANCH_OF"
+            ]
+          },
+          "direction": {
+            "enum": [
+              "DIRECTED",
+              "BIDIRECTIONAL"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "sourceRefs",
+          "publicationStatus",
+          "canonClass",
+          "from",
+          "to",
+          "relationType",
+          "direction"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "portals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "sourceRefs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "publicationStatus": {
+            "const": "PUBLIC"
+          },
+          "canonClass": {
+            "enum": [
+              "CANON",
+              "WORLD",
+              "BRANCH",
+              "SIMULATION",
+              "UNKNOWN"
+            ]
+          },
+          "from": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "to": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "direction": {
+            "enum": [
+              "DIRECTED",
+              "BIDIRECTIONAL"
+            ]
+          },
+          "type": {
+            "enum": [
+              "OBSERVATION_WINDOW",
+              "EXPEDITION_PORTAL",
+              "VESSEL_PASSAGE",
+              "DOCKING_GATEWAY"
+            ]
+          },
+          "access": {
+            "enum": [
+              "OPEN",
+              "INVITATION_REQUIRED",
+              "OBSERVATION_ONLY",
+              "RESTRICTED",
+              "UNKNOWN"
+            ]
+          },
+          "conditions": {
+            "type": "object",
+            "required": [
+              "ko",
+              "en",
+              "ja"
+            ],
+            "properties": {
+              "ko": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              },
+              "ja": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "sourceRefs",
+          "publicationStatus",
+          "canonClass",
+          "from",
+          "to",
+          "direction",
+          "type",
+          "access",
+          "conditions"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "expeditions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "sourceRefs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "publicationStatus": {
+            "const": "PUBLIC"
+          },
+          "canonClass": {
+            "enum": [
+              "CANON",
+              "WORLD",
+              "BRANCH",
+              "SIMULATION",
+              "UNKNOWN"
+            ]
+          },
+          "originRealmId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "destinationRealmId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "continuityId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "title": {
+            "type": "object",
+            "required": [
+              "ko",
+              "en",
+              "ja"
+            ],
+            "properties": {
+              "ko": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              },
+              "ja": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          },
+          "localizedSummary": {
+            "type": "object",
+            "required": [
+              "ko",
+              "en",
+              "ja"
+            ],
+            "properties": {
+              "ko": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              },
+              "ja": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          },
+          "status": {
+            "enum": [
+              "PLANNED",
+              "OBSERVED",
+              "IN_PROGRESS",
+              "RETURNED",
+              "UNRESOLVED",
+              "UNKNOWN"
+            ]
+          },
+          "date": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "sourceRefs",
+          "publicationStatus",
+          "canonClass",
+          "originRealmId",
+          "destinationRealmId",
+          "continuityId",
+          "title",
+          "localizedSummary",
+          "status"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          },
+          "edition": {
+            "type": "string",
+            "minLength": 1
+          },
+          "publicationStatus": {
+            "const": "PUBLIC"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "url",
+          "edition",
+          "publicationStatus"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "realms",
+    "relations",
+    "portals",
+    "expeditions",
+    "sources"
+  ],
+  "additionalProperties": false
+}
