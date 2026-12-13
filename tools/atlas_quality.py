@@ -15,7 +15,8 @@ def sample(browser,url,version,duration):
     ctx=browser.new_context(viewport={'width':1440,'height':900},service_workers='block',color_scheme='dark')
     page=ctx.new_page();page.goto(url);expect(page.locator('.ygg-controls')).to_be_visible()
     atlas=page.locator('#world-atlas')
-    if version=='2.5.0':expect(atlas).to_have_attribute('data-ready','true')
+    if version=='2.5.0':
+        atlas.scroll_into_view_if_needed();expect(atlas).to_have_attribute('data-ready','true')
     cdp=ctx.new_cdp_session(page);cdp.send('Performance.enable')
     samples=[];start=time.monotonic();cycles=0
     def snap():

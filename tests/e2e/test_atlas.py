@@ -38,7 +38,7 @@ def matrix(browser,url):
 def interactions(browser,url):
     context=browser.new_context(viewport={'width':1280,'height':900},service_workers='block')
     page=context.new_page();page.goto(url)
-    atlas=page.locator('#world-atlas')
+    atlas=page.locator('#world-atlas');atlas.scroll_into_view_if_needed()
     expect(atlas).to_have_attribute('data-ready','true')
     atlas.locator('.atlas-list button[data-id="marie"]').focus()
     page.keyboard.press('Enter')
@@ -72,14 +72,14 @@ def interactions(browser,url):
     expect(bookmark).to_have_attribute('aria-pressed','true')
     svg=atlas.locator('.atlas-map svg')
     expect(svg.locator('.atlas-chart-art')).to_have_count(1)
-    page.evaluate("window.__atlasArt=document.querySelector('.atlas-chart-art');window.__atlasNode=document.querySelector('.atlas-node')")
+    page.evaluate("window.__atlasArt=document.querySelector('.atlas-chart-art');window.__atlasNode=document.querySelector('.atlas-node');window.__atlasButton=document.querySelector('.atlas-list button')")
     for _ in range(20):
         for mode in ('portal','expedition','realm'):
             atlas.locator(f'[data-mode={mode}]').click()
         atlas.locator('input[type=search]').fill('marie')
         atlas.locator('input[type=search]').fill('')
-    assert page.evaluate("window.__atlasArt===document.querySelector('.atlas-chart-art')&&window.__atlasNode===document.querySelector('.atlas-node')")
-    page.evaluate('delete window.__atlasArt;delete window.__atlasNode')
+    assert page.evaluate("window.__atlasArt===document.querySelector('.atlas-chart-art')&&window.__atlasNode===document.querySelector('.atlas-node')&&window.__atlasButton===document.querySelector('.atlas-list button')")
+    page.evaluate('delete window.__atlasArt;delete window.__atlasNode;delete window.__atlasButton')
     svg.scroll_into_view_if_needed()
     before=svg.get_attribute('viewBox')
     box=svg.bounding_box()
@@ -94,7 +94,7 @@ def interactions(browser,url):
     context.close()
     context=browser.new_context(service_workers='block')
     page=context.new_page();page.route('**/data/atlas/graph.json',lambda route:route.abort())
-    page.goto(url);expect(page.locator('.atlas-fallback a')).to_be_visible()
+    page.goto(url+'#world-atlas');expect(page.locator('#world-atlas')).to_have_attribute('data-failed','true');expect(page.locator('.atlas-fallback a')).to_be_visible()
     expect(page.locator('.ygg-controls')).to_be_visible();expect(page.locator('.realm-card')).to_have_count(6)
     context.close()
     print('PASS Atlas filter, route invalidation, bookmark focus, mouse pan, no inferred visit, no-JS and failure isolation')
@@ -108,7 +108,7 @@ def touch_and_route(browser,url):
     context=browser.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,service_workers='block')
     page=context.new_page()
     page.route('**/data/atlas/graph.json',lambda route:route.fulfill(json=graph))
-    page.goto(url)
+    page.goto(url+'#world-atlas')
     atlas=page.locator('#world-atlas')
     expect(atlas).to_have_attribute('data-ready','true')
     route=atlas.locator('.atlas-detail').last
@@ -154,10 +154,12 @@ def transition(browser,url,release,previous):
     snapshot=page.evaluate("localStorage.getItem('astra.companion.v1')")
     prefs=page.evaluate("localStorage.getItem('astra.preferences.v1')")
     page=switch_release(context,page,release,ROOT,'2.5.0',url,'2.4.0')
+    page.locator('#world-atlas').scroll_into_view_if_needed()
     expect(page.locator('#world-atlas')).to_have_attribute('data-ready','true')
     context.set_offline(True)
     for lang in ('','en/','ja/'):
         page.goto(url+lang+'#world-atlas')
+        page.locator('#world-atlas').scroll_into_view_if_needed()
         expect(page.locator('#world-atlas')).to_have_attribute('data-ready','true')
         expect(page.locator('.atlas-node')).to_have_count(8)
     context.set_offline(False)
@@ -167,6 +169,7 @@ def transition(browser,url,release,previous):
     assert page.evaluate("localStorage.getItem('astra.companion.v1')")==snapshot
     assert page.evaluate("localStorage.getItem('astra.preferences.v1')")==prefs
     page=switch_release(context,page,release,ROOT,'2.5.0',url,'2.4.0')
+    page.locator('#world-atlas').scroll_into_view_if_needed()
     expect(page.locator('#world-atlas')).to_have_attribute('data-ready','true')
     assert page.evaluate("localStorage.getItem('astra.companion.v1')")==snapshot
     assert page.evaluate("localStorage.getItem('astra.preferences.v1')")==prefs

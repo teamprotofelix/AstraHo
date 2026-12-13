@@ -5,7 +5,7 @@ self.ASTRA_PRECACHE = {
   "files": [
     [
       "app.js",
-      "68ec564dc67e5280a43b7104310b4c696928f637"
+      "939e26570749f39c953093278cb970b864747590"
     ],
     [
       "assets/atlas/atlas-dawn.webp",
@@ -141,7 +141,7 @@ self.ASTRA_PRECACHE = {
     ],
     [
       "src/components/world-atlas.js",
-      "2394217d62710023a3f1fc642c49cccad682c995"
+      "c731f64d6acacfe8b12b32d2789be04fc2ef704d"
     ],
     [
       "src/components/world-preview.js",

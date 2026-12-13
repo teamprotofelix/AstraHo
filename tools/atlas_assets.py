@@ -53,6 +53,7 @@ def shot(browser,base,lang,theme,width,name,selector,mode=None):
     ctx=browser.new_context(viewport={'width':width,'height':900},color_scheme=theme,reduced_motion='reduce',service_workers='block')
     page=ctx.new_page();page.goto(base+('' if lang=='ko' else lang+'/'))
     if selector=='.atlas-map':
+        page.locator('#world-atlas').scroll_into_view_if_needed()
         expect(page.locator('#world-atlas')).to_have_attribute('data-ready','true')
         page.locator('#world-atlas [data-mode=realm]').click()
     else:
