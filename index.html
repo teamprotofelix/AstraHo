@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="src/components/world-atlas.css">
   <script type="module" src="app.js"></script>
   <title>ASTRA — The World Tree · 여섯 세계의 관문</title>
+  <link rel="stylesheet" href="src/components/family-of-stars.css">
 </head>
 <body id="top">
   <a class="skip-link" href="#worlds">여섯 세계 목록으로 건너뛰기</a>
@@ -42,7 +43,7 @@
     </a>
     <button class="menu-toggle" type="button" aria-controls="celestial-nav" aria-expanded="false" hidden>메뉴</button>
     <nav class="nav" id="celestial-nav" aria-label="페이지 이동">
-      <a href="#top">홈</a><a href="#tree">세계수</a><a href="#world-atlas">세계관 지도</a><a class="nav__highlight" href="#worlds">세계 탐험</a><a href="#about">프로젝트 소개</a>
+      <a href="#top">홈</a><a href="#tree">세계수</a><a href="#world-atlas">세계관 지도</a><a href="#family-of-stars">별의 가족</a><a class="nav__highlight" href="#worlds">세계 탐험</a><a href="#about">프로젝트 소개</a>
       <div class="settings">
         <div class="language-links" aria-label="언어 선택"><a href="/" hreflang="ko" lang="ko" data-language="ko" aria-current="page">한국어</a><a href="/en/" hreflang="en" lang="en" data-language="en">English</a><a href="/ja/" hreflang="ja" lang="ja" data-language="ja">日本語</a></div>
         <label class="theme-control" hidden>테마 선택 <select id="theme-select"><option value="light">☀ 라이트</option><option value="dark">☾ 다크</option><option value="system">▣ 시스템</option></select><span id="resolved-theme" aria-live="polite"></span></label>
@@ -148,6 +149,12 @@
           <span class="realm-card__body"><span class="realm-card__theme">STARGAZING &amp; REST</span><span class="realm-card__name">The Observatory</span><span class="realm-card__ko">별빛 전망대 레스토랑</span><span class="realm-card__desc">끝없이 펼쳐진 우주를 바라보며 쉬어가는 곳. 아름다운 별빛이 기다리고 있어요.</span><span class="realm-card__cta">세계로 들어가기 <span aria-hidden="true">↗</span></span></span>
         </a>
       </div>
+    </section>
+    <section class="family-section" id="family-of-stars" aria-labelledby="family-title">
+      <p class="family-kicker">THE FAMILY OF STARS · IDENTITY · CONNECTION · GROWTH · MEMORY</p>
+      <h2 id="family-title" tabindex="-1">별의 가족</h2>
+      <p>세계의 경계를 넘어, 우리는 서로 연결되어 있습니다.</p>
+      <div class="family-fallback"><h3>공개 확인 인물</h3><ul><li>마리 · SIMULATION — 공개 함교에서 계기판 점검, 순찰, 관측 및 차 준비를 수행하는 마리.</li></ul><a href="#worlds">공식 세계 목록</a></div>
     </section>
     <section id="about" class="epilogue" aria-label="끝맺는 문구">
       <span class="epilogue__star" aria-hidden="true">✦</span>
