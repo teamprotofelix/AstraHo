@@ -35,24 +35,6 @@ jobs:
           name: browser-regression
           path: test-results/
           if-no-files-found: ignore
-  atlas-assets:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: python -m pip install -r requirements-dev.txt
-      - run: python -m playwright install --with-deps chromium
-      - run: python tools/atlas_assets.py
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: atlas-artwork-and-captures
-          path: test-results/atlas-assets/
   atlas-quality:
     runs-on: ubuntu-24.04
     timeout-minutes: 15

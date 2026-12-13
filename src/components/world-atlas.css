@@ -23,3 +23,7 @@
 
 .atlas-chart-art{opacity:.34;pointer-events:none}
 .atlas-node text{paint-order:stroke;stroke:var(--surface,#172b45);stroke-width:1px;stroke-linejoin:round}
+
+/* Atlas artwork is decoration; interactive SVG remains independent. */
+.atlas-map{background-image:linear-gradient(rgba(5,9,21,.68),rgba(5,9,21,.68)),url('../../assets/atlas/atlas-night.webp');background-size:cover;background-position:center}
+:root[data-theme=light] .atlas-map{background-image:linear-gradient(rgba(255,255,255,.72),rgba(255,255,255,.72)),url('../../assets/atlas/atlas-dawn.webp')}

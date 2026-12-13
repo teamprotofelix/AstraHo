@@ -28,11 +28,11 @@
 - 완료 기준: 동작 감소 및 성능
 - 위험: 모션 과다
 
-## v2.5.0 — World Atlas (draft implementation; not released)
+## v2.5.0 — World Atlas (draft PR #5; not released)
 - 목표·범위: 세계 지도
 - 선행: v2.4.0
 - 기술: 그래프 데이터
-- 완료 기준: 경로·세계 간 관계 검증
+- 완료 기준: 경로·세계 간 관계, 실제 WebP·README, 성능 및 공개 HTTPS 검증
 - 위험: 복잡한 탐색
 
 ## v2.6.0 — The Family of Stars

@@ -8,6 +8,14 @@ self.ASTRA_PRECACHE = {
       "68ec564dc67e5280a43b7104310b4c696928f637"
     ],
     [
+      "assets/atlas/atlas-dawn.webp",
+      "1e467d7c495686677cbdf0c4fa2433ef2eecd9c4"
+    ],
+    [
+      "assets/atlas/atlas-night.webp",
+      "a20a96eb9a9315f9c30b43bf83e8c48763e412f8"
+    ],
+    [
       "assets/atlas/celestial-chart.svg",
       "1372be7057ab9b00cd4823ec0220bb1c27f2949d"
     ],
@@ -129,7 +137,7 @@ self.ASTRA_PRECACHE = {
     ],
     [
       "src/components/world-atlas.css",
-      "05c39099575e0d64150b696a9cd95a7ba65656e7"
+      "6b9b3fb98d14c60b35f57cf393d3e96cadadbb5e"
     ],
     [
       "src/components/world-atlas.js",
