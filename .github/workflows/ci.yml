@@ -184,6 +184,8 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r requirements-dev.txt
       - run: python tools/mobile_hero_asset.py
+      - name: Verify committed mobile derivative is reproducible
+        run: cmp assets/world-tree-mobile.webp test-results/mobile-hero/world-tree-mobile.webp
       - uses: actions/upload-artifact@v4
         with:
           name: mobile-hero-asset

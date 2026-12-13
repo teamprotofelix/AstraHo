@@ -133,7 +133,7 @@ self.ASTRA_PRECACHE = {
     ],
     [
       "assets/world-tree-mobile.webp",
-      "00ed795f7f67d0b4c14e320cb52794f181ae64eb"
+      "832ed2104f245e989817f133c0344e3a116665cb"
     ],
     [
       "assets/world-tree.webp",
@@ -181,7 +181,7 @@ self.ASTRA_PRECACHE = {
     ],
     [
       "src/components/my-universe.js",
-      "d230e6a0882e70fa97e44ffdfa8660c0c13f5d60"
+      "1c070864e62731c7fb696f999c1b9be1885595cd"
     ],
     [
       "src/components/navigation.js",
@@ -253,7 +253,7 @@ self.ASTRA_PRECACHE = {
     ],
     [
       "styles.css",
-      "05954b43b27ccb2abfe05aff863587527237826a"
+      "b924575aa33b734d6e2add533b51879c858affbd"
     ]
   ]
 };

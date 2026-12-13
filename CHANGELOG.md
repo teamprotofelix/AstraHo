@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased — v2.6.0 The Family of Stars
+- Restored network-only verification for PWA installation and rollback while retaining bounded downloads; added stale HTTP cache regression and optimized mobile hero compositing.
 - Added public simulation character catalog, four localized views, source validation, SVG graph, local favorites, Atlas links and static fallback.
 - Added persistent compound filters, separate non-destructive filter reset, corrected SVG pointer activation, 100-character/250-relationship regression fixture, dedicated quality comparison and 300-second Family soak.
 - Added original day/night WebP backgrounds and actual browser captures.

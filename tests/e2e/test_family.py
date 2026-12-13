@@ -89,6 +89,7 @@ def cold_render(browser,url):
     page.goto(url)
     tree=page.locator('.tree-section');expect(tree).to_have_attribute('data-yggdrasil','true')
     page.locator('.tree-image').evaluate('(img)=>img.decode()')
+    assert page.locator('.tree-image').evaluate('(img)=>getComputedStyle(img).maskImage')=='none'
     expect(tree).to_have_attribute('data-ygg-running','true')
     timing=page.evaluate("""()=>({paint:window.__astraCold,hero:performance.getEntriesByType('resource').find(e=>e.name.endsWith('/world-tree-mobile.webp'))?.startTime,modules:performance.getEntriesByType('resource').find(e=>e.name.endsWith('/app.js'))?.startTime})""")
     assert timing['hero'] is not None and timing['modules'] is not None and timing['hero']<=timing['modules'],timing
