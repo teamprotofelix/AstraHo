@@ -50,3 +50,16 @@ if(familySection){
  else if('IntersectionObserver' in window){observer=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))load();},{rootMargin:'240px'});observer.observe(familySection);}
  else load();
 }
+
+// Public archive is independently lazy-loaded; existing navigation remains usable.
+const akashicSection=document.getElementById('akashic-intelligence');
+if(akashicSection){
+ let pending,observer;
+ const load=()=>{observer?.disconnect();return pending??=import('./src/components/akashic-intelligence.js').then(({initAkashic})=>initAkashic(document,window)).catch(error=>{akashicSection.dataset.failed='true';console.warn('Optional Akashic unavailable',error);});};
+ for(const a of document.querySelectorAll('a[href="#akashic-intelligence"]'))a.addEventListener('click',load);
+ window.addEventListener('hashchange',()=>{if(location.hash==='#akashic-intelligence')load();});
+ const open=async id=>{const archive=await load();archive?.openRecord(id);};
+ const go=document.createElement('button');go.type='button';go.className='companion-button';go.textContent=({ko:'아카식 기록 탐색',en:'Explore Akashic records',ja:'アカシック記録を探索'})[lang]??'Akashic Intelligence';go.addEventListener('click',()=>{const id=document.querySelector('.tree-section')?.dataset.active;if(worlds.some(w=>w.id===id))open('world:'+id);else{load();akashicSection.scrollIntoView();}});document.querySelector('.portal-detail')?.append(go);
+ document.addEventListener('astra:request-akashic',e=>{if(typeof e.detail?.id==='string')open(e.detail.id);});
+ if(location.hash==='#akashic-intelligence'||new URL(location.href).searchParams.has('akashic'))load();else if('IntersectionObserver' in window){observer=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))load();},{rootMargin:'240px'});observer.observe(akashicSection);}else load();
+}
