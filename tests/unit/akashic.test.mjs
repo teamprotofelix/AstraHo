@@ -38,3 +38,10 @@ test('private, dangling, duplicate and unsupported source data fail closed',()=>
 test('index/catalog ID mismatch fails rather than returning stale results',()=>{
  const data=deriveCatalog(input()),index=createIndex(data,'en');index.rows.pop();assert.throws(()=>search(data,index),/mismatch/);
 });
+
+test('1000 synthetic records: exact multilingual retrieval and bounded output',()=>{
+ const base=deriveCatalog(input()),records=Array.from({length:1000},(_,i)=>({id:'synthetic:'+i,recordType:'CHARACTER',canonClass:'SIMULATION',localizedTitle:{ko:'합성 '+i,en:'Synthetic '+i,ja:'合成 '+i},aliases:['alias-'+i],sourceRefs:[base.sources[0].id],publicationStatus:'PUBLIC'}));
+ const data={schemaVersion:1,records,sources:base.sources},index=createIndex(data,'ko');
+ const times=[];for(let i=0;i<100;i++){const q='alias-'+(i*7),start=performance.now(),result=search(data,index,{query:q,limit:10});times.push(performance.now()-start);assert.equal(result.results[0].record.id,'synthetic:'+(i*7));}
+ times.sort((a,b)=>a-b);console.log('AKASHIC_BENCHMARK',JSON.stringify({records:1000,queries:100,exactTop1:100,p95Ms:times[94]}));assert.equal(search(data,index,{limit:500}).results.length,100);
+});

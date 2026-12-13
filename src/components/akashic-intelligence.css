@@ -11,3 +11,5 @@
 @media(max-width:530px){#akashic-intelligence{margin:2rem 12px}.akashic-tools label{flex-basis:100%}.akashic-tools button{flex:1 1 130px}}
 
 #akashic-intelligence::before{content:'';display:block;width:100%;aspect-ratio:32/9;background:url('../../assets/akashic/knowledge-network.svg') center/contain no-repeat;border-radius:12px;margin-bottom:18px}.akashic-recent button{margin:4px}.akashic-view>.akashic-tools{grid-column:1/-1}
+
+.akashic-graph{touch-action:none;cursor:grab}.akashic-graph:active{cursor:grabbing}

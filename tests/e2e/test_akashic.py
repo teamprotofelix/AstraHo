@@ -2,10 +2,14 @@
 from http.server import ThreadingHTTPServer
 from functools import partial
 from threading import Thread
+from tempfile import TemporaryDirectory
+from pathlib import Path
+import io,subprocess,tarfile,json,time
 from playwright.sync_api import sync_playwright,expect
-from test_yggdrasil import ROOT,Handler
+from test_yggdrasil import ROOT,OUT,Handler,ready,assert_release,switch_release
 def main():
-    server=ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=str(ROOT)))
+    release={'directory':ROOT}
+    server=ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,release=release))
     Thread(target=server.serve_forever,daemon=True).start()
     url=f'http://127.0.0.1:{server.server_port}/'
     try:
@@ -34,6 +38,28 @@ def main():
                         page.close()
             assert count==270
             print('PASS Akashic 270 viewport/theme/language/mode combinations')
+            # Real update and rollback: verify controller and every cache resource.
+            with TemporaryDirectory() as tmp:
+                previous=Path(tmp)
+                archive=subprocess.check_output(['git','archive','6bb618c5e248d37f39accc254f4e6c14cc06b524'],cwd=ROOT)
+                with tarfile.open(fileobj=io.BytesIO(archive)) as t:t.extractall(previous,filter='data')
+                release['directory']=previous
+                context=browser.new_context();page=context.new_page();page.goto(url);ready(page,'2.6.0');assert_release(page,previous,'2.6.0')
+                page=switch_release(context,page,release,ROOT,'2.7.0',url,'2.6.0')
+                s=page.locator('#akashic-intelligence')
+                page.goto(url+'#akashic-intelligence');expect(s).to_have_attribute('data-ready','true')
+                s.locator('input[type=search]').fill('Marie');s.locator('.akashic-view [data-akashic-record]').first.click()
+                s.locator('.akashic-detail').get_by_role('button',name='즐겨찾기',exact=True).click()
+                context.set_offline(True);page.reload();expect(s).to_have_attribute('data-ready','true')
+                s.locator('input[type=search]').fill('マリー');expect(s.locator('.akashic-view [data-akashic-record]').first).to_have_attribute('data-akashic-record','character:marie-asteria-public')
+                context.set_offline(False)
+                page=switch_release(context,page,release,previous,'2.6.0',url,'2.7.0')
+                assert page.evaluate("JSON.parse(localStorage.getItem('astra.akashic.v1')).favorites.includes('character:marie-asteria-public')")
+                page=switch_release(context,page,release,ROOT,'2.7.0',url,'2.6.0')
+                page.goto(url+'#akashic-intelligence');expect(page.locator('#akashic-intelligence')).to_have_attribute('data-ready','true')
+                assert page.evaluate("JSON.parse(localStorage.getItem('astra.akashic.v1')).favorites.includes('character:marie-asteria-public')")
+                context.close()
+            print('PASS Akashic real update, offline search, rollback and local favorites')
             browser.close()
     finally:server.shutdown();server.server_close()
 if __name__=='__main__':main()

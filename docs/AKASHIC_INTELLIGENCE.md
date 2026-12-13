@@ -6,3 +6,5 @@ Five localized views, deterministic multilingual ranking, basic filters, bounded
 Run npm run build, npm run validate, npm test and npm run test:e2e. The new browser test defines 270 combinations; actual CI evidence is separate.
 
 Remaining scope: complete type schemas and future populated collections; real edition/history and chronology data; rich graph interaction, touch/pinch, more filters and highlighting, full personalization controls, 1,000-record benchmark, 300-second soak, Lighthouse comparison, WebP backgrounds and README screenshots, dedicated 2.6→2.7→2.6→2.7 rollback verification. This is not production-ready. Do not merge without final owner approval and verification.
+
+Review fixes: preserve existing external-link policy in generated fallbacks; correct shared HTTP handler wiring; add real v2.6/v2.7 release transitions and offline favorites checks; add 1,000-record synthetic search benchmark; graph pointer drag/pinch; reject unsafe detail URLs and invalid record IDs. CI execution still required. No test assertions relaxed.
