@@ -81,11 +81,31 @@ export async function initWorldAtlas(doc,win,worlds){
  function sourceList(refs){const ul=create('ul');for(const id of refs){const s=sources.get(id),li=create('li');li.append(link(s.title,s.url),doc.createTextNode(' · '+s.edition));ul.append(li);}return ul;}
  function clearRoute(){route=null;routeText.textContent='';}
  function choose(id){selected=id;persist({selected});paintDetails();paintMap();for(const b of list.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.id===id));}
+ // Keep the external SVG image and graph nodes stable across repeated paints.
+ const background=sv('image',{href:new URL('../../assets/atlas/celestial-chart.svg',import.meta.url).href,x:0,y:0,width:800,height:480,class:'atlas-chart-art','aria-hidden':'true','pointer-events':'none'});
+ const edgeLayer=sv('g'),nodeLayer=sv('g'),nodeCache=new Map(),edgeCache=new Map();
+ svg.append(background,edgeLayer,nodeLayer);
+ function reconcile(layer,items){
+  const keep=new Set(items);
+  for(const child of [...layer.children])if(!keep.has(child))child.remove();
+  for(let i=0;i<items.length;i++)if(layer.children[i]!==items[i])layer.insertBefore(items[i],layer.children[i]??null);
+ }
  function paintMap(){
-  svg.replaceChildren();const background=sv('image',{href:new URL('../../assets/atlas/celestial-chart.svg',import.meta.url).href,x:0,y:0,width:800,height:480,class:'atlas-chart-art','aria-hidden':'true','pointer-events':'none'});svg.append(background);const show=new Set(visible.map(r=>r.id));
+  const show=new Set(visible.map(r=>r.id)),drawEdges=[],drawNodes=[];
   const edges=mode==='realm'?graph.relations:mode==='portal'?graph.portals:graph.expeditions.map(e=>({...e,from:e.originRealmId,to:e.destinationRealmId}));
-  for(const e of edges){if(!show.has(e.from)||!show.has(e.to)||(mode==='portal'&&access.value&&e.access!==access.value))continue;const [x1,y1]=coords.get(e.from),[x2,y2]=coords.get(e.to);const line=sv('line',{x1,y1,x2,y2,class:'atlas-edge'});if(selected===e.from||selected===e.to||route?.portals.includes(e.id))line.setAttribute('data-active','true');svg.append(line);}
-  for(const r of visible){const [x,y]=coords.get(r.id),g=sv('g',{class:'atlas-node','data-selected':String(r.id===selected)}),c=sv('circle',{cx:x,cy:y,r:r.entityType==='ORIGIN'?24:17}),text=sv('text',{x,y:y+34,'text-anchor':'middle'});text.textContent=r.name;g.append(c,text);g.addEventListener('click',()=>choose(r.id));svg.append(g);}
+  for(const e of edges){
+   if(!show.has(e.from)||!show.has(e.to)||(mode==='portal'&&access.value&&e.access!==access.value))continue;
+   let line=edgeCache.get(e.id);
+   if(!line){const [x1,y1]=coords.get(e.from),[x2,y2]=coords.get(e.to);line=sv('line',{x1,y1,x2,y2,class:'atlas-edge'});edgeCache.set(e.id,line);}
+   if(selected===e.from||selected===e.to||route?.portals.includes(e.id))line.setAttribute('data-active','true');else line.removeAttribute('data-active');
+   drawEdges.push(line);
+  }
+  for(const r of visible){
+   let g=nodeCache.get(r.id);
+   if(!g){const [x,y]=coords.get(r.id),c=sv('circle',{cx:x,cy:y,r:r.entityType==='ORIGIN'?24:17}),text=sv('text',{x,y:y+34,'text-anchor':'middle'});g=sv('g',{class:'atlas-node'});text.textContent=r.name;g.append(c,text);g.addEventListener('click',()=>choose(r.id));nodeCache.set(r.id,g);}
+   g.setAttribute('data-selected',String(r.id===selected));drawNodes.push(g);
+  }
+  reconcile(edgeLayer,drawEdges);reconcile(nodeLayer,drawNodes);
  }
  function paintDetails(){
   detail.replaceChildren();const r=byId.get(selected);if(!r){detail.append(create('p',T.pick));return;}

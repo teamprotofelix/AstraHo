@@ -72,6 +72,14 @@ def interactions(browser,url):
     expect(bookmark).to_have_attribute('aria-pressed','true')
     svg=atlas.locator('.atlas-map svg')
     expect(svg.locator('.atlas-chart-art')).to_have_count(1)
+    page.evaluate("window.__atlasArt=document.querySelector('.atlas-chart-art');window.__atlasNode=document.querySelector('.atlas-node')")
+    for _ in range(20):
+        for mode in ('portal','expedition','realm'):
+            atlas.locator(f'[data-mode={mode}]').click()
+        atlas.locator('input[type=search]').fill('marie')
+        atlas.locator('input[type=search]').fill('')
+    assert page.evaluate("window.__atlasArt===document.querySelector('.atlas-chart-art')&&window.__atlasNode===document.querySelector('.atlas-node')")
+    page.evaluate('delete window.__atlasArt;delete window.__atlasNode')
     svg.scroll_into_view_if_needed()
     before=svg.get_attribute('viewBox')
     box=svg.bounding_box()

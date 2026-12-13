@@ -30,4 +30,5 @@
 - Fixed: route state invalidates on selection/filter/mode changes, routes respect visible realms and access filters, and keyboard focus survives bookmark changes.
 - Added: direct pointer pan/pinch and original SVG celestial chart ornament; regression checks with synthetic travel records isolated to tests.
 - Added: original 1920×1080 Night/Dawn WebP backgrounds (68,962 bytes combined), five real Atlas and three actual historical Yggdrasil WebP captures in README, and same-run memory/DOM/frame and Lighthouse comparison jobs.
+- Performance review: reuse Atlas SVG nodes and artwork across repeated paints, defer first service worker registration until load, and prioritize the official world-tree image over orb images. Re-measure on the same CI environment.
 - Target version metadata is 2.5.0 in the development branch; no release or preview deployment claimed.

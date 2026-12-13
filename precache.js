@@ -113,15 +113,15 @@ self.ASTRA_PRECACHE = {
     ],
     [
       "en/index.html",
-      "f48a59011f827153d691a46684023d63519e8214"
+      "6d86828776c862f99b1e0b1c9a8bc9d4361e9bb5"
     ],
     [
       "index.html",
-      "0727534f1431a0ef540a316e3b60b7448358392e"
+      "f3f2343c7fef5dac63eab282d725d1bfeb45445d"
     ],
     [
       "ja/index.html",
-      "f84351e807eb670ef4804800c038eee1c909354a"
+      "96d044b3c1cea1df853bb02f4e2a6a069920a15f"
     ],
     [
       "site.webmanifest",
@@ -141,7 +141,7 @@ self.ASTRA_PRECACHE = {
     ],
     [
       "src/components/world-atlas.js",
-      "3c3903a667eb396b164eb58c8823fdeffafeeff9"
+      "2394217d62710023a3f1fc642c49cccad682c995"
     ],
     [
       "src/components/world-preview.js",
@@ -177,7 +177,7 @@ self.ASTRA_PRECACHE = {
     ],
     [
       "src/core/pwa.js",
-      "80625525d2a763149252406f3f2f04616c50c2fd"
+      "b20e8262ec42faf2c017c0776d8e26e3d3f60f5b"
     ],
     [
       "src/core/theme-bootstrap.js",

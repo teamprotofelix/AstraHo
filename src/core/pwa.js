@@ -51,10 +51,12 @@ export function initPwa(doc,win,t){
  sw.ready.then(()=>ready()).catch(()=>{});
  win.addEventListener('pageshow',ready);
  doc.addEventListener('visibilitychange',()=>{if(!doc.hidden)ready();});
- sw.register('/sw.js',{scope:'/',updateViaCache:'none'}).then(reg=>{
+ // Let critical visual resources finish loading before the offline precache competes for bandwidth.
+ const register=()=>sw.register('/sw.js',{scope:'/',updateViaCache:'none'}).then(reg=>{
   const notice=()=>{if(reg.waiting&&sw.controller)update.textContent=t('새 버전이 준비되었습니다. ASTRA의 모든 탭과 앱을 닫은 후 다시 실행하세요.');};
   notice();reg.addEventListener('updatefound',()=>{reg.installing?.addEventListener('statechange',notice);});
   check.hidden=false;check.addEventListener('click',async()=>{try{await reg.update();notice();ready();}catch{update.textContent=t('업데이트를 확인할 수 없습니다.');}});
   ready();
  }).catch(()=>{status.textContent=t('오프라인 콘텐츠 준비되지 않음');});
+ if(doc.readyState==='complete')register();else win.addEventListener('load',register,{once:true});
 }
