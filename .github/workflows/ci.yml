@@ -100,6 +100,24 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - name: Compare v2.5 and v2.6; exercise 100-node Family for 300 seconds
         run: python tools/family_quality.py --duration 120 --soak 300
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: family-quality-report
+          path: test-results/family-quality/
+  family-lighthouse:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Lighthouse median of three comparable mobile runs
         run: |
           set -euo pipefail
@@ -134,7 +152,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: family-quality-report
+          name: family-lighthouse-report
           path: test-results/family-quality/
   family-review-images:
     runs-on: ubuntu-24.04
