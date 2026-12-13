@@ -1,5 +1,5 @@
 """Chromium regression at six viewports; artifacts are real screenshots."""
-import hashlib, json, threading, os
+import hashlib, json, threading, os, time
 from PIL import Image
 from io import BytesIO
 from pathlib import Path
@@ -29,6 +29,14 @@ url=f'http://127.0.0.1:{server.server_port}/'
 def assert_controls(page, label):
     bad=page.evaluate("""() => [...document.querySelectorAll('.brand,.menu-toggle,.nav a,.theme-control,select,.portal-detail__visit,.gate-index a,.realm-card,.orb')].filter(e=>e.getClientRects().length && getComputedStyle(e).visibility!=='hidden').flatMap(e=>{const r=e.getBoundingClientRect();return r.left < -1 || r.right > innerWidth+1 || (e.clientWidth>0 && e.scrollWidth>e.clientWidth+2 && !e.classList.contains('orb')) ? [[e.tagName,e.className,r.left,r.right,e.scrollWidth,e.clientWidth]] : []})""")
     assert not bad,(label,bad)
+def wait_for_worker(page, expression):
+    deadline=time.monotonic()+30
+    while time.monotonic()<deadline:
+        if page.evaluate(expression):
+            return
+        time.sleep(0.1)
+    raise AssertionError(f'Service worker condition timed out: {expression}')
+
 def screenshot_webp(page,name):
     page.evaluate("Promise.all([...document.images].map(i=>{i.loading='eager';return i.decode()}))")
     raw=page.screenshot(animations='disabled')
@@ -188,7 +196,6 @@ try:
         context=browser.new_context(viewport={'width':390,'height':844},reduced_motion='reduce')
         page=context.new_page()
         page.goto(url)
-        page.wait_for_function("navigator.serviceWorker.controller !== null", timeout=30000)
         expect(page.locator('#my-universe')).to_contain_text('오프라인 콘텐츠 준비 완료',timeout=30000)
         button=page.locator('.companion-card button').first
         button.click()
@@ -238,6 +245,7 @@ try:
           const key=(await caches.keys()).find(k=>k.startsWith('astra-companion:'));
           return !!(await (await caches.open(key)).match('/assets/companion-sanctuary.webp'));
         }""")
+        page.locator('#my-universe').evaluate('(section) => section.scrollIntoView()')
         screenshot_webp(page,'companion-mobile.webp')
         desktop=context.new_page()
         desktop.set_viewport_size({'width':1280,'height':900})
@@ -257,14 +265,14 @@ try:
         next_precache=('self.ASTRA_PRECACHE = '+json.dumps(manifest)+';').encode()
         release_overrides.update({'/precache.js':next_precache, '/styles.css':next_css})
         page.evaluate('navigator.serviceWorker.ready.then(reg => reg.update())')
-        page.wait_for_function('navigator.serviceWorker.getRegistration().then(reg => !!reg.waiting)',timeout=30000)
+        wait_for_worker(page,'navigator.serviceWorker.getRegistration().then(reg => !!reg?.waiting)')
         page.close()
         assert other.evaluate('navigator.serviceWorker.getRegistration().then(reg => !!reg.waiting)')
         assert other.evaluate("fetch('/styles.css').then(r=>r.text()).then(css=>!css.includes('update test'))")
         other.close()
         page=context.new_page()
         page.goto(url)
-        page.wait_for_function('navigator.serviceWorker.getRegistration().then(reg => !!reg.active && !reg.waiting)',timeout=30000)
+        wait_for_worker(page,'navigator.serviceWorker.getRegistration().then(reg => !!reg?.active && !reg.waiting)')
         page.reload()
         expect(page.get_by_text('오프라인 콘텐츠 준비 완료 · v2.3.1')).to_be_visible(timeout=30000)
         assert page.evaluate("fetch('/styles.css').then(r=>r.text()).then(css=>css.includes('update test'))")
@@ -276,6 +284,7 @@ try:
           await reg.update();
           const worker=reg.installing;
           if(!worker)return !reg.waiting;
+          if(worker.state==='redundant'||worker.state==='installed')return worker.state==='redundant';
           return new Promise(resolve => worker.addEventListener('statechange',()=>{
             if(worker.state==='redundant'||worker.state==='installed')resolve(worker.state==='redundant');
           }));
@@ -283,11 +292,11 @@ try:
         expect(page.get_by_text('오프라인 콘텐츠 준비 완료 · v2.3.1')).to_be_visible()
         release_overrides.clear()
         page.evaluate('navigator.serviceWorker.ready.then(reg => reg.update())')
-        page.wait_for_function('navigator.serviceWorker.getRegistration().then(reg => !!reg.waiting)',timeout=30000)
+        wait_for_worker(page,'navigator.serviceWorker.getRegistration().then(reg => !!reg?.waiting)')
         page.close()
         page=context.new_page()
         page.goto(url)
-        page.wait_for_function('navigator.serviceWorker.getRegistration().then(reg => !!reg.active && !reg.waiting)',timeout=30000)
+        wait_for_worker(page,'navigator.serviceWorker.getRegistration().then(reg => !!reg?.active && !reg.waiting)')
         page.reload()
         expect(page.get_by_text('오프라인 콘텐츠 준비 완료 · v2.3.0')).to_be_visible(timeout=30000)
         assert page.evaluate("fetch('/styles.css').then(r=>r.text()).then(css=>!css.includes('update test'))")

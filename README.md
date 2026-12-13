@@ -31,6 +31,12 @@ Celestial Night / Celestial Dawn / System · [한국어](https://astra.moip.ai.k
 
 <img src="assets/companion-sanctuary.webp" alt="황금빛 세계수 아래의 오프라인 성소 콘셉트 아트" width="900">
 
+| 데스크톱 · English | 모바일 · 한국어 |
+|---|---|
+| <img src="assets/readme/companion-desktop.webp" alt="나의 우주 데스크톱 Chromium 화면" width="540"> | <img src="assets/readme/companion-mobile.webp" alt="나의 우주 모바일 Chromium 화면" width="260"> |
+
+[검토 사이트에서 나의 우주 열기](https://astra-pr.moip.ai.kr/#my-universe)
+
 ## The Six Worlds · 여섯 세계
 
 <table>

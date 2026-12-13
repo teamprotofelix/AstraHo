@@ -14,11 +14,11 @@
 - 완료 기준: 번역 및 접근성 회귀
 - 위험: 테마 대비
 
-## v2.3.0 — ASTRA Companion (Draft; verification pending)
+## v2.3.0 — ASTRA Companion (Draft)
 - 목표·범위: PWA·개인화
 - 선행: v2.2.0
 - 기술: 서비스워커·로컬 저장
-- 완료 기준: 오프라인 및 캐시 전환
+- 완료 기준: 오프라인 한·영·일, 설치 가능성, 캐시 복구, 다중 탭 업데이트와 롤백
 - 위험: 캐시 정체
 
 ## v2.4.0 — Living Yggdrasil
