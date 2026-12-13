@@ -129,7 +129,7 @@ self.ASTRA_PRECACHE = {
     ],
     [
       "src/components/world-atlas.js",
-      "6953a6b05767610c85007a55c4e849ee1e54553c"
+      "a7ba8a53f2356a1938f936e30ec3adffab7d7c83"
     ],
     [
       "src/components/world-preview.js",
@@ -146,6 +146,10 @@ self.ASTRA_PRECACHE = {
     [
       "src/core/atlas-graph.js",
       "89eb992b2353f8b3989cbcbdb050fed63302b045"
+    ],
+    [
+      "src/core/atlas-storage.js",
+      "5bd1b1b7cc7e968d8f5429ae76283dff5ff453eb"
     ],
     [
       "src/core/catalog.js",

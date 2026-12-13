@@ -2,6 +2,7 @@ import {validateAtlas,findRoute,filterRealms,CANON,EXPLORATION,ACCESS} from '../
 import {translations} from '../core/translations.js';
 import {worlds as rawWorlds} from '../core/catalog.js';
 import {createCompanionStore} from '../core/companion-storage.js';
+import {createAtlasStore,KEY as ATLAS_KEY} from '../core/atlas-storage.js';
 const WORDS={
  ko:['세계 지도','차원 포탈','원정 기록','세계 검색','전체','정전 분류','탐사 상태','즐겨찾기만','초기화','확대','축소','전체 지도','검색 결과가 없습니다.','공개가 승인된 기록이 없습니다.','출처 및 판본','차원 경로 탐색','출발','목적지','초대 필요 경로 포함','확인된 이동 가능 경로가 없습니다.','탐색 후보 (정전 사건 아님)','공식 세계 방문','세계수에서 보기','세계관 지도에서 보기','미확정','세계 법칙','세계를 선택하십시오.','지도를 불러오지 못했습니다.','세계 관계 지도','방향키 또는 마우스 드래그로 지도 이동','포탈 접근 상태','세계 유형'],
  en:['Realm map','Dimensional portals','Expedition archive','Search worlds','All','Canon class','Exploration status','Favorites only','Reset','Zoom in','Zoom out','Full map','No matching realms.','No approved public records.','Sources and editions','Dimensional route explorer','Origin','Destination','Include invitation-required routes','No verified traversable route.','Candidate route (not a canon event)','Visit official world','View on Yggdrasil','Explore in World Atlas','Unconfirmed','World laws','Select a realm.','Atlas unavailable.','World relationship map','Pan with arrow keys or mouse drag','Portal access','Entity type'],
@@ -36,21 +37,29 @@ export async function initWorldAtlas(doc,win,worlds){
  const invite=create('input');invite.type='checkbox';
  const store=createCompanionStore(()=>win.localStorage,worlds.map(w=>w.id));
  let favorites=store.read().state.favorites,mode='realm',selected=null,visible=[],route=null,camera={x:0,y:0,w:800,h:480};
+ const atlasStore=createAtlasStore(()=>win.localStorage,rows.map(r=>r.id),rows.filter(r=>!r.worldRef&&r.entityType!=='ORIGIN').map(r=>r.id));
+ const localLabels={ko:['차원 북마크','Atlas 설정 초기화','선택 세계 중심','왼쪽','오른쪽','위','아래','설정을 저장할 수 없습니다.'],en:['Dimension bookmark','Reset Atlas settings','Center selected realm','Left','Right','Up','Down','Settings could not be saved.'],ja:['次元ブックマーク','地図設定をリセット','選択した世界を中央に','左','右','上','下','設定を保存できません。']}[lang];
+ let bookmarks=[],saveStatus=create('p');saveStatus.setAttribute('role','status');
+ function apply(saved){mode=saved.mode;selected=saved.selected;bookmarks=saved.bookmarks;canon.value=saved.filters.canon;explore.value=saved.filters.exploration;access.value=saved.filters.access;fav.checked=saved.filters.favoritesOnly;}
+ function persist(patch){const result=atlasStore.change(patch);saveStatus.textContent=result.status==='ok'?'':localLabels[7];return result;}
+ apply(atlasStore.read().state);
  const modeButtons=new Map();
- for(const key of ['realm','portal','expedition']){const b=btn(T[key],()=>{mode=key;paint();});b.dataset.mode=key;modeButtons.set(key,b);modes.append(b);}
+ for(const key of ['realm','portal','expedition']){const b=btn(T[key],()=>{mode=key;persist({mode});paint();});b.dataset.mode=key;modeButtons.set(key,b);modes.append(b);}
  const coords=new Map(),hub=rows.find(r=>r.entityType==='ORIGIN');if(hub)coords.set(hub.id,[400,240]);
  const official=rows.filter(r=>r.entityType==='OFFICIAL_LINK');official.forEach((r,i)=>{const a=2*Math.PI*i/official.length-Math.PI/2;coords.set(r.id,[400+240*Math.cos(a),240+166*Math.sin(a)]);});
  rows.filter(r=>!coords.has(r.id)).forEach((r,i)=>coords.set(r.id,[650-(i%3)*65,48+Math.floor(i/3)*56]));
  const setCamera=()=>svg.setAttribute('viewBox',[camera.x,camera.y,camera.w,camera.h].join(' '));
  function zoom(factor){const w=Math.max(240,Math.min(1200,camera.w*factor)),h=w*.6;camera={x:camera.x+(camera.w-w)/2,y:camera.y+(camera.h-h)/2,w,h};setCamera();}
  mapTools.append(btn(T.zoomIn,()=>zoom(.8)),btn(T.zoomOut,()=>zoom(1.25)),btn(T.center,()=>{camera={x:0,y:0,w:800,h:480};setCamera();}));
+ mapTools.append(btn(localLabels[2],()=>{if(!selected||!coords.has(selected))return;const [x,y]=coords.get(selected);camera.x=x-camera.w/2;camera.y=y-camera.h/2;setCamera();}));
+ for(const [i,dx,dy] of [[3,-1,0],[4,1,0],[5,0,-1],[6,0,1]])mapTools.append(btn(localLabels[i],()=>{camera.x+=dx*camera.w*.1;camera.y+=dy*camera.h*.1;setCamera();}));
  let drag=null;
  svg.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||e.button!==0||e.target.closest('.atlas-node'))return;drag=[e.clientX,e.clientY];svg.setPointerCapture(e.pointerId);});
  svg.addEventListener('pointermove',e=>{if(!drag)return;const w=svg.getBoundingClientRect().width;if(!w)return;camera.x-=(e.clientX-drag[0])*camera.w/w;camera.y-=(e.clientY-drag[1])*camera.w/w;drag=[e.clientX,e.clientY];setCamera();});
  for(const event of ['pointerup','pointercancel','lostpointercapture'])svg.addEventListener(event,()=>{drag=null;});
  svg.addEventListener('keydown',e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!d)return;e.preventDefault();camera.x+=d[0]*camera.w*.05;camera.y+=d[1]*camera.h*.05;setCamera();});
  function sourceList(refs){const ul=create('ul');for(const id of refs){const s=sources.get(id),li=create('li');li.append(link(s.title,s.url),doc.createTextNode(' · '+s.edition));ul.append(li);}return ul;}
- function choose(id){selected=id;paintDetails();paintMap();for(const b of list.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.id===id));}
+ function choose(id){selected=id;persist({selected});paintDetails();paintMap();for(const b of list.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.id===id));}
  function paintMap(){
   svg.replaceChildren();const show=new Set(visible.map(r=>r.id));
   const edges=mode==='realm'?graph.relations:mode==='portal'?graph.portals:graph.expeditions.map(e=>({...e,from:e.originRealmId,to:e.destinationRealmId}));
@@ -61,6 +70,7 @@ export async function initWorldAtlas(doc,win,worlds){
   detail.replaceChildren();const r=byId.get(selected);if(!r){detail.append(create('p',T.pick));return;}
   detail.append(create('h3',r.name),create('p',r.summary),create('p',T.type+': '+r.entityType),create('p',T.canon+': '+r.canonClass+' · '+T.exploration+': '+r.explorationStatus),create('p',T.laws+': '+(r.worldLaws?.[lang]??T.unknown)),create('h4',T.source),sourceList(r.sourceRefs));
   const w=byWorld.get(r.worldRef);if(w){detail.append(link(T.visit,w.url),btn(T.back,()=>{const orb=[...doc.querySelectorAll('.orb')].find(a=>a.dataset.realm===w.id);orb?.focus();doc.getElementById('tree')?.scrollIntoView();}));}
+  if(!w&&r.entityType!=='ORIGIN'){const toggle=btn(localLabels[0],()=>{const result=atlasStore.toggle(r.id);saveStatus.textContent=result.status==='ok'?'':localLabels[7];if(result.status==='ok')bookmarks=result.state.bookmarks;paint();});toggle.setAttribute('aria-pressed',String(bookmarks.includes(r.id)));detail.append(toggle);}
   for(const p of graph.portals.filter(p=>p.from===selected||p.to===selected)){detail.append(create('p',p.type+' · '+p.access+' · '+p.conditions[lang]),sourceList(p.sourceRefs));}
  }
  function paintExtra(){
@@ -70,18 +80,20 @@ export async function initWorldAtlas(doc,win,worlds){
   for(const r of records){const from=r.from??r.originRealmId,to=r.to??r.destinationRealmId;extra.append(create('p',byId.get(from).name+' → '+byId.get(to).name+' · '+(r.access??r.status)+' · '+r.canonClass),create('p',r.conditions?.[lang]??r.localizedSummary?.[lang]),sourceList(r.sourceRefs));}
  }
  function paint(){for(const [k,b] of modeButtons)b.setAttribute('aria-pressed',String(mode===k));
-  visible=filterRealms(rows,{query:search.value,canon:canon.value,exploration:explore.value,favoritesOnly:fav.checked,favorites});
+  visible=filterRealms(rows,{query:search.value,canon:canon.value,exploration:explore.value,favoritesOnly:fav.checked,favorites:[...favorites,...bookmarks]});
   if(access.value)visible=visible.filter(r=>access.value==='UNKNOWN'?(!graph.portals.some(p=>p.from===r.id||p.to===r.id)||graph.portals.some(p=>(p.from===r.id||p.to===r.id)&&p.access==='UNKNOWN')):graph.portals.some(p=>(p.from===r.id||p.to===r.id)&&p.access===access.value));
   if(!visible.some(r=>r.id===selected))selected=null;status.textContent=visible.length?String(visible.length)+' / '+rows.length:T.empty;
   list.replaceChildren();for(const r of visible){const b=btn(r.name,()=>choose(r.id));b.dataset.id=r.id;b.setAttribute('aria-pressed',String(r.id===selected));list.append(b);}
   paintMap();paintDetails();paintExtra();
  }
- function reset(){search.value=canon.value=explore.value=access.value='';fav.checked=false;paint();}
- routeBox.append(create('h3',T.route),label(T.from,origin),label(T.to,destination),label(T.invitation,invite),btn(T.route,()=>{route=findRoute(graph,origin.value,destination.value,{allowInvitation:invite.checked});routeText.textContent=route?T.candidate+': '+route.realms.map(id=>byId.get(id).name).join(' → ')+(route.requiresInvitation?' · '+T.invitation:''):T.noRoute;mode='portal';paint();}),routeText);
- controls.append(search,label(T.canon,canon),label(T.exploration,explore),label(T.access,access),label(T.favorites,fav),btn(T.reset,reset));
- search.addEventListener('input',paint);for(const e of [canon,explore,access,fav])e.addEventListener('change',paint);
+ function saveFilters(){persist({filters:{canon:canon.value,exploration:explore.value,access:access.value,favoritesOnly:fav.checked}});paint();}
+ function reset(){search.value=canon.value=explore.value=access.value='';fav.checked=false;saveFilters();}
+ routeBox.append(create('h3',T.route),label(T.from,origin),label(T.to,destination),label(T.invitation,invite),btn(T.route,()=>{route=findRoute(graph,origin.value,destination.value,{allowInvitation:invite.checked});routeText.textContent=route?T.candidate+': '+route.realms.map(id=>byId.get(id).name).join(' → ')+(route.requiresInvitation?' · '+T.invitation:''):T.noRoute;mode='portal';persist({mode});paint();}),routeText);
+ controls.append(search,label(T.canon,canon),label(T.exploration,explore),label(T.access,access),label(T.favorites,fav),btn(T.reset,reset),btn(localLabels[1],()=>{const result=atlasStore.reset();saveStatus.textContent=result.status==='ok'?'':localLabels[7];if(result.status==='ok'){apply(result.state);search.value='';route=null;routeText.textContent='';paint();}}));
+ search.addEventListener('input',paint);for(const e of [canon,explore,access,fav])e.addEventListener('change',saveFilters);
+ win.addEventListener('storage',e=>{if(e.key===ATLAS_KEY||e.key===null){apply(atlasStore.read().state);paint();}});
  doc.addEventListener('astra:companion',e=>{favorites=e.detail.favorites;if(fav.checked)paint();});
- mapWrap.append(mapTools,svg);view.append(modes,controls,status,mapWrap,list,detail,extra,routeBox);
+ mapWrap.append(mapTools,svg);view.append(modes,controls,status,saveStatus,mapWrap,list,detail,extra,routeBox);
  const go=btn(T.atlas,()=>{const id=doc.querySelector('.tree-section')?.dataset.active;reset();if(id&&byId.has(id))choose(id);section.scrollIntoView();section.querySelector('h2')?.focus();});go.className='companion-button';
  doc.querySelector('.portal-detail')?.append(go);
  section.append(view);fallback.hidden=true;section.dataset.ready='true';initialized.add(section);paint();if(win.location.hash==='#world-atlas')section.scrollIntoView();
