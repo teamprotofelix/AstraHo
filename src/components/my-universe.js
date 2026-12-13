@@ -48,6 +48,7 @@ export function initCompanion(doc,win,worlds,t){
   if(!s.recents.length)recents.append(make('li',t('최근 이동 기록이 없습니다.')));
   for(const [id,e] of controls){const active=s.favorites.includes(id);e.textContent=(active?'★ ':'☆ ')+t('즐겨찾기');e.setAttribute('aria-pressed',String(active));}
   record.checked=s.recordJourneys;
+  doc.dispatchEvent(new win.CustomEvent('astra:companion',{detail:s}));
   message.textContent=result.status==='ok'?'':t('저장소를 사용할 수 없거나 저장에 실패했습니다.');
  }
  function connectivity(){

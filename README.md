@@ -4,9 +4,13 @@
   <p><strong>One Tree. Infinite Worlds. Eternal Memories.</strong></p>
   <p>하나의 세계수. 무한한 세계. 영원한 기억.</p>
   <p><a href="https://astra.moip.ai.kr/">공식 포털 · Explore the Worlds</a></p>
-  <p>v2.3.0 · ASTRA Companion (Draft) · Vanilla JavaScript · Static Web · GitHub Pages</p>
+  <p>v2.4.0 · Living Yggdrasil (Draft; verification pending) · Vanilla JavaScript · Static Web · GitHub Pages</p>
   <p><a href="https://github.com/teamprotofelix/AstraHo/actions/workflows/ci.yml"><img src="https://github.com/teamprotofelix/AstraHo/actions/workflows/ci.yml/badge.svg" alt="ASTRA CI"></a></p>
 </div>
+
+## Living Yggdrasil · The World Tree Awakens.
+
+초기 구현: 공식 세계수의 SVG 에너지 경로와 심장, 별자리 모드, 효과 설정 및 즐겨찾기 표시. 신규 실제 화면과 성능 검증은 아직 완료되지 않았습니다. [설계 및 제한사항](docs/YGGDRASIL.md).
 
 ## Celestial Interface · A New Light for Infinite Worlds
 
