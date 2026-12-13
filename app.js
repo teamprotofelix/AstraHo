@@ -30,7 +30,7 @@ if(atlasSection){
  document.addEventListener('astra:family-atlas',async e=>{const atlas=await loadAtlas();atlas?.openWorld(e.detail.id);});
  window.addEventListener('hashchange',open);
  for(const a of document.querySelectorAll('a[href="#world-atlas"]'))a.addEventListener('click',loadAtlas);
- const go=document.createElement('button');go.type='button';go.className='companion-button';go.textContent=({ko:'세계관 지도에서 보기',en:'Explore in World Atlas',ja:'世界地図で探索'})[lang]??'World Atlas';
+ const go=document.createElement('button');go.type='button';go.className='companion-button';go.dataset.portalAction='atlas';go.textContent=({ko:'세계관 지도에서 보기',en:'Explore in World Atlas',ja:'世界地図で探索'})[lang]??'World Atlas';
  go.addEventListener('click',async()=>{const id=document.querySelector('.tree-section')?.dataset.active;const atlas=await loadAtlas();if(atlas)atlas.openWorld(id);else atlasSection.scrollIntoView();});
  document.querySelector('.portal-detail')?.append(go);
  if(location.hash==='#world-atlas')loadAtlas();
@@ -60,7 +60,7 @@ if(akashicSection){
  for(const a of document.querySelectorAll('a[href="#akashic-intelligence"]'))a.addEventListener('click',load);
  window.addEventListener('hashchange',()=>{if(location.hash==='#akashic-intelligence')load();});
  const open=async id=>{const archive=await load();archive?.openRecord(id);};
- const go=document.createElement('button');go.type='button';go.className='companion-button';go.textContent=({ko:'아카식 기록 탐색',en:'Explore Akashic records',ja:'アカシック記録を探索'})[lang]??'Akashic Intelligence';go.addEventListener('click',()=>{const id=document.querySelector('.tree-section')?.dataset.active;if(worlds.some(w=>w.id===id))open('world:'+id);else{load();akashicSection.scrollIntoView();}});document.querySelector('.portal-detail')?.append(go);
+ const go=document.createElement('button');go.type='button';go.className='companion-button';go.dataset.portalAction='akashic';go.textContent=({ko:'아카식 기록 탐색',en:'Explore Akashic records',ja:'アカシック記録を探索'})[lang]??'Akashic Intelligence';go.addEventListener('click',()=>{const id=document.querySelector('.tree-section')?.dataset.active;if(worlds.some(w=>w.id===id))open('world:'+id);else{load();akashicSection.scrollIntoView();}});document.querySelector('.portal-detail')?.append(go);
  document.addEventListener('astra:request-akashic',e=>{if(typeof e.detail?.id==='string')open(e.detail.id);});
  if(location.hash==='#akashic-intelligence'||new URL(location.href).searchParams.has('akashic'))load();else if('IntersectionObserver' in window){observer=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))load();},{rootMargin:'240px'});observer.observe(akashicSection);}else load();
 }

@@ -70,7 +70,7 @@ export async function initFamily(doc,win,worlds){
   const affiliations=data.affiliations.filter(a=>a.characterId===c.id);for(const a of affiliations){parts.push(el('p',loc(data.organizations.find(o=>o.id===a.organizationId)?.localizedName)+' · '+loc(a.localizedRank)+' · '+loc(a.localizedRole)+' · '+loc(a.localizedDuties)),sources(a.sourceRefs));}
   if(!affiliations.length)parts.push(el('p',L[8]+': '+L[17]));
   for(const id of c.worldRefs)parts.push(button(L[15]+' · '+worldName(id),()=>doc.dispatchEvent(new CustomEvent('astra:family-atlas',{detail:{id}}))));
-  parts.push(button(({ko:'아카식 기록 보기',en:'View Akashic record',ja:'アカシック記録を見る'})[lang],()=>doc.dispatchEvent(new CustomEvent('astra:request-akashic',{detail:{id:'character:'+c.id}}))));
+  const archiveButton=button(({ko:'아카식 기록 보기',en:'View Akashic record',ja:'アカシック記録を見る'})[lang],()=>doc.dispatchEvent(new CustomEvent('astra:request-akashic',{detail:{id:'character:'+c.id}})));archiveButton.dataset.familyAkashic=c.id;parts.push(archiveButton);
   parts.push(el('h4',L[16]),sources(c.sourceRefs));detail.replaceChildren(...parts);
  }
  function paint(){

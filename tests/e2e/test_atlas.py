@@ -109,7 +109,9 @@ def cold_start(browser,url):
     assert not any('/data/atlas/graph.json' in x or '/src/components/world-atlas.js' in x for x in requests),requests
     expect(page.locator('#world-atlas')).not_to_have_attribute('data-ready','true')
     page.locator('.orb[data-realm=marie]').focus()
-    page.locator('.portal-detail .companion-button').last.click()
+    expect(page.locator('.portal-detail [data-portal-action=atlas]')).to_have_count(1)
+    expect(page.locator('.portal-detail [data-portal-action=akashic]')).to_have_count(1)
+    page.locator('.portal-detail [data-portal-action=atlas]').click()
     expect(page.locator('#world-atlas')).to_have_attribute('data-ready','true')
     expect(page.locator('.atlas-list button[data-id=marie]')).to_have_attribute('aria-pressed','true')
     assert sum('/data/atlas/graph.json' in x for x in requests)==1

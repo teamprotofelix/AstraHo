@@ -7,6 +7,30 @@ from pathlib import Path
 import io,subprocess,tarfile,json,time
 from playwright.sync_api import sync_playwright,expect
 from test_yggdrasil import ROOT,OUT,Handler,ready,assert_release,switch_release
+def cross_links(browser,url):
+    context=browser.new_context(viewport={'width':390,'height':844},service_workers='block',reduced_motion='reduce')
+    page=context.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+    page.goto(url)
+    section=page.locator('#akashic-intelligence')
+    page.locator('.orb[data-realm=marie]').focus()
+    page.locator('[data-portal-action=akashic]').click()
+    expect(section).to_have_attribute('data-ready','true')
+    expect(section.locator('.akashic-detail')).to_contain_text('world:marie')
+    section.locator('[data-akashic-destination=atlas]').click()
+    expect(page.locator('.atlas-list button[data-id=marie]')).to_have_attribute('aria-pressed','true')
+    page.locator('[data-atlas-akashic=marie]').click()
+    expect(section.locator('.akashic-detail')).to_contain_text('realm:marie')
+    section.locator('input[type=search]').fill('Marie')
+    section.locator('.akashic-view [data-akashic-record="character:marie-asteria-public"]').click()
+    section.locator('[data-akashic-destination=family]').click()
+    expect(page.locator('[data-family-akashic=marie-asteria-public]')).to_be_visible()
+    page.locator('[data-family-akashic=marie-asteria-public]').click()
+    expect(section.locator('.akashic-detail')).to_contain_text('character:marie-asteria-public')
+    assert not errors,errors
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    context.close()
+    print('PASS independent tree, Atlas, Family and Akashic round trips')
+
 def main():
     release={'directory':ROOT}
     server=ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,release=release))
@@ -15,6 +39,7 @@ def main():
     try:
         with sync_playwright() as p:
             browser=p.chromium.launch()
+            cross_links(browser,url)
             count=0
             for width in (320,390,768,1280,1440,1920):
                 for lang in ('ko','en','ja'):
@@ -26,6 +51,7 @@ def main():
                         if width<1200:page.locator('.menu-toggle').click()
                         page.locator('#theme-select').select_option(theme)
                         if width<1200 and page.locator('.menu-toggle').get_attribute('aria-expanded')=='true':page.locator('.menu-toggle').click()
+                        assert s.locator('.akashic-recent h3').count()==1
                         for mode in ('archive','graph','chronicle','sources','canon'):
                             b=s.locator(f'[data-akashic-mode={mode}]');b.click();expect(b).to_have_attribute('aria-pressed','true')
                             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(width,lang,theme,mode)
