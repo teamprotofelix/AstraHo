@@ -24,9 +24,24 @@ jobs:
           cache-dependency-path: requirements-dev.txt
       - run: npm ci
       - run: python -m pip install -r requirements-dev.txt
-      - name: Install Chromium and signed OS dependencies (bounded retry)
+      - name: Install Chromium and signed OS dependencies
         run: |
           set -euo pipefail
+          # Playwright needs Ubuntu libraries, not the unrelated Microsoft package feed.
+          # Disable only dedicated source files containing precisely that feed on this ephemeral runner.
+          sudo python3 - <<'PY'
+          from pathlib import Path
+          import re
+          target='https://packages.microsoft.com/ubuntu/24.04/prod'
+          for p in Path('/etc/apt/sources.list.d').iterdir():
+              if p.suffix not in ('.list','.sources') or not p.is_file():
+                  continue
+              text=p.read_text()
+              urls=set(re.findall(r'https?://[^\s]+', '\n'.join(line for line in text.splitlines() if not line.lstrip().startswith('#'))))
+              if urls=={target}:
+                  p.rename(p.with_name(p.name+'.astra-disabled'))
+                  print('Excluded unused third-party feed:',p.name)
+          PY
           for attempt in 1 2 3; do
             if python -m playwright install --with-deps chromium; then exit 0; fi
             if [ "$attempt" = 3 ]; then exit 1; fi
@@ -56,9 +71,24 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -r requirements-dev.txt
-      - name: Install Chromium and signed OS dependencies (bounded retry)
+      - name: Install Chromium and signed OS dependencies
         run: |
           set -euo pipefail
+          # Playwright needs Ubuntu libraries, not the unrelated Microsoft package feed.
+          # Disable only dedicated source files containing precisely that feed on this ephemeral runner.
+          sudo python3 - <<'PY'
+          from pathlib import Path
+          import re
+          target='https://packages.microsoft.com/ubuntu/24.04/prod'
+          for p in Path('/etc/apt/sources.list.d').iterdir():
+              if p.suffix not in ('.list','.sources') or not p.is_file():
+                  continue
+              text=p.read_text()
+              urls=set(re.findall(r'https?://[^\s]+', '\n'.join(line for line in text.splitlines() if not line.lstrip().startswith('#'))))
+              if urls=={target}:
+                  p.rename(p.with_name(p.name+'.astra-disabled'))
+                  print('Excluded unused third-party feed:',p.name)
+          PY
           for attempt in 1 2 3; do
             if python -m playwright install --with-deps chromium; then exit 0; fi
             if [ "$attempt" = 3 ]; then exit 1; fi
@@ -111,9 +141,24 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -r requirements-dev.txt
-      - name: Install Chromium and signed OS dependencies (bounded retry)
+      - name: Install Chromium and signed OS dependencies
         run: |
           set -euo pipefail
+          # Playwright needs Ubuntu libraries, not the unrelated Microsoft package feed.
+          # Disable only dedicated source files containing precisely that feed on this ephemeral runner.
+          sudo python3 - <<'PY'
+          from pathlib import Path
+          import re
+          target='https://packages.microsoft.com/ubuntu/24.04/prod'
+          for p in Path('/etc/apt/sources.list.d').iterdir():
+              if p.suffix not in ('.list','.sources') or not p.is_file():
+                  continue
+              text=p.read_text()
+              urls=set(re.findall(r'https?://[^\s]+', '\n'.join(line for line in text.splitlines() if not line.lstrip().startswith('#'))))
+              if urls=={target}:
+                  p.rename(p.with_name(p.name+'.astra-disabled'))
+                  print('Excluded unused third-party feed:',p.name)
+          PY
           for attempt in 1 2 3; do
             if python -m playwright install --with-deps chromium; then exit 0; fi
             if [ "$attempt" = 3 ]; then exit 1; fi
@@ -184,9 +229,24 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -r requirements-dev.txt
-      - name: Install Chromium and signed OS dependencies (bounded retry)
+      - name: Install Chromium and signed OS dependencies
         run: |
           set -euo pipefail
+          # Playwright needs Ubuntu libraries, not the unrelated Microsoft package feed.
+          # Disable only dedicated source files containing precisely that feed on this ephemeral runner.
+          sudo python3 - <<'PY'
+          from pathlib import Path
+          import re
+          target='https://packages.microsoft.com/ubuntu/24.04/prod'
+          for p in Path('/etc/apt/sources.list.d').iterdir():
+              if p.suffix not in ('.list','.sources') or not p.is_file():
+                  continue
+              text=p.read_text()
+              urls=set(re.findall(r'https?://[^\s]+', '\n'.join(line for line in text.splitlines() if not line.lstrip().startswith('#'))))
+              if urls=={target}:
+                  p.rename(p.with_name(p.name+'.astra-disabled'))
+                  print('Excluded unused third-party feed:',p.name)
+          PY
           for attempt in 1 2 3; do
             if python -m playwright install --with-deps chromium; then exit 0; fi
             if [ "$attempt" = 3 ]; then exit 1; fi
@@ -230,9 +290,24 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -r requirements-dev.txt
-      - name: Install Chromium and signed OS dependencies (bounded retry)
+      - name: Install Chromium and signed OS dependencies
         run: |
           set -euo pipefail
+          # Playwright needs Ubuntu libraries, not the unrelated Microsoft package feed.
+          # Disable only dedicated source files containing precisely that feed on this ephemeral runner.
+          sudo python3 - <<'PY'
+          from pathlib import Path
+          import re
+          target='https://packages.microsoft.com/ubuntu/24.04/prod'
+          for p in Path('/etc/apt/sources.list.d').iterdir():
+              if p.suffix not in ('.list','.sources') or not p.is_file():
+                  continue
+              text=p.read_text()
+              urls=set(re.findall(r'https?://[^\s]+', '\n'.join(line for line in text.splitlines() if not line.lstrip().startswith('#'))))
+              if urls=={target}:
+                  p.rename(p.with_name(p.name+'.astra-disabled'))
+                  print('Excluded unused third-party feed:',p.name)
+          PY
           for attempt in 1 2 3; do
             if python -m playwright install --with-deps chromium; then exit 0; fi
             if [ "$attempt" = 3 ]; then exit 1; fi
