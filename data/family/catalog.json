@@ -1,0 +1,82 @@
+{
+  "characters": [
+    {
+      "id": "marie-asteria-public",
+      "name": "Marie",
+      "localizedName": {
+        "ko": "마리",
+        "en": "Marie",
+        "ja": "マリー"
+      },
+      "aliases": [
+        "마리",
+        "Marie",
+        "マリー"
+      ],
+      "characterType": "SIMULATION_CHARACTER",
+      "continuityId": "asteria-ii-public",
+      "canonClass": "SIMULATION",
+      "worldRefs": [
+        "asteria-ii-public"
+      ],
+      "localizedSummary": {
+        "ko": "공개 함교에서 계기판 점검, 순찰, 관측 및 차 준비를 수행하는 마리.",
+        "en": "Marie performs console checks, patrols, observations and tea preparation in the public bridge experience.",
+        "ja": "公開艦橋のマリーは計器の点検、巡回、観測、お茶の準備を行う。"
+      },
+      "localizedPersonality": null,
+      "specialties": [
+        {
+          "ko": "함교 점검",
+          "en": "Bridge checks",
+          "ja": "艦橋点検"
+        },
+        {
+          "ko": "관측",
+          "en": "Observation",
+          "ja": "観測"
+        },
+        {
+          "ko": "차 준비",
+          "en": "Tea preparation",
+          "ja": "お茶の準備"
+        }
+      ],
+      "portrait": null,
+      "activityStatus": "UNKNOWN",
+      "sourceRefs": [
+        "bridge-readme"
+      ],
+      "publicationStatus": "PUBLIC",
+      "edition": "46f693e847030d354631735cd29b48ecabd9b8ff"
+    }
+  ],
+  "organizations": [],
+  "affiliations": [],
+  "relationships": [],
+  "growthEvents": [],
+  "continuities": [
+    {
+      "id": "asteria-ii-public",
+      "localizedName": {
+        "ko": "ASTERIA-II 공개 체험",
+        "en": "ASTERIA-II public simulation",
+        "ja": "ASTERIA-II 公開体験"
+      },
+      "canonClass": "SIMULATION",
+      "sourceRefs": [
+        "bridge-readme"
+      ],
+      "publicationStatus": "PUBLIC"
+    }
+  ],
+  "sources": [
+    {
+      "id": "bridge-readme",
+      "title": "ASTERIA II — Living Starship README",
+      "url": "https://github.com/teamprotofelix/asteria_bridge/blob/46f693e847030d354631735cd29b48ecabd9b8ff/README.md",
+      "edition": "46f693e847030d354631735cd29b48ecabd9b8ff",
+      "publicationStatus": "PUBLIC"
+    }
+  ]
+}
