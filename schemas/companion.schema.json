@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ASTRA Companion local state",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "favorites",
+    "recents",
+    "recordJourneys"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "favorites": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "recents": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "worldId",
+          "lastOpenedAt"
+        ],
+        "properties": {
+          "worldId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "lastOpenedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "recordJourneys": {
+      "type": "boolean"
+    }
+  }
+}
