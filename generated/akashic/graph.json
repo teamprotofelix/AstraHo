@@ -1,0 +1,607 @@
+{
+  "schemaVersion": 1,
+  "nodes": [
+    {
+      "id": "character:marie-asteria-public",
+      "recordType": "CHARACTER",
+      "localizedTitle": {
+        "ko": "마리",
+        "en": "Marie",
+        "ja": "マリー"
+      }
+    },
+    {
+      "id": "continuity:asteria-ii-public",
+      "recordType": "CONTINUITY",
+      "localizedTitle": {
+        "ko": "ASTERIA-II 공개 체험",
+        "en": "ASTERIA-II public simulation",
+        "ja": "ASTERIA-II 公開体験"
+      }
+    },
+    {
+      "id": "realm-relation:link-astra",
+      "recordType": "REALM_RELATION",
+      "localizedTitle": {
+        "ko": "아스트라 · 세계수 → AstraHo Origin",
+        "en": "ASTRA · Yggdrasil → AstraHo Origin",
+        "ja": "アストラ · 世界樹 → AstraHo Origin"
+      }
+    },
+    {
+      "id": "realm-relation:link-astraho",
+      "recordType": "REALM_RELATION",
+      "localizedTitle": {
+        "ko": "아스트라 · 세계수 → AstraHo World",
+        "en": "ASTRA · Yggdrasil → AstraHo World",
+        "ja": "アストラ · 世界樹 → AstraHo World"
+      }
+    },
+    {
+      "id": "realm-relation:link-marie",
+      "recordType": "REALM_RELATION",
+      "localizedTitle": {
+        "ko": "아스트라 · 세계수 → Marie World",
+        "en": "ASTRA · Yggdrasil → Marie World",
+        "ja": "アストラ · 世界樹 → Marie World"
+      }
+    },
+    {
+      "id": "realm-relation:link-observatory",
+      "recordType": "REALM_RELATION",
+      "localizedTitle": {
+        "ko": "아스트라 · 세계수 → The Observatory",
+        "en": "ASTRA · Yggdrasil → The Observatory",
+        "ja": "アストラ · 世界樹 → The Observatory"
+      }
+    },
+    {
+      "id": "realm-relation:link-serena",
+      "recordType": "REALM_RELATION",
+      "localizedTitle": {
+        "ko": "아스트라 · 세계수 → Serena Library",
+        "en": "ASTRA · Yggdrasil → Serena Library",
+        "ja": "アストラ · 世界樹 → Serena Library"
+      }
+    },
+    {
+      "id": "realm-relation:link-skuld",
+      "recordType": "REALM_RELATION",
+      "localizedTitle": {
+        "ko": "아스트라 · 세계수 → Skuld Lab",
+        "en": "ASTRA · Yggdrasil → Skuld Lab",
+        "ja": "アストラ · 世界樹 → Skuld Lab"
+      }
+    },
+    {
+      "id": "realm:asteria-ii-public",
+      "recordType": "WORLD",
+      "localizedTitle": {
+        "ko": "아스테리아-II 공개 함교",
+        "en": "ASTERIA-II public bridge",
+        "ja": "ASTERIA-II 公開艦橋"
+      }
+    },
+    {
+      "id": "realm:astra",
+      "recordType": "WORLD",
+      "localizedTitle": {
+        "ko": "AstraHo Origin",
+        "en": "AstraHo Origin",
+        "ja": "AstraHo Origin"
+      }
+    },
+    {
+      "id": "realm:astraho",
+      "recordType": "WORLD",
+      "localizedTitle": {
+        "ko": "AstraHo World",
+        "en": "AstraHo World",
+        "ja": "AstraHo World"
+      }
+    },
+    {
+      "id": "realm:atlas-origin",
+      "recordType": "WORLD",
+      "localizedTitle": {
+        "ko": "아스트라 · 세계수",
+        "en": "ASTRA · Yggdrasil",
+        "ja": "アストラ · 世界樹"
+      }
+    },
+    {
+      "id": "realm:marie",
+      "recordType": "WORLD",
+      "localizedTitle": {
+        "ko": "Marie World",
+        "en": "Marie World",
+        "ja": "Marie World"
+      }
+    },
+    {
+      "id": "realm:observatory",
+      "recordType": "WORLD",
+      "localizedTitle": {
+        "ko": "The Observatory",
+        "en": "The Observatory",
+        "ja": "The Observatory"
+      }
+    },
+    {
+      "id": "realm:serena",
+      "recordType": "WORLD",
+      "localizedTitle": {
+        "ko": "Serena Library",
+        "en": "Serena Library",
+        "ja": "Serena Library"
+      }
+    },
+    {
+      "id": "realm:skuld",
+      "recordType": "WORLD",
+      "localizedTitle": {
+        "ko": "Skuld Lab",
+        "en": "Skuld Lab",
+        "ja": "Skuld Lab"
+      }
+    },
+    {
+      "id": "source:atlas:bridge",
+      "recordType": "SOURCE",
+      "localizedTitle": {
+        "ko": "ASTERIA II — Living Starship README",
+        "en": "ASTERIA II — Living Starship README",
+        "ja": "ASTERIA II — Living Starship README"
+      }
+    },
+    {
+      "id": "source:atlas:portal",
+      "recordType": "SOURCE",
+      "localizedTitle": {
+        "ko": "ASTRA public catalog",
+        "en": "ASTRA public catalog",
+        "ja": "ASTRA public catalog"
+      }
+    },
+    {
+      "id": "world:astra",
+      "recordType": "WORLD",
+      "localizedTitle": {
+        "ko": "AstraHo Origin",
+        "en": "AstraHo Origin",
+        "ja": "AstraHo Origin"
+      }
+    },
+    {
+      "id": "world:astraho",
+      "recordType": "WORLD",
+      "localizedTitle": {
+        "ko": "AstraHo World",
+        "en": "AstraHo World",
+        "ja": "AstraHo World"
+      }
+    },
+    {
+      "id": "world:marie",
+      "recordType": "WORLD",
+      "localizedTitle": {
+        "ko": "Marie World",
+        "en": "Marie World",
+        "ja": "Marie World"
+      }
+    },
+    {
+      "id": "world:observatory",
+      "recordType": "WORLD",
+      "localizedTitle": {
+        "ko": "The Observatory",
+        "en": "The Observatory",
+        "ja": "The Observatory"
+      }
+    },
+    {
+      "id": "world:serena",
+      "recordType": "WORLD",
+      "localizedTitle": {
+        "ko": "Serena Library",
+        "en": "Serena Library",
+        "ja": "Serena Library"
+      }
+    },
+    {
+      "id": "world:skuld",
+      "recordType": "WORLD",
+      "localizedTitle": {
+        "ko": "Skuld Lab",
+        "en": "Skuld Lab",
+        "ja": "Skuld Lab"
+      }
+    }
+  ],
+  "relations": [
+    {
+      "from": "character:marie-asteria-public",
+      "to": "continuity:asteria-ii-public",
+      "type": "CONTINUITY_REF",
+      "sourceRefs": [
+        "source:atlas:bridge"
+      ]
+    },
+    {
+      "from": "character:marie-asteria-public",
+      "to": "realm:asteria-ii-public",
+      "type": "WORLD_REF",
+      "sourceRefs": [
+        "source:atlas:bridge"
+      ]
+    },
+    {
+      "from": "character:marie-asteria-public",
+      "to": "source:atlas:bridge",
+      "type": "SOURCE_REF",
+      "sourceRefs": [
+        "source:atlas:bridge"
+      ]
+    },
+    {
+      "from": "continuity:asteria-ii-public",
+      "to": "source:atlas:bridge",
+      "type": "SOURCE_REF",
+      "sourceRefs": [
+        "source:atlas:bridge"
+      ]
+    },
+    {
+      "from": "realm-relation:link-astra",
+      "to": "realm:astra",
+      "type": "RELATION_ENDPOINT",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm-relation:link-astra",
+      "to": "realm:atlas-origin",
+      "type": "RELATION_ENDPOINT",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm-relation:link-astra",
+      "to": "source:atlas:portal",
+      "type": "SOURCE_REF",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm-relation:link-astraho",
+      "to": "realm:astraho",
+      "type": "RELATION_ENDPOINT",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm-relation:link-astraho",
+      "to": "realm:atlas-origin",
+      "type": "RELATION_ENDPOINT",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm-relation:link-astraho",
+      "to": "source:atlas:portal",
+      "type": "SOURCE_REF",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm-relation:link-marie",
+      "to": "realm:atlas-origin",
+      "type": "RELATION_ENDPOINT",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm-relation:link-marie",
+      "to": "realm:marie",
+      "type": "RELATION_ENDPOINT",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm-relation:link-marie",
+      "to": "source:atlas:portal",
+      "type": "SOURCE_REF",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm-relation:link-observatory",
+      "to": "realm:atlas-origin",
+      "type": "RELATION_ENDPOINT",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm-relation:link-observatory",
+      "to": "realm:observatory",
+      "type": "RELATION_ENDPOINT",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm-relation:link-observatory",
+      "to": "source:atlas:portal",
+      "type": "SOURCE_REF",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm-relation:link-serena",
+      "to": "realm:atlas-origin",
+      "type": "RELATION_ENDPOINT",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm-relation:link-serena",
+      "to": "realm:serena",
+      "type": "RELATION_ENDPOINT",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm-relation:link-serena",
+      "to": "source:atlas:portal",
+      "type": "SOURCE_REF",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm-relation:link-skuld",
+      "to": "realm:atlas-origin",
+      "type": "RELATION_ENDPOINT",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm-relation:link-skuld",
+      "to": "realm:skuld",
+      "type": "RELATION_ENDPOINT",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm-relation:link-skuld",
+      "to": "source:atlas:portal",
+      "type": "SOURCE_REF",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm:asteria-ii-public",
+      "to": "source:atlas:bridge",
+      "type": "SOURCE_REF",
+      "sourceRefs": [
+        "source:atlas:bridge"
+      ]
+    },
+    {
+      "from": "realm:astra",
+      "to": "source:atlas:portal",
+      "type": "SOURCE_REF",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm:astra",
+      "to": "world:astra",
+      "type": "OFFICIAL_WORLD_REF",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm:astraho",
+      "to": "source:atlas:portal",
+      "type": "SOURCE_REF",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm:astraho",
+      "to": "world:astraho",
+      "type": "OFFICIAL_WORLD_REF",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm:atlas-origin",
+      "to": "realm:astra",
+      "type": "CONNECTED_TO",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm:atlas-origin",
+      "to": "realm:astraho",
+      "type": "CONNECTED_TO",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm:atlas-origin",
+      "to": "realm:marie",
+      "type": "CONNECTED_TO",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm:atlas-origin",
+      "to": "realm:observatory",
+      "type": "CONNECTED_TO",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm:atlas-origin",
+      "to": "realm:serena",
+      "type": "CONNECTED_TO",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm:atlas-origin",
+      "to": "realm:skuld",
+      "type": "CONNECTED_TO",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm:atlas-origin",
+      "to": "source:atlas:portal",
+      "type": "SOURCE_REF",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm:marie",
+      "to": "source:atlas:portal",
+      "type": "SOURCE_REF",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm:marie",
+      "to": "world:marie",
+      "type": "OFFICIAL_WORLD_REF",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm:observatory",
+      "to": "source:atlas:portal",
+      "type": "SOURCE_REF",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm:observatory",
+      "to": "world:observatory",
+      "type": "OFFICIAL_WORLD_REF",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm:serena",
+      "to": "source:atlas:portal",
+      "type": "SOURCE_REF",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm:serena",
+      "to": "world:serena",
+      "type": "OFFICIAL_WORLD_REF",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm:skuld",
+      "to": "source:atlas:portal",
+      "type": "SOURCE_REF",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm:skuld",
+      "to": "world:skuld",
+      "type": "OFFICIAL_WORLD_REF",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "world:astra",
+      "to": "source:atlas:portal",
+      "type": "SOURCE_REF",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "world:astraho",
+      "to": "source:atlas:portal",
+      "type": "SOURCE_REF",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "world:marie",
+      "to": "source:atlas:portal",
+      "type": "SOURCE_REF",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "world:observatory",
+      "to": "source:atlas:portal",
+      "type": "SOURCE_REF",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "world:serena",
+      "to": "source:atlas:portal",
+      "type": "SOURCE_REF",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "world:skuld",
+      "to": "source:atlas:portal",
+      "type": "SOURCE_REF",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    }
+  ]
+}

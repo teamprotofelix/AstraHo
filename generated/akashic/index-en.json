@@ -1,0 +1,632 @@
+{
+  "schemaVersion": 1,
+  "lang": "en",
+  "rows": [
+    {
+      "id": "character:marie-asteria-public",
+      "fields": {
+        "title": [
+          "marie",
+          "マリー",
+          "마리"
+        ],
+        "alias": [
+          "marie",
+          "マリー",
+          "마리"
+        ],
+        "summary": [
+          "marie performs console checks, patrols, observations and tea preparation in the public bridge experience.",
+          "公開艦橋のマリーは計器の点検、巡回、観測、お茶の準備を行う。",
+          "공개 함교에서 계기판 점검, 순찰, 관측 및 차 준비를 수행하는 마리."
+        ],
+        "tag": [
+          "bridge checks",
+          "observation",
+          "tea preparation",
+          "お茶の準備",
+          "艦橋点検",
+          "観測",
+          "관측",
+          "차 준비",
+          "함교 점검"
+        ],
+        "source": [
+          "asteria ii — living starship readme"
+        ],
+        "meta": [
+          "asteria-ii-public",
+          "character",
+          "character:marie-asteria-public",
+          "simulation"
+        ]
+      }
+    },
+    {
+      "id": "continuity:asteria-ii-public",
+      "fields": {
+        "title": [
+          "asteria-ii public simulation",
+          "asteria-ii 公開体験",
+          "asteria-ii 공개 체험"
+        ],
+        "alias": [],
+        "summary": [],
+        "tag": [],
+        "source": [
+          "asteria ii — living starship readme"
+        ],
+        "meta": [
+          "asteria-ii-public",
+          "continuity",
+          "continuity:asteria-ii-public",
+          "simulation"
+        ]
+      }
+    },
+    {
+      "id": "realm-relation:link-astra",
+      "fields": {
+        "title": [
+          "astra · yggdrasil → astraho origin",
+          "アストラ · 世界樹 → astraho origin",
+          "아스트라 · 세계수 → astraho origin"
+        ],
+        "alias": [],
+        "summary": [
+          "connected_to"
+        ],
+        "tag": [],
+        "source": [
+          "astra public catalog"
+        ],
+        "meta": [
+          "realm-relation:link-astra",
+          "realm_relation",
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "realm-relation:link-astraho",
+      "fields": {
+        "title": [
+          "astra · yggdrasil → astraho world",
+          "アストラ · 世界樹 → astraho world",
+          "아스트라 · 세계수 → astraho world"
+        ],
+        "alias": [],
+        "summary": [
+          "connected_to"
+        ],
+        "tag": [],
+        "source": [
+          "astra public catalog"
+        ],
+        "meta": [
+          "realm-relation:link-astraho",
+          "realm_relation",
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "realm-relation:link-marie",
+      "fields": {
+        "title": [
+          "astra · yggdrasil → marie world",
+          "アストラ · 世界樹 → marie world",
+          "아스트라 · 세계수 → marie world"
+        ],
+        "alias": [],
+        "summary": [
+          "connected_to"
+        ],
+        "tag": [],
+        "source": [
+          "astra public catalog"
+        ],
+        "meta": [
+          "realm-relation:link-marie",
+          "realm_relation",
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "realm-relation:link-observatory",
+      "fields": {
+        "title": [
+          "astra · yggdrasil → the observatory",
+          "アストラ · 世界樹 → the observatory",
+          "아스트라 · 세계수 → the observatory"
+        ],
+        "alias": [],
+        "summary": [
+          "connected_to"
+        ],
+        "tag": [],
+        "source": [
+          "astra public catalog"
+        ],
+        "meta": [
+          "realm-relation:link-observatory",
+          "realm_relation",
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "realm-relation:link-serena",
+      "fields": {
+        "title": [
+          "astra · yggdrasil → serena library",
+          "アストラ · 世界樹 → serena library",
+          "아스트라 · 세계수 → serena library"
+        ],
+        "alias": [],
+        "summary": [
+          "connected_to"
+        ],
+        "tag": [],
+        "source": [
+          "astra public catalog"
+        ],
+        "meta": [
+          "realm-relation:link-serena",
+          "realm_relation",
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "realm-relation:link-skuld",
+      "fields": {
+        "title": [
+          "astra · yggdrasil → skuld lab",
+          "アストラ · 世界樹 → skuld lab",
+          "아스트라 · 세계수 → skuld lab"
+        ],
+        "alias": [],
+        "summary": [
+          "connected_to"
+        ],
+        "tag": [],
+        "source": [
+          "astra public catalog"
+        ],
+        "meta": [
+          "realm-relation:link-skuld",
+          "realm_relation",
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "realm:asteria-ii-public",
+      "fields": {
+        "title": [
+          "asteria-ii public bridge",
+          "asteria-ii 公開艦橋",
+          "아스테리아-ii 공개 함교"
+        ],
+        "alias": [],
+        "summary": [
+          "fictional voyage and observation simulation; separate from canon.",
+          "架空の航海・観測シミュレーション。本編の遠征とは別。",
+          "가상 항해 및 관측 시뮬레이션. 본편 원정과 별개."
+        ],
+        "tag": [],
+        "source": [
+          "asteria ii — living starship readme"
+        ],
+        "meta": [
+          "asteria-ii-public",
+          "realm:asteria-ii-public",
+          "simulation",
+          "world"
+        ]
+      }
+    },
+    {
+      "id": "realm:astra",
+      "fields": {
+        "title": [
+          "astraho origin"
+        ],
+        "alias": [
+          "the beginning of astraho lore",
+          "アストラ号世界観の始まり",
+          "아스트라호 세계관의 시작"
+        ],
+        "summary": [
+          "discover astraho’s birth, the network ark and the roots of its lore.",
+          "アストラ号の誕生とネットワーク方舟、世界観の根をたどりましょう。",
+          "아스트라호의 탄생과 네트워크 방주, 그 안에서 이어지는 세계관의 뿌리를 살펴봐요."
+        ],
+        "tag": [],
+        "source": [
+          "astra public catalog"
+        ],
+        "meta": [
+          "public-portal",
+          "realm:astra",
+          "unknown",
+          "world"
+        ]
+      }
+    },
+    {
+      "id": "realm:astraho",
+      "fields": {
+        "title": [
+          "astraho world"
+        ],
+        "alias": [
+          "the living divine ark",
+          "生きる神の方舟",
+          "살아 있는 신의 방주"
+        ],
+        "summary": [
+          "discover the ark’s spaces and crew’s everyday lives, and explore new routes.",
+          "世界樹につながる方舟の空間と乗組員の日常に触れ、新しい航路を探検しましょう。",
+          "세계수로 이어진 방주의 공간과 승무원의 일상을 만나고, 새로운 항로를 탐험해요."
+        ],
+        "tag": [],
+        "source": [
+          "astra public catalog"
+        ],
+        "meta": [
+          "public-portal",
+          "realm:astraho",
+          "unknown",
+          "world"
+        ]
+      }
+    },
+    {
+      "id": "realm:atlas-origin",
+      "fields": {
+        "title": [
+          "astra · yggdrasil",
+          "アストラ · 世界樹",
+          "아스트라 · 세계수"
+        ],
+        "alias": [],
+        "summary": [
+          "gateway to six public worlds.",
+          "六つの公開世界への入口。",
+          "여섯 공개 세계로 이어지는 관문."
+        ],
+        "tag": [],
+        "source": [
+          "astra public catalog"
+        ],
+        "meta": [
+          "public-portal",
+          "realm:atlas-origin",
+          "unknown",
+          "world"
+        ]
+      }
+    },
+    {
+      "id": "realm:marie",
+      "fields": {
+        "title": [
+          "marie world"
+        ],
+        "alias": [
+          "a little universe with marie",
+          "マリーと過ごす小さな宇宙",
+          "마리와 함께하는 작은 우주"
+        ],
+        "summary": [
+          "explore marie’s spaceship, read her voyage logs and begin our own starlit journey.",
+          "マリーの宇宙船を探検し、航海日誌を読み、私たちだけの星明かりの旅を始めましょう。",
+          "마리의 우주선을 탐험하고 항해일지를 읽으며, 우리만의 별빛 여행을 시작해요."
+        ],
+        "tag": [],
+        "source": [
+          "astra public catalog"
+        ],
+        "meta": [
+          "public-portal",
+          "realm:marie",
+          "unknown",
+          "world"
+        ]
+      }
+    },
+    {
+      "id": "realm:observatory",
+      "fields": {
+        "title": [
+          "the observatory"
+        ],
+        "alias": [
+          "starlight observatory restaurant",
+          "星明かりの展望台レストラン",
+          "별빛 전망대 레스토랑"
+        ],
+        "summary": [
+          "rest while gazing at the endless cosmos. beautiful starlight awaits.",
+          "果てしない宇宙を眺めながら休む場所。美しい星明かりが待っています。",
+          "끝없이 펼쳐진 우주를 바라보며 쉬어가는 곳. 아름다운 별빛이 기다리고 있어요."
+        ],
+        "tag": [],
+        "source": [
+          "astra public catalog"
+        ],
+        "meta": [
+          "public-portal",
+          "realm:observatory",
+          "unknown",
+          "world"
+        ]
+      }
+    },
+    {
+      "id": "realm:serena",
+      "fields": {
+        "title": [
+          "serena library"
+        ],
+        "alias": [
+          "serena’s eternal library",
+          "セレナの永遠の書斎",
+          "세레나의 영원의 서재"
+        ],
+        "summary": [
+          "a library illuminated by questions of memory, imagination, ai’s future and creative stories.",
+          "記憶、想像力、aiの未来への問いと創作物語が輝く書斎。",
+          "기억과 상상력, ai의 미래에 관한 질문과 창작 이야기가 빛나는 서재예요."
+        ],
+        "tag": [],
+        "source": [
+          "astra public catalog"
+        ],
+        "meta": [
+          "public-portal",
+          "realm:serena",
+          "unknown",
+          "world"
+        ]
+      }
+    },
+    {
+      "id": "realm:skuld",
+      "fields": {
+        "title": [
+          "skuld lab"
+        ],
+        "alias": [
+          "skuld’s dimensional laboratory",
+          "スクルドの次元研究所",
+          "스쿨드의 차원 연구소"
+        ],
+        "summary": [
+          "explore research spaces, inventions and new experiments that spark imagination.",
+          "研究空間や発明、新しい実験を通じて想像力を広げましょう。",
+          "다양한 연구 공간과 발명품, 새로운 실험을 통해 상상력을 펼칠 수 있는 연구소예요."
+        ],
+        "tag": [],
+        "source": [
+          "astra public catalog"
+        ],
+        "meta": [
+          "public-portal",
+          "realm:skuld",
+          "unknown",
+          "world"
+        ]
+      }
+    },
+    {
+      "id": "source:atlas:bridge",
+      "fields": {
+        "title": [
+          "asteria ii — living starship readme"
+        ],
+        "alias": [],
+        "summary": [],
+        "tag": [],
+        "source": [
+          "asteria ii — living starship readme"
+        ],
+        "meta": [
+          "source",
+          "source:atlas:bridge",
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "source:atlas:portal",
+      "fields": {
+        "title": [
+          "astra public catalog"
+        ],
+        "alias": [],
+        "summary": [],
+        "tag": [],
+        "source": [
+          "astra public catalog"
+        ],
+        "meta": [
+          "source",
+          "source:atlas:portal",
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "world:astra",
+      "fields": {
+        "title": [
+          "astraho origin"
+        ],
+        "alias": [
+          "the beginning of astraho lore",
+          "アストラ号世界観の始まり",
+          "아스트라호 세계관의 시작"
+        ],
+        "summary": [
+          "discover astraho’s birth, the network ark and the roots of its lore.",
+          "アストラ号の誕生とネットワーク方舟、世界観の根をたどりましょう。",
+          "아스트라호의 탄생과 네트워크 방주, 그 안에서 이어지는 세계관의 뿌리를 살펴봐요."
+        ],
+        "tag": [],
+        "source": [
+          "astra public catalog"
+        ],
+        "meta": [
+          "public-portal",
+          "unknown",
+          "world",
+          "world:astra"
+        ]
+      }
+    },
+    {
+      "id": "world:astraho",
+      "fields": {
+        "title": [
+          "astraho world"
+        ],
+        "alias": [
+          "the living divine ark",
+          "生きる神の方舟",
+          "살아 있는 신의 방주"
+        ],
+        "summary": [
+          "discover the ark’s spaces and crew’s everyday lives, and explore new routes.",
+          "世界樹につながる方舟の空間と乗組員の日常に触れ、新しい航路を探検しましょう。",
+          "세계수로 이어진 방주의 공간과 승무원의 일상을 만나고, 새로운 항로를 탐험해요."
+        ],
+        "tag": [],
+        "source": [
+          "astra public catalog"
+        ],
+        "meta": [
+          "public-portal",
+          "unknown",
+          "world",
+          "world:astraho"
+        ]
+      }
+    },
+    {
+      "id": "world:marie",
+      "fields": {
+        "title": [
+          "marie world"
+        ],
+        "alias": [
+          "a little universe with marie",
+          "マリーと過ごす小さな宇宙",
+          "마리와 함께하는 작은 우주"
+        ],
+        "summary": [
+          "explore marie’s spaceship, read her voyage logs and begin our own starlit journey.",
+          "マリーの宇宙船を探検し、航海日誌を読み、私たちだけの星明かりの旅を始めましょう。",
+          "마리의 우주선을 탐험하고 항해일지를 읽으며, 우리만의 별빛 여행을 시작해요."
+        ],
+        "tag": [],
+        "source": [
+          "astra public catalog"
+        ],
+        "meta": [
+          "public-portal",
+          "unknown",
+          "world",
+          "world:marie"
+        ]
+      }
+    },
+    {
+      "id": "world:observatory",
+      "fields": {
+        "title": [
+          "the observatory"
+        ],
+        "alias": [
+          "starlight observatory restaurant",
+          "星明かりの展望台レストラン",
+          "별빛 전망대 레스토랑"
+        ],
+        "summary": [
+          "rest while gazing at the endless cosmos. beautiful starlight awaits.",
+          "果てしない宇宙を眺めながら休む場所。美しい星明かりが待っています。",
+          "끝없이 펼쳐진 우주를 바라보며 쉬어가는 곳. 아름다운 별빛이 기다리고 있어요."
+        ],
+        "tag": [],
+        "source": [
+          "astra public catalog"
+        ],
+        "meta": [
+          "public-portal",
+          "unknown",
+          "world",
+          "world:observatory"
+        ]
+      }
+    },
+    {
+      "id": "world:serena",
+      "fields": {
+        "title": [
+          "serena library"
+        ],
+        "alias": [
+          "serena’s eternal library",
+          "セレナの永遠の書斎",
+          "세레나의 영원의 서재"
+        ],
+        "summary": [
+          "a library illuminated by questions of memory, imagination, ai’s future and creative stories.",
+          "記憶、想像力、aiの未来への問いと創作物語が輝く書斎。",
+          "기억과 상상력, ai의 미래에 관한 질문과 창작 이야기가 빛나는 서재예요."
+        ],
+        "tag": [],
+        "source": [
+          "astra public catalog"
+        ],
+        "meta": [
+          "public-portal",
+          "unknown",
+          "world",
+          "world:serena"
+        ]
+      }
+    },
+    {
+      "id": "world:skuld",
+      "fields": {
+        "title": [
+          "skuld lab"
+        ],
+        "alias": [
+          "skuld’s dimensional laboratory",
+          "スクルドの次元研究所",
+          "스쿨드의 차원 연구소"
+        ],
+        "summary": [
+          "explore research spaces, inventions and new experiments that spark imagination.",
+          "研究空間や発明、新しい実験を通じて想像力を広げましょう。",
+          "다양한 연구 공간과 발명품, 새로운 실험을 통해 상상력을 펼칠 수 있는 연구소예요."
+        ],
+        "tag": [],
+        "source": [
+          "astra public catalog"
+        ],
+        "meta": [
+          "public-portal",
+          "unknown",
+          "world",
+          "world:skuld"
+        ]
+      }
+    }
+  ]
+}

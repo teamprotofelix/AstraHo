@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "targetReleaseVersion": "2.7.0",
+  "supportedLanguages": [
+    "ko",
+    "en",
+    "ja"
+  ],
+  "recordTypes": [
+    "CHARACTER",
+    "CONTINUITY",
+    "REALM_RELATION",
+    "SOURCE",
+    "WORLD"
+  ],
+  "recordCount": 24,
+  "sourceCount": 2,
+  "availableResources": [
+    "catalog.json",
+    "graph.json",
+    "index-en.json",
+    "index-ja.json",
+    "index-ko.json"
+  ],
+  "contentDigests": {
+    "catalog.json": "ff5e2e4eb80d119f2122db9502fdf52c3eaf27a6e9a1319831d5a7f95299aec4",
+    "graph.json": "5963adb977a295fe8da7e7721499e73427f858de5b176d17a0882a38dba1019c",
+    "index-ko.json": "e01fab0c06f5e2a956cc0fd92dc94cf4643afb3512a5202bcce8f39c35e92d56",
+    "index-en.json": "235816f80f441d5bb806fb40fbbf054d4de46104f551d52198e3b3d460f34372",
+    "index-ja.json": "71df7e0cb1c7e81a6d1e6a140c07ee12f5308ecdce8a1c22c3cef60e10005463"
+  }
+}

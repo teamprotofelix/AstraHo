@@ -1,7 +1,4 @@
-import {deriveCatalog} from '../core/akashic-catalog.js';
 import {createIndex,search} from '../core/akashic-search.js';
-import {worlds} from '../core/catalog.js';
-import {translations} from '../core/translations.js';
 const labels={
 ko:['검색 및 아카이브','지식 그래프','통합 연대기','출처 원장','정전 관제','검색','기록 유형','정전 분류','연속성','출처','전체','등록된 공개 기록 없음','즐겨찾기','즐겨찾기만','관련 기록','검색 초기화','이전','다음','기록','저장 실패','공개 자료만 사용합니다. 정전과 체험은 구별됩니다.','등록된 공개 충돌 없음','원문','판본','명시적 연결','탐색 추천','기록 ID','공개 세계','인물','출처','최근 열람'],
 en:['Search & Archive','Knowledge Graph','Akashic Chronicle','Provenance Ledger','Canon Observatory','Search','Record type','Canon class','Continuity','Source','All','No public records registered','Favorite','Favorites only','Related records','Reset search','Previous','Next','records','Storage unavailable','Public material only. Canon and simulations remain distinct.','No public conflicts registered','Original source','Edition','Explicit links','Discovery suggestions','Record ID','Official worlds','Characters','Sources','Recently viewed'],
@@ -12,8 +9,10 @@ export async function initAkashic(doc,win){
  const section=doc.getElementById('akashic-intelligence');if(!section)return;
  const lang=doc.documentElement.lang,L=labels[lang]??labels.en;
  const read=async p=>{const res=await fetch(new URL(p,root));if(!res.ok)throw Error('Akashic data unavailable');return res.json();};
- const [atlas,family]=await Promise.all([read('data/atlas/graph.json'),read('data/family/catalog.json')]);
- const catalog=deriveCatalog({worlds,atlas,family,dictionaries:translations}),index=createIndex(catalog,lang),byId=new Map(catalog.records.map(r=>[r.id,r])),sources=new Map(catalog.sources.map(s=>[s.id,s]));
+ const manifest=await read('generated/akashic/manifest.json');if(manifest.schemaVersion!==1||manifest.targetReleaseVersion!=='2.7.0')throw Error('Akashic manifest mismatch');
+ const verified=async name=>{const res=await fetch(new URL('generated/akashic/'+name,root));if(!res.ok)throw Error('Akashic data unavailable');const bytes=await res.arrayBuffer();const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(x=>x.toString(16).padStart(2,'0')).join('');if(hash!==manifest.contentDigests[name])throw Error('Akashic resource digest mismatch');return JSON.parse(new TextDecoder().decode(bytes));};
+ const [catalog,index]=await Promise.all([verified('catalog.json'),verified('index-'+lang+'.json')]);if(catalog.records.length!==manifest.recordCount||catalog.sources.length!==manifest.sourceCount||JSON.stringify(createIndex(catalog,lang))!==JSON.stringify(index))throw Error('Akashic index mismatch');
+ const byId=new Map(catalog.records.map(r=>[r.id,r])),sources=new Map(catalog.sources.map(s=>[s.id,s]));
  const loc=x=>x?.[lang]??x?.en??'';
  const el=(tag,text,cls)=>{const n=doc.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n;};
  const btn=(text,fn)=>{const n=el('button',text);n.type='button';n.addEventListener('click',fn);return n;};
