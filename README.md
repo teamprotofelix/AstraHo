@@ -4,7 +4,7 @@
   <p><strong>One Tree. Infinite Worlds. Eternal Memories.</strong></p>
   <p>하나의 세계수. 무한한 세계. 영원한 기억.</p>
   <p><a href="https://astra.moip.ai.kr/">공식 포털 · Explore the Worlds</a></p>
-  <p>v2.2.0 · Celestial Interface · Vanilla JavaScript · Static Web · GitHub Pages</p>
+  <p>v2.3.0 · ASTRA Companion (Draft) · Vanilla JavaScript · Static Web · GitHub Pages</p>
   <p><a href="https://github.com/teamprotofelix/AstraHo/actions/workflows/ci.yml"><img src="https://github.com/teamprotofelix/AstraHo/actions/workflows/ci.yml/badge.svg" alt="ASTRA CI"></a></p>
 </div>
 
@@ -24,6 +24,10 @@ Celestial Night / Celestial Dawn / System · [한국어](https://astra.moip.ai.k
 | <img src="assets/readme/locale-en.webp" alt="English interface" width="480"> | <img src="assets/readme/locale-ja.webp" alt="Japanese interface" width="480"> |
 
 [Night/locale 캡처](https://github.com/teamprotofelix/AstraHo/actions/runs/48989615117) · [Dawn 캡처 및 검증](https://github.com/teamprotofelix/AstraHo/actions/runs/48990016590) · [검토 환경](https://astra-pr.moip.ai.kr/)
+
+## ASTRA Companion · Carry Your Universe With You.
+
+개발 브랜치: 나의 별자리, 최근 항해, 로컬 개인화 저장과 검증된 버전별 오프라인 App Shell을 구현 중입니다. 연결된 외부 세계 자체는 오프라인에 복제하지 않습니다. 설치·업데이트 검증과 새 아트워크 쇼케이스는 아직 완료되지 않았습니다.
 
 ## The Six Worlds · 여섯 세계
 
@@ -72,8 +76,8 @@ npm run verify
 | Version | Codename | Goal |
 |---|---|---|
 | v2.1.0 | Infrastructure Hardening | 카탈로그·빌드·CI (완료) |
-| v2.2.0 | Celestial Interface | 테마·다국어·UI/UX (Draft PR) |
-| v2.3.0 | ASTRA Companion | PWA·개인화 (계획) |
+| v2.2.0 | Celestial Interface | 테마·다국어·UI/UX (완료) |
+| v2.3.0 | ASTRA Companion | PWA·개인화 (Draft, 검증 중) |
 | v2.4.0 | Living Yggdrasil | 동적 세계수 (계획) |
 | v2.5.0 | World Atlas | 세계 지도 (계획) |
 | v2.6.0 | The Family of Stars | 승무원 아카이브 (계획) |
