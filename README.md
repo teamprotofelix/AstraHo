@@ -4,7 +4,7 @@
   <p><strong>One Tree. Infinite Worlds. Eternal Memories.</strong></p>
   <p>하나의 세계수. 무한한 세계. 영원한 기억.</p>
   <p><a href="https://astra.moip.ai.kr/">공식 포털 · Explore the Worlds</a></p>
-  <p>v2.2.0 · Celestial Interface · Vanilla JavaScript · Static Web · GitHub Pages</p>
+  <p>v2.3.0 · ASTRA Companion (Draft) · Vanilla JavaScript · Static Web · GitHub Pages</p>
   <p><a href="https://github.com/teamprotofelix/AstraHo/actions/workflows/ci.yml"><img src="https://github.com/teamprotofelix/AstraHo/actions/workflows/ci.yml/badge.svg" alt="ASTRA CI"></a></p>
 </div>
 
@@ -24,6 +24,18 @@ Celestial Night / Celestial Dawn / System · [한국어](https://astra.moip.ai.k
 | <img src="assets/readme/locale-en.webp" alt="English interface" width="480"> | <img src="assets/readme/locale-ja.webp" alt="Japanese interface" width="480"> |
 
 [Night/locale 캡처](https://github.com/teamprotofelix/AstraHo/actions/runs/48989615117) · [Dawn 캡처 및 검증](https://github.com/teamprotofelix/AstraHo/actions/runs/48990016590) · [검토 환경](https://astra-pr.moip.ai.kr/)
+
+## ASTRA Companion · Carry Your Universe With You.
+
+나의 우주에서 즐겨찾기와 최근 항해를 관리합니다. 오프라인 성소에서 세계수 지도로 돌아갈 수 있으며, 브라우저에서 ASTRA를 설치하고 오프라인 콘텐츠 상태를 확인할 수 있습니다. [PWA 사용 및 캐시 갱신](docs/PWA.md) · [개인화 설정](docs/PERSONALIZATION.md)
+
+<img src="assets/companion-sanctuary.webp" alt="황금빛 세계수 아래의 오프라인 성소 콘셉트 아트" width="900">
+
+| 데스크톱 · English | 모바일 · 한국어 |
+|---|---|
+| <img src="assets/readme/companion-desktop.webp" alt="나의 우주 데스크톱 Chromium 화면" width="540"> | <img src="assets/readme/companion-mobile.webp" alt="나의 우주 모바일 Chromium 화면" width="260"> |
+
+[검토 사이트에서 나의 우주 열기](https://astra-pr.moip.ai.kr/#my-universe)
 
 ## The Six Worlds · 여섯 세계
 
@@ -50,7 +62,7 @@ flowchart TD
 
 World Catalog → Schema Validation → Static Build → World Tree Interface → GitHub Pages
 
-외부 CDN·계정·런타임 API 없이 동작한다. 세계수와 갤러리 링크는 JS가 없어도 이용할 수 있다. 오프라인 PWA는 v2.3.0 계획이다.
+외부 CDN·계정·런타임 API 없이 동작한다. 세계수와 갤러리 링크는 JS가 없어도 이용할 수 있다. Companion은 출시 버전별 오프라인 캐시를 사용하며 [PWA 이전 버전으로 되돌리는 절차](docs/DEPLOYMENT.md#pwa-이전-버전으로-롤백)를 제공한다.
 
 ## Development · 개발
 
@@ -72,8 +84,8 @@ npm run verify
 | Version | Codename | Goal |
 |---|---|---|
 | v2.1.0 | Infrastructure Hardening | 카탈로그·빌드·CI (완료) |
-| v2.2.0 | Celestial Interface | 테마·다국어·UI/UX (Draft PR) |
-| v2.3.0 | ASTRA Companion | PWA·개인화 (계획) |
+| v2.2.0 | Celestial Interface | 테마·다국어·UI/UX (완료) |
+| v2.3.0 | ASTRA Companion | PWA·개인화 (Draft, 검증 중) |
 | v2.4.0 | Living Yggdrasil | 동적 세계수 (계획) |
 | v2.5.0 | World Atlas | 세계 지도 (계획) |
 | v2.6.0 | The Family of Stars | 승무원 아카이브 (계획) |

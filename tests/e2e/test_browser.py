@@ -1,5 +1,5 @@
 """Chromium regression at six viewports; artifacts are real screenshots."""
-import json, threading, os
+import hashlib, json, threading, os, time
 from PIL import Image
 from io import BytesIO
 from pathlib import Path
@@ -9,12 +9,34 @@ from playwright.sync_api import sync_playwright, expect
 ROOT=Path(__file__).resolve().parents[2]
 worlds=json.loads((ROOT/'data/worlds.json').read_text())
 out=ROOT/'test-results';out.mkdir(exist_ok=True)
-server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(ROOT)))
+release_overrides={}
+
+class ReleaseHandler(SimpleHTTPRequestHandler):
+    def do_GET(self):
+        path=self.path.split('?',1)[0]
+        override=release_overrides.get(path)
+        if override is None:
+            return super().do_GET()
+        self.send_response(200)
+        self.send_header('Content-Type',self.guess_type(path))
+        self.send_header('Content-Length',str(len(override)))
+        self.end_headers()
+        self.wfile.write(override)
+
+server=ThreadingHTTPServer(('127.0.0.1',0),partial(ReleaseHandler,directory=str(ROOT)))
 threading.Thread(target=server.serve_forever,daemon=True).start()
 url=f'http://127.0.0.1:{server.server_port}/'
 def assert_controls(page, label):
     bad=page.evaluate("""() => [...document.querySelectorAll('.brand,.menu-toggle,.nav a,.theme-control,select,.portal-detail__visit,.gate-index a,.realm-card,.orb')].filter(e=>e.getClientRects().length && getComputedStyle(e).visibility!=='hidden').flatMap(e=>{const r=e.getBoundingClientRect();return r.left < -1 || r.right > innerWidth+1 || (e.clientWidth>0 && e.scrollWidth>e.clientWidth+2 && !e.classList.contains('orb')) ? [[e.tagName,e.className,r.left,r.right,e.scrollWidth,e.clientWidth]] : []})""")
     assert not bad,(label,bad)
+def wait_for_worker(page, expression):
+    deadline=time.monotonic()+30
+    while time.monotonic()<deadline:
+        if page.evaluate(expression):
+            return
+        time.sleep(0.1)
+    raise AssertionError(f'Service worker condition timed out: {expression}')
+
 def screenshot_webp(page,name):
     page.evaluate("Promise.all([...document.images].map(i=>{i.loading='eager';return i.decode()}))")
     raw=page.screenshot(animations='disabled')
@@ -170,5 +192,116 @@ try:
             page.goto(url+lang+'/',wait_until='networkidle')
             screenshot_webp(page,f'locale-{lang}.webp')
             page.close()
+        # Companion: a genuine offline browser context, not a simulated UI flag.
+        context=browser.new_context(viewport={'width':390,'height':844},reduced_motion='reduce')
+        page=context.new_page()
+        page.goto(url)
+        expect(page.locator('#my-universe')).to_contain_text('오프라인 콘텐츠 준비 완료',timeout=30000)
+        button=page.locator('.companion-card button').first
+        button.click()
+        expect(button).to_have_attribute('aria-pressed','true')
+        page.locator('.orb[data-realm="marie"]').focus()
+        assert page.evaluate("JSON.parse(localStorage.getItem('astra.companion.v1')).recents.length") == 0
+        page.route('https://marie.moip.ai.kr/**',lambda route:route.abort())
+        with context.expect_page() as popup:
+            page.locator('.realm-card').first.click()
+        popup.value.close()
+        assert page.evaluate("JSON.parse(localStorage.getItem('astra.companion.v1')).recents[0].worldId")=='marie'
+        context.set_offline(True)
+        for language in ('','en/','ja/'):
+            page.goto(url+language)
+            expect(page.locator('.realm-card')).to_have_count(6)
+            expect(page.locator('.companion-card button').first).to_have_attribute('aria-pressed','true')
+            page.evaluate("Promise.all([...document.images].map(i=>{i.loading='eager';return i.decode()}))")
+        page.locator('.companion-card button').first.click()
+        expect(page.locator('.companion-card button').first).to_have_attribute('aria-pressed','false')
+        context.set_offline(False)
+        context.close()
+        print('PASS Companion offline, three languages, favorites and real link activation')
+
+        context=browser.new_context(viewport={'width':390,'height':844},reduced_motion='reduce')
+        page=context.new_page()
+        page.goto(url+'#my-universe')
+        ready=page.get_by_text('오프라인 콘텐츠 준비 완료',exact=False)
+        expect(ready).to_be_visible(timeout=30000)
+        cdp=context.new_cdp_session(page)
+        assert not cdp.send('Page.getInstallabilityErrors')['installabilityErrors']
+        art=page.locator('.companion-sanctuary img')
+        assert art.evaluate('(image) => image.decode().then(() => image.naturalWidth)')==1672
+        page.locator('.companion-card button').first.click()
+        other=context.new_page()
+        other.goto(url+'en/')
+        expect(other.locator('.companion-card button').first).to_have_attribute('aria-pressed','true')
+        other.locator('.companion-card button').first.click()
+        expect(page.locator('.companion-card button').first).to_have_attribute('aria-pressed','false')
+        assert page.evaluate("""async () => {
+          const key=(await caches.keys()).find(k=>k.startsWith('astra-companion:'));
+          return (await caches.open(key)).delete('/assets/companion-sanctuary.webp');
+        }""")
+        page.get_by_role('button',name='오프라인 콘텐츠 복구').click()
+        expect(page.get_by_role('button',name='오프라인 콘텐츠 복구')).to_be_enabled()
+        expect(ready).to_be_visible()
+        assert page.evaluate("""async () => {
+          const key=(await caches.keys()).find(k=>k.startsWith('astra-companion:'));
+          return !!(await (await caches.open(key)).match('/assets/companion-sanctuary.webp'));
+        }""")
+        page.locator('#my-universe').evaluate('(section) => section.scrollIntoView()')
+        screenshot_webp(page,'companion-mobile.webp')
+        desktop=context.new_page()
+        desktop.set_viewport_size({'width':1280,'height':900})
+        desktop.goto(url+'en/#my-universe')
+        expect(desktop.get_by_role('heading',name='Offline Sanctuary')).to_be_visible()
+        screenshot_webp(desktop,'companion-desktop.webp')
+        desktop.close()
+
+        original_css=(ROOT/'styles.css').read_bytes()
+        next_css=original_css+b'\n/* update test */\n'
+        precache=(ROOT/'precache.js').read_text()
+        manifest=json.loads(precache.split(' = ',1)[1].strip().removesuffix(';'))
+        manifest['version']='2.3.1'
+        for entry in manifest['files']:
+            if entry[0]=='styles.css':
+                entry[1]=hashlib.sha1(b'blob '+str(len(next_css)).encode()+b'\0'+next_css).hexdigest()
+        next_precache=('self.ASTRA_PRECACHE = '+json.dumps(manifest)+';').encode()
+        release_overrides.update({'/precache.js':next_precache, '/styles.css':next_css})
+        page.evaluate('navigator.serviceWorker.ready.then(reg => reg.update())')
+        wait_for_worker(page,'navigator.serviceWorker.getRegistration().then(reg => !!reg?.waiting)')
+        page.close()
+        assert other.evaluate('navigator.serviceWorker.getRegistration().then(reg => !!reg.waiting)')
+        assert other.evaluate("fetch('/styles.css').then(r=>r.text()).then(css=>!css.includes('update test'))")
+        other.close()
+        page=context.new_page()
+        page.goto(url)
+        wait_for_worker(page,'navigator.serviceWorker.getRegistration().then(reg => !!reg?.active && !reg.waiting)')
+        page.reload()
+        expect(page.get_by_text('오프라인 콘텐츠 준비 완료 · v2.3.1')).to_be_visible(timeout=30000)
+        assert page.evaluate("fetch('/styles.css').then(r=>r.text()).then(css=>css.includes('update test'))")
+
+        # A partially published rollback must never replace the active release.
+        del release_overrides['/precache.js']
+        assert page.evaluate("""async () => {
+          const reg=await navigator.serviceWorker.ready;
+          await reg.update();
+          const worker=reg.installing;
+          if(!worker)return !reg.waiting;
+          if(worker.state==='redundant'||worker.state==='installed')return worker.state==='redundant';
+          return new Promise(resolve => worker.addEventListener('statechange',()=>{
+            if(worker.state==='redundant'||worker.state==='installed')resolve(worker.state==='redundant');
+          }));
+        }""")
+        expect(page.get_by_text('오프라인 콘텐츠 준비 완료 · v2.3.1')).to_be_visible()
+        release_overrides.clear()
+        page.evaluate('navigator.serviceWorker.ready.then(reg => reg.update())')
+        wait_for_worker(page,'navigator.serviceWorker.getRegistration().then(reg => !!reg?.waiting)')
+        page.close()
+        page=context.new_page()
+        page.goto(url)
+        wait_for_worker(page,'navigator.serviceWorker.getRegistration().then(reg => !!reg?.active && !reg.waiting)')
+        page.reload()
+        expect(page.get_by_text('오프라인 콘텐츠 준비 완료 · v2.3.0')).to_be_visible(timeout=30000)
+        assert page.evaluate("fetch('/styles.css').then(r=>r.text()).then(css=>!css.includes('update test'))")
+        context.close()
+        print('PASS Companion installable manifest, cache repair, two tabs, update and rollback')
+
         browser.close()
 finally: server.shutdown()
