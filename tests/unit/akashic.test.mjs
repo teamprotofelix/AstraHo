@@ -1,0 +1,40 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {deriveCatalog} from '../../src/core/akashic-catalog.js';
+import {createIndex,search} from '../../src/core/akashic-search.js';
+const read=p=>JSON.parse(readFileSync(new URL('../../'+p,import.meta.url),'utf8'));
+const input=()=>({worlds:read('data/worlds.json'),atlas:read('data/atlas/graph.json'),family:read('data/family/catalog.json'),dictionaries:Object.fromEntries(['ko','en','ja'].map(l=>[l,read('i18n/'+l+'.json')]))});
+test('public-only derivation preserves namespace and simulation boundaries',()=>{
+ const data=deriveCatalog(input()),ids=new Set(data.records.map(r=>r.id));
+ assert.equal(data.records.length,ids.size);assert.equal(data.records.filter(r=>r.id.startsWith('world:')).length,6);assert.equal(data.records.filter(r=>r.id.startsWith('realm:')).length,8);
+ assert.equal(data.records.filter(r=>r.recordType==='CHARACTER').length,1);assert.equal(data.records.find(r=>r.recordType==='CHARACTER').canonClass,'SIMULATION');
+ assert.equal(data.sources.length,2);assert(data.records.every(r=>r.publicationStatus==='PUBLIC'));assert(data.relations.every(r=>ids.has(r.from)&&ids.has(r.to)));
+ assert(data.relations.some(r=>r.from==='realm:marie'&&r.to==='world:marie'));assert.equal(data.conflicts.length,0);assert.equal(data.editions.length,0);
+ assert.deepEqual(data,deriveCatalog(input()));
+});
+test('all three names rank the real public character first across languages',()=>{
+ const data=deriveCatalog(input());for(const l of ['ko','en','ja'])for(const query of ['마리','Marie','Ｍａｒｉｅ','マリー']){
+  const index=createIndex(data,l),r=search(data,index,{query});assert.equal(r.results[0].record.id,'character:marie-asteria-public');assert.deepEqual(r,search(data,index,{query}));
+ }
+});
+test('compound filters, no fabricated results and bounded pagination',()=>{
+ const data=deriveCatalog(input()),index=createIndex(data,'ko');
+ assert.equal(search(data,index,{query:'마리',canon:'CANON'}).total,0);
+ assert.equal(search(data,index,{query:'<script>alert(1)</script>'}).total,0);
+ assert.equal(search(data,index,{type:'CHARACTER',canon:'SIMULATION'}).total,1);
+ assert.equal(search(data,index,{limit:1}).results.length,1);
+ assert.equal(search(data,index,{offset:1,limit:1}).results.length,1);
+ assert.equal(search(data,index,{favorites:[]}).total,0);
+});
+test('private, dangling, duplicate and unsupported source data fail closed',()=>{
+ let x=input();x.family.characters[0].publicationStatus='PRIVATE';assert.throws(()=>deriveCatalog(x),/non-public/);
+ x=input();x.atlas.relations[0].to='missing';assert.throws(()=>deriveCatalog(x),/endpoint/);
+ x=input();x.family.characters[0].sourceRefs=['missing'];assert.throws(()=>deriveCatalog(x),/unknown source/);
+ x=input();x.atlas.realms.push(x.atlas.realms[0]);assert.throws(()=>deriveCatalog(x),/duplicate/);
+ x=input();x.family.organizations.push({id:'synthetic',publicationStatus:'PUBLIC'});assert.throws(()=>deriveCatalog(x),/unsupported/);
+ x=input();x.family.sources[0].url='javascript:alert(1)';assert.throws(()=>deriveCatalog(x),/unsafe/);
+});
+test('index/catalog ID mismatch fails rather than returning stale results',()=>{
+ const data=deriveCatalog(input()),index=createIndex(data,'en');index.rows.pop();assert.throws(()=>search(data,index),/mismatch/);
+});
