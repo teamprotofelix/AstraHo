@@ -1,0 +1,22 @@
+
+/* World Atlas — independent static cartography, inherited theme */
+.atlas-section{width:min(1180px,calc(100% - 32px));margin:4rem auto;scroll-margin-top:calc(var(--header-height-actual,100px) + 16px);padding:clamp(12px,3vw,36px);border:1px solid currentColor;border-radius:24px;background:var(--surface,transparent);overflow-wrap:anywhere;box-sizing:border-box}
+.atlas-section h2{font-size:clamp(1.5rem,4vw,2.6rem);margin:0 0 .75rem}
+.atlas-section button,.atlas-section select,.atlas-section input:not([type=checkbox]){font:inherit;max-width:100%;min-height:44px;padding:.5rem .7rem;color:inherit;background:transparent;border:1px solid currentColor;border-radius:8px}
+.atlas-section select option{color:#142439;background:#fff}
+.atlas-section button[aria-pressed=true]{outline:2px solid currentColor;outline-offset:2px;font-weight:bold}
+.atlas-section :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.atlas-controls,.atlas-modes,.atlas-list{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.atlas-controls label,.atlas-detail label{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.atlas-map{border:1px solid currentColor;border-radius:16px;padding:10px;background:radial-gradient(ellipse at 50% 45%,rgba(87,119,183,.19),transparent 70%)}
+.atlas-map svg{display:block;width:100%;height:auto;max-height:560px;touch-action:pan-y;color:inherit}
+.atlas-edge{stroke:currentColor;stroke-width:1.5;opacity:.35}
+.atlas-edge[data-active=true]{stroke-width:3;opacity:1}
+.atlas-node{cursor:pointer}
+.atlas-node circle{fill:#27466f;stroke:#e8cc83;stroke-width:2}
+.atlas-node[data-selected=true] circle{stroke-width:5;fill:#9c6c23}
+.atlas-node text{fill:currentColor;font-size:14px;font-weight:600}
+.atlas-detail{border:1px solid currentColor;border-radius:12px;padding:12px;margin-top:12px}
+.atlas-detail a,.atlas-detail button{display:inline-block;margin:5px 12px 5px 0}
+.atlas-detail label{margin:8px 0}
+.atlas-section [hidden]{display:none!important}
