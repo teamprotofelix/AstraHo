@@ -117,7 +117,8 @@ export const translations = {
     "자동 효과": "자동 효과",
     "전체 효과": "전체 효과",
     "간소화 효과": "간소화 효과",
-    "정적 모드": "정적 모드"
+    "정적 모드": "정적 모드",
+    "선택한 세계": "선택한 세계"
   },
   "en": {
     "하나의 세계수, 여섯 개의 우주. 마리 월드, 아스트라호 월드, 스쿨드 랩, 아스트라호 오리진, 세레나의 서재, 별빛 전망대로 이어지는 ASTRA 포털.": "One World Tree, six universes. A portal to six independent worlds.",
@@ -236,7 +237,8 @@ export const translations = {
     "자동 효과": "Auto effects",
     "전체 효과": "Full effects",
     "간소화 효과": "Reduced effects",
-    "정적 모드": "Static mode"
+    "정적 모드": "Static mode",
+    "선택한 세계": "Selected world"
   },
   "ja": {
     "하나의 세계수, 여섯 개의 우주. 마리 월드, 아스트라호 월드, 스쿨드 랩, 아스트라호 오리진, 세레나의 서재, 별빛 전망대로 이어지는 ASTRA 포털.": "一つの世界樹、六つの宇宙。六つの独立した世界へつながるASTRAポータル。",
@@ -355,6 +357,7 @@ export const translations = {
     "자동 효과": "自動効果",
     "전체 효과": "全効果",
     "간소화 효과": "簡略効果",
-    "정적 모드": "静的モード"
+    "정적 모드": "静的モード",
+    "선택한 세계": "選択中の世界"
   }
 };

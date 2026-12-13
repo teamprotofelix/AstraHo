@@ -1,7 +1,7 @@
 # Changelog
 
 ## v2.4.0 (Draft; verification pending)
-- Initial SVG energy paths, heart, constellation mode, effects controls and favorite markers. Visual, performance, artwork and upgrade/rollback review pending.
+- SVG energy paths, heart, constellation mode, effects controls and accessible favorite markers. Refined geometry against the official artwork, isolated optional module loading, added dedicated browser and real release transition tests. CI and visual review pending.
 
 ## v2.3.0 (merged PR #3)
 - Added: local Companion data, favorites, recent link openings, install assistance and version-verified app shell.

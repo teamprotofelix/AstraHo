@@ -174,3 +174,18 @@ html{scroll-padding-top:calc(var(--header-height-actual,var(--header-height)) + 
 :root[data-theme="light"] .ygg-branch{filter:brightness(.48)}
 @media(max-width:530px){.ygg-controls{margin-bottom:18px}.tree-section[data-ygg-view="constellation"] .orb__label{max-width:78px;font-size:8px}}
 {{YGGDRASIL_ORBITS}}
+
+/* Refined Living Yggdrasil: artwork-aligned glow and bounded motion. */
+.ygg-root-flow{stroke-dasharray:.7 6;stroke-width:.5;animation:ygg-flow 12s linear infinite;opacity:.8}
+.tree-section[data-ygg-running="false"] .ygg-root-flow,.tree-section[data-ygg-running="false"] .scroll-to-gallery span{animation-play-state:paused}
+.tree-section[data-ygg-effects="off"] .ygg-root-flow,.tree-section[data-ygg-effects="reduced"] .ygg-root-flow{display:none}
+.tree-section[data-ygg-effects="off"] .scroll-to-gallery span,.tree-section[data-ygg-effects="reduced"] .scroll-to-gallery span{animation:none}
+.tree-section[data-ygg-effects="off"] .orb,.tree-section[data-ygg-effects="reduced"] .orb,.tree-section[data-ygg-effects="off"] .orb__label,.tree-section[data-ygg-effects="reduced"] .orb__label{transition:none}
+.tree-section[data-ygg-effects="off"] .orb:hover,.tree-section[data-ygg-effects="off"] .orb:focus-visible,.tree-section[data-ygg-effects="reduced"] .orb:hover,.tree-section[data-ygg-effects="reduced"] .orb:focus-visible{scale:1}
+.tree-section[data-ygg-view="constellation"] .tree-stage{background:radial-gradient(ellipse,#142e55aa 0%,#101c37d9 45%,transparent 73%),url("assets/cosmos-ambient.webp") center/cover no-repeat; border-radius:50%;overflow:visible}
+.tree-section[data-ygg-view="constellation"] .orb{width:clamp(44px,11%,105px)}
+.tree-section[data-ygg-view="constellation"] .orb__label{font-size:clamp(8px,1.3vw,11px);width:max-content;max-width:min(100px,26vw)}
+:root[data-theme="light"] .tree-section[data-ygg-view="constellation"] .tree-stage{background:radial-gradient(ellipse,#fff9e9 0%,#d5e5f6 48%,transparent 73%)}
+:root[data-theme="light"] .tree-section[data-ygg-view="constellation"] .ygg-flow{filter:brightness(.56)}
+.ygg-controls button[aria-pressed="true"]{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:530px){.tree-section[data-ygg-view="constellation"] .orb__label{max-width:76px}.tree-section[data-ygg-view="constellation"] .orb{width:clamp(42px,12%,60px)}}

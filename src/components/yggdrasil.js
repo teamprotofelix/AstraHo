@@ -1,4 +1,4 @@
-import {KEY,DEFAULT,normalize,effectiveEffects,branchPath,HEART} from '../core/yggdrasil-state.js';
+import {KEY,DEFAULT,normalize,effectiveEffects,branchPath,HEART,ROOT_PATH} from '../core/yggdrasil-state.js';
 import {KEY as COMPANION_KEY,createCompanionStore} from '../core/companion-storage.js';
 export function initYggdrasil(doc,win,worlds,t){
  const section=doc.querySelector('.tree-section'),stage=section?.querySelector('.tree-stage');
@@ -14,9 +14,9 @@ export function initYggdrasil(doc,win,worlds,t){
  let prefs=read();
  const motion=win.matchMedia('(prefers-reduced-motion: reduce)');
  const overlay=svg('svg',{class:'ygg-energy',viewBox:'0 0 100 100','aria-hidden':'true',focusable:'false'});
- overlay.append(svg('path',{class:'ygg-root',d:'M 26 88 Q 47 76 50 55 M 74 88 Q 53 76 50 55 M 50 94 L 50 55'}));
+ overlay.append(svg('path',{class:'ygg-root',d:ROOT_PATH}),svg('path',{class:'ygg-root ygg-root-flow',d:ROOT_PATH}));
  const paths=new Map();
- for(const w of worlds){const stroke='rgb('+w.accentColor.join(',')+')',line=svg('path',{class:'ygg-branch',stroke}),flow=svg('path',{class:'ygg-flow',stroke});overlay.append(line,flow);paths.set(w.id,[line,flow]);}
+ for(const w of worlds){const stroke='rgb('+w.accentColor.join(',')+')',line=svg('path',{class:'ygg-branch',stroke,'data-world':w.id}),flow=svg('path',{class:'ygg-flow',stroke,'data-world':w.id});overlay.append(line,flow);paths.set(w.id,[line,flow]);}
  const heart=svg('g',{class:'ygg-heart'});heart.append(svg('circle',{r:4,class:'ygg-heart-ring'}),svg('circle',{r:1.5,class:'ygg-heart-core'}));overlay.append(heart);
  const controls=make('div','ygg-controls'),group=make('div','ygg-mode-group');group.setAttribute('role','group');group.setAttribute('aria-label',t('탐색 모드'));
  const buttons=new Map();
@@ -28,14 +28,15 @@ export function initYggdrasil(doc,win,worlds,t){
  function activity(){section.dataset.yggRunning=String(visible&&!doc.hidden&&effectiveEffects(prefs.effects,motion.matches)==='full');}
  function paint(){section.dataset.yggView=prefs.viewMode;section.dataset.yggEffects=effectiveEffects(prefs.effects,motion.matches);for(const [mode,b] of buttons)b.setAttribute('aria-pressed',String(mode===prefs.viewMode));effects.value=prefs.effects;const h=prefs.viewMode==='tree'?HEART:{x:50,y:50};heart.setAttribute('transform',`translate(${h.x} ${h.y})`);for(const w of worlds)for(const p of paths.get(w.id))p.setAttribute('d',branchPath(w,prefs.viewMode,worlds.length));activity();}
  function save(next){prefs=normalize(next);status.textContent='';try{if(unsupported)throw Error('Unsupported version');win.localStorage.setItem(KEY,JSON.stringify(prefs));}catch{status.textContent=t('저장소를 사용할 수 없거나 저장에 실패했습니다.');}paint();}
- function resonance(){for(const [id,lines] of paths)for(const p of lines)p.dataset.active=String(section.dataset.active===id);heart.dataset.active=String(ids.includes(section.dataset.active));}
- function favorites(state=store.read().state){for(const orb of orbs)orb.dataset.favorite=String(state.favorites.includes(orb.dataset.realm));}
- for(const orb of orbs){const mark=make('span','ygg-favorite');mark.textContent='★';mark.setAttribute('aria-hidden','true');orb.append(mark);}
+ function describe(orb){const s=orb.querySelector('.ygg-orb-state');if(s)s.textContent=[orb.dataset.selected==='true'?t('선택한 세계'):'',orb.dataset.favorite==='true'?t('즐겨찾기'):''].filter(Boolean).join(' · ');}
+ function resonance(){for(const [id,lines] of paths)for(const p of lines)p.dataset.active=String(section.dataset.active===id);heart.dataset.active=String(ids.includes(section.dataset.active));for(const orb of orbs)describe(orb);}
+ function favorites(state=store.read().state){for(const orb of orbs){orb.dataset.favorite=String(state.favorites.includes(orb.dataset.realm));describe(orb);}}
+ for(const orb of orbs){const mark=make('span','ygg-favorite');mark.textContent='★';mark.setAttribute('aria-hidden','true');const desc=make('span','sr-only ygg-orb-state');desc.id='ygg-state-'+orb.dataset.realm;orb.setAttribute('aria-describedby',desc.id);orb.append(mark,desc);}
  stage.prepend(overlay);stage.append(center);stage.before(controls);section.dataset.yggdrasil='true';
  new win.MutationObserver(resonance).observe(section,{attributes:true,attributeFilter:['data-active']});
  doc.addEventListener('astra:companion',e=>favorites(e.detail));
  win.addEventListener('storage',e=>{if(e.key===COMPANION_KEY||e.key===null)favorites();if(e.key===KEY||e.key===null){prefs=read();paint();}});
- doc.addEventListener('visibilitychange',activity);motion.addEventListener?.('change',paint);
+ doc.addEventListener('visibilitychange',activity);if(motion.addEventListener)motion.addEventListener('change',paint);else motion.addListener?.(paint);
  if('IntersectionObserver' in win)new win.IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting);activity();}).observe(stage);
  paint();resonance();favorites();
 }

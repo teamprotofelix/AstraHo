@@ -5,7 +5,7 @@ self.ASTRA_PRECACHE = {
   "files": [
     [
       "app.js",
-      "da255c2872c24460a2af30ad9ba5fa78f1fc2791"
+      "1ade2629f6cf3c01335209fec4b28b00536ab907"
     ],
     [
       "assets/companion-sanctuary.webp",
@@ -121,7 +121,7 @@ self.ASTRA_PRECACHE = {
     ],
     [
       "src/components/yggdrasil.js",
-      "010436504723e9c755fc64b90d1d13dbb3496d1b"
+      "aa6ce6e0208da610b337e04a9e95a11bf7826c21"
     ],
     [
       "src/core/catalog.js",
@@ -149,15 +149,15 @@ self.ASTRA_PRECACHE = {
     ],
     [
       "src/core/translations.js",
-      "6e915a3bc2a143c949096ab6e04803b71ce7b62a"
+      "84f038056e1e3fb62c66dd6e4f3a5f47d0f68da2"
     ],
     [
       "src/core/yggdrasil-state.js",
-      "3977fe0b1c1a75a85bf901937fa1216e2ed38d4d"
+      "59dd3586a1f78db40daf42b4e7b02ee619a5f3fb"
     ],
     [
       "styles.css",
-      "c51500ecae18a6a594def59c9ce60acc24e702c6"
+      "f44a646c783f546e20ec154dd62d1ed4244de4e9"
     ]
   ]
 };
