@@ -9,7 +9,7 @@
 .atlas-controls,.atlas-modes,.atlas-list{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
 .atlas-controls label,.atlas-detail label{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .atlas-map{border:1px solid currentColor;border-radius:16px;padding:10px;background:radial-gradient(ellipse at 50% 45%,rgba(87,119,183,.19),transparent 70%)}
-.atlas-map svg{display:block;width:100%;height:auto;max-height:560px;touch-action:pan-y;color:inherit}
+.atlas-map svg{display:block;width:100%;height:auto;max-height:560px;touch-action:none;color:inherit}
 .atlas-edge{stroke:currentColor;stroke-width:1.5;opacity:.35}
 .atlas-edge[data-active=true]{stroke-width:3;opacity:1}
 .atlas-node{cursor:pointer}
@@ -20,3 +20,6 @@
 .atlas-detail a,.atlas-detail button{display:inline-block;margin:5px 12px 5px 0}
 .atlas-detail label{margin:8px 0}
 .atlas-section [hidden]{display:none!important}
+
+.atlas-chart-art{opacity:.34;pointer-events:none}
+.atlas-node text{paint-order:stroke;stroke:var(--surface,#172b45);stroke-width:1px;stroke-linejoin:round}

@@ -4,7 +4,7 @@
   <p><strong>One Tree. Infinite Worlds. Eternal Memories.</strong></p>
   <p>하나의 세계수. 무한한 세계. 영원한 기억.</p>
   <p><a href="https://astra.moip.ai.kr/">공식 포털 · Explore the Worlds</a></p>
-  <p>v2.4.0 · Living Yggdrasil (Draft; verification pending) · Vanilla JavaScript · Static Web · GitHub Pages</p>
+  <p>v2.5.0 · World Atlas (Draft PR #5) · Vanilla JavaScript · Static Web · GitHub Pages</p>
   <p><a href="https://github.com/teamprotofelix/AstraHo/actions/workflows/ci.yml"><img src="https://github.com/teamprotofelix/AstraHo/actions/workflows/ci.yml/badge.svg" alt="ASTRA CI"></a></p>
 </div>
 
@@ -108,4 +108,8 @@ npm run verify
 
 ## World Atlas — v2.5.0 development preview
 
-Initial public graph, SVG realm/portal/expedition views, search, filters and route candidate logic are under development. The six official links remain in `data/worlds.json`. Public catalog connections are not dimensional travel. No story expeditions or access rights are asserted without approved evidence. See [World Atlas](docs/WORLD_ATLAS.md). This is a draft, not a completed release.
+Initial public graph, SVG realm/portal/expedition views, search, filters and route candidate logic are under development. The original celestial chart ornament below is decorative vector artwork, not a canonical map or screenshot.
+
+<img src="assets/atlas/celestial-chart.svg" alt="Decorative celestial cartography grid" width="800">
+
+[Actual Chromium screenshots and regression artifacts](https://github.com/teamprotofelix/AstraHo/pull/5/checks). The six official links remain in `data/worlds.json`. Public catalog connections are not dimensional travel. No story expeditions or access rights are asserted without approved evidence. See [World Atlas](docs/WORLD_ATLAS.md). This is a draft, not a completed release.
