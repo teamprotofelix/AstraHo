@@ -105,3 +105,7 @@ npm run verify
 | v3.0.0 | The Living World Ecosystem | 통합 생태계 (계획) |
 
 운영: https://astra.moip.ai.kr/ · 검토 예정: https://astra-pr.moip.ai.kr/
+
+## World Atlas — v2.5.0 development preview
+
+Initial public graph, SVG realm/portal/expedition views, search, filters and route candidate logic are under development. The six official links remain in `data/worlds.json`. Public catalog connections are not dimensional travel. No story expeditions or access rights are asserted without approved evidence. See [World Atlas](docs/WORLD_ATLAS.md). This is a draft, not a completed release.

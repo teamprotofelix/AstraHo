@@ -27,6 +27,7 @@
   <link rel="manifest" href="../site.webmanifest">
   <link rel="preload" as="image" type="image/webp" href="../assets/world-tree.webp" fetchpriority="high">
   <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../src/components/world-atlas.css">
   <script type="module" src="../app.js"></script>
   <title>ASTRA — 世界樹・六つの世界への門</title>
 </head>
@@ -40,7 +41,7 @@
     </a>
     <button class="menu-toggle" type="button" aria-controls="celestial-nav" aria-expanded="false" hidden>メニュー</button>
     <nav class="nav" id="celestial-nav" aria-label="ページ内ナビゲーション">
-      <a href="#top">ホーム</a><a href="#tree">世界樹</a><a class="nav__highlight" href="#worlds">世界探索</a><a href="#about">ASTRAについて</a>
+      <a href="#top">ホーム</a><a href="#tree">世界樹</a><a href="#world-atlas">世界地図</a><a class="nav__highlight" href="#worlds">世界探索</a><a href="#about">ASTRAについて</a>
       <div class="settings">
         <div class="language-links" aria-label="言語選択"><a href="/" hreflang="ko" lang="ko" data-language="ko">한국어</a><a href="/en/" hreflang="en" lang="en" data-language="en">English</a><a href="/ja/" hreflang="ja" lang="ja" data-language="ja" aria-current="page">日本語</a></div>
         <label class="theme-control" hidden>テーマ選択 <select id="theme-select"><option value="light">☀ ライト</option><option value="dark">☾ ダーク</option><option value="system">▣ システム</option></select><span id="resolved-theme" aria-live="polite"></span></label>
@@ -103,6 +104,13 @@
         <a href="https://protofelix.moip.ai.kr/observatory/" target="_blank" rel="noopener noreferrer" data-realm="observatory"><span>06</span> 展望台</a>
       </div>
       <a class="scroll-to-gallery" href="#worlds">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a>
+    </section>
+
+    <section class="atlas-section" id="world-atlas" aria-labelledby="atlas-title">
+      <p>WORLD ATLAS · COSMIC CARTOGRAPHY</p>
+      <h2 id="atlas-title" tabindex="-1">世界地図</h2>
+      <p>公開サイトへのリンクは次元移動や遠征ではありません。</p>
+      <p class="atlas-fallback"><a href="#worlds">六つの公式世界を見る</a></p>
     </section>
 
     <section class="realms" id="worlds" aria-labelledby="worlds-title">

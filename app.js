@@ -20,3 +20,6 @@ if(worlds.some(w=>w.id===selected)){const a=[...document.querySelectorAll('.orb'
 
 // Optional graphics must not block core links, companion or PWA.
 import('./src/components/yggdrasil.js').then(({initYggdrasil})=>initYggdrasil(document,window,localized,t)).catch(error=>console.warn('Optional Yggdrasil unavailable',error));
+
+// Optional Atlas enhancement cannot block the existing world tree or PWA.
+import('./src/components/world-atlas.js').then(({initWorldAtlas})=>initWorldAtlas(document,window,localized)).catch(error=>console.warn('Optional World Atlas unavailable',error));

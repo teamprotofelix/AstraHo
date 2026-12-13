@@ -27,6 +27,7 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" as="image" type="image/webp" href="assets/world-tree.webp" fetchpriority="high">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="src/components/world-atlas.css">
   <script type="module" src="app.js"></script>
   <title>ASTRA — The World Tree · 여섯 세계의 관문</title>
 </head>
@@ -40,7 +41,7 @@
     </a>
     <button class="menu-toggle" type="button" aria-controls="celestial-nav" aria-expanded="false" hidden>메뉴</button>
     <nav class="nav" id="celestial-nav" aria-label="페이지 이동">
-      <a href="#top">홈</a><a href="#tree">세계수</a><a class="nav__highlight" href="#worlds">세계 탐험</a><a href="#about">프로젝트 소개</a>
+      <a href="#top">홈</a><a href="#tree">세계수</a>{{ATLAS_NAV}}<a class="nav__highlight" href="#worlds">세계 탐험</a><a href="#about">프로젝트 소개</a>
       <div class="settings">
         <div class="language-links" aria-label="언어 선택"><a href="/" hreflang="ko" lang="ko" data-language="ko" aria-current="page">한국어</a><a href="/en/" hreflang="en" lang="en" data-language="en">English</a><a href="/ja/" hreflang="ja" lang="ja" data-language="ja">日本語</a></div>
         <label class="theme-control" hidden>테마 선택 <select id="theme-select"><option value="light">☀ 라이트</option><option value="dark">☾ 다크</option><option value="system">▣ 시스템</option></select><span id="resolved-theme" aria-live="polite"></span></label>
@@ -83,7 +84,7 @@
       <a class="scroll-to-gallery" href="#worlds">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a>
     </section>
 
-    <section class="realms" id="worlds" aria-labelledby="worlds-title">
+{{ATLAS_SECTION}}    <section class="realms" id="worlds" aria-labelledby="worlds-title">
       <div class="section-heading">
         <div class="section-heading__ornament"><span>✦</span> THE SIX CONSTELLATIONS <span>✦</span></div>
         <p class="section-heading__index">01 — 06 <span>PATHS BEYOND THE TREE</span></p>

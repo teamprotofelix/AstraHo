@@ -4,4 +4,4 @@ The six official service references resolve from the existing catalog. ASTRA is 
 
 Schema: schemas/atlas-graph.schema.json; data: data/atlas/graph.json. Python checks schema and references; Node tests verify route policy, cycles, filters and public records. Route search follows portal edges only; invitation routes are conditional.
 
-This is an incomplete development foundation, not a completed v2.5.0 release. UI, build and PWA integration, public narrative records, full browser matrix, artwork, screenshots, performance and deployment remain subject to verification. No production merge.
+This is an incomplete development foundation, not a completed v2.5.0 release. Initial SVG UI, static fallback, trilingual labels, catalog/favorite integration and precache wiring are implemented but not yet verified. Public narrative records, full touch gestures, independent Atlas settings, full browser matrix, artwork, screenshots, performance, release version transition and deployment remain unfinished. No production merge.

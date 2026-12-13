@@ -27,6 +27,7 @@
   <link rel="manifest" href="../site.webmanifest">
   <link rel="preload" as="image" type="image/webp" href="../assets/world-tree.webp" fetchpriority="high">
   <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../src/components/world-atlas.css">
   <script type="module" src="../app.js"></script>
   <title>ASTRA — The World Tree · Gateway to Six Worlds</title>
 </head>
@@ -40,7 +41,7 @@
     </a>
     <button class="menu-toggle" type="button" aria-controls="celestial-nav" aria-expanded="false" hidden>Menu</button>
     <nav class="nav" id="celestial-nav" aria-label="Page navigation">
-      <a href="#top">Home</a><a href="#tree">World Tree</a><a class="nav__highlight" href="#worlds">Explore Worlds</a><a href="#about">About ASTRA</a>
+      <a href="#top">Home</a><a href="#tree">World Tree</a><a href="#world-atlas">World Atlas</a><a class="nav__highlight" href="#worlds">Explore Worlds</a><a href="#about">About ASTRA</a>
       <div class="settings">
         <div class="language-links" aria-label="Language"><a href="/" hreflang="ko" lang="ko" data-language="ko">한국어</a><a href="/en/" hreflang="en" lang="en" data-language="en" aria-current="page">English</a><a href="/ja/" hreflang="ja" lang="ja" data-language="ja">日本語</a></div>
         <label class="theme-control" hidden>Theme <select id="theme-select"><option value="light">☀ Light</option><option value="dark">☾ Dark</option><option value="system">▣ System</option></select><span id="resolved-theme" aria-live="polite"></span></label>
@@ -103,6 +104,13 @@
         <a href="https://protofelix.moip.ai.kr/observatory/" target="_blank" rel="noopener noreferrer" data-realm="observatory"><span>06</span> Observatory</a>
       </div>
       <a class="scroll-to-gallery" href="#worlds">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a>
+    </section>
+
+    <section class="atlas-section" id="world-atlas" aria-labelledby="atlas-title">
+      <p>WORLD ATLAS · COSMIC CARTOGRAPHY</p>
+      <h2 id="atlas-title" tabindex="-1">World Atlas</h2>
+      <p>Public website links are not dimensional travel or expeditions.</p>
+      <p class="atlas-fallback"><a href="#worlds">Browse the six official worlds</a></p>
     </section>
 
     <section class="realms" id="worlds" aria-labelledby="worlds-title">
