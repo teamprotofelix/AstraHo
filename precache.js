@@ -28,6 +28,14 @@ self.ASTRA_PRECACHE = {
       "e11a0e0d56e7b0ba6bf6dda5498668158c763020"
     ],
     [
+      "assets/family/family-dawn.webp",
+      "a905e60a2d0dcbdfa7053a12da5a7de73af5b04c"
+    ],
+    [
+      "assets/family/family-night.webp",
+      "5725a4d06991f09f7d0b2bab01fc922dfbd20a2a"
+    ],
+    [
       "assets/family/symbols/unknown-person.svg",
       "82a312bc760e4422c6c402542669e7d7fdce1907"
     ],
@@ -165,7 +173,7 @@ self.ASTRA_PRECACHE = {
     ],
     [
       "src/components/family-of-stars.css",
-      "c14c27753ed8874662ca1bdb21fb826d52eea398"
+      "af9cd131e240d334dcbbb3e084fdf230f802c8da"
     ],
     [
       "src/components/family-of-stars.js",

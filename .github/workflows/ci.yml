@@ -144,13 +144,6 @@ jobs:
         run: |
           python tools/family_assets.py
           python tools/family_review_images.py
-          python - <<'PY'
-          import base64
-          from pathlib import Path
-          for name in ['assets/family/family-night.webp','assets/family/family-dawn.webp','assets/readme/family-desktop.webp','assets/readme/family-mobile.webp']:
-              encoded=base64.b64encode(Path(name).read_bytes()).decode()
-              for i in range(0,len(encoded),3000):print('FAMILY_ASSET '+name+' '+str(i//3000)+' '+encoded[i:i+3000],flush=True)
-          PY
       - uses: actions/upload-artifact@v4
         with:
           name: family-review-images

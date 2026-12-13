@@ -153,4 +153,19 @@ No approved portal or expedition records are currently asserted; empty archive s
 
 <img src="assets/family/symbols/unknown-person.svg" width="160" alt="Decorative neutral constellation symbol, not a character portrait">
 
-Every Star Has a Name. Every Soul Has a Story. Four views, source-based profiles, independent local favorites and Atlas integration. Initial public scope: one ASTERIA-II simulation character; no approved organizations, bonds or growth records. [Review interface](https://astra-pr.moip.ai.kr/#family-of-stars) · [Design and remaining checks](docs/FAMILY_OF_STARS.md) · [Canon policy](docs/WORLD_CANON.md). Actual screenshots and performance results must be collected from CI; no release claimed.
+Every Star Has a Name. Every Soul Has a Story. Four views, source-based profiles, independent local favorites and Atlas integration. Initial public scope: one ASTERIA-II simulation character; no approved organizations, bonds or growth records. [Review interface](https://astra-pr.moip.ai.kr/#family-of-stars) · [Design and remaining checks](docs/FAMILY_OF_STARS.md) · [Canon policy](docs/WORLD_CANON.md). The images below are original decorative artwork and actual browser captures, not canonical portraits. Performance results are still subject to CI; no release claimed.
+
+
+### Celestial archive · original artwork
+| Night | Dawn |
+|---|---|
+| <img src="assets/family/family-night.webp" width="480" alt="Original celestial archive night background"> | <img src="assets/family/family-dawn.webp" width="480" alt="Original celestial archive dawn background"> |
+
+1600 × 900 WebP, deterministic decorative star geometry, not canon data or a character portrait.
+
+### Actual Chromium captures
+| Desktop · Archive · Dark | Mobile · Bonds · Light |
+|---|---|
+| <img src="assets/readme/family-desktop.webp" width="480" alt="Actual desktop Family archive"> | <img src="assets/readme/family-mobile.webp" width="260" alt="Actual mobile Family bonds"> |
+
+Generated from candidate runtime with the new artwork in [CI run 49116547940](https://github.com/teamprotofelix/AstraHo/actions/runs/49116547940). Only the public simulation record appears; synthetic graph fixtures never enter public data.
