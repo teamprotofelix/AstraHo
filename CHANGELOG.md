@@ -1,12 +1,16 @@
 # Changelog
 
-## v2.2.0 (Draft)
+## v2.3.0 (Draft; verification pending)
+- Added: local Companion data, favorites, recent link openings, install assistance and version-verified app shell.
+- Pending: graphical assets, real browser and update/rollback verification, preview deployment.
+
+## v2.2.0
 - Visual review: remove rectangular ambient image plate in Dawn while preserving the official World Tree and dark-mode ambiance.
 - Documentation: actual Chromium WebP screenshots for desktop/mobile themes and English/Japanese interfaces.
 - Review fixes: correct light focus contrast, remove page-wide clipping, constrain navigation, test control bounds and touch/keyboard interaction.
 - Added: System/Light/Dark palette, static Korean/English/Japanese routes, responsive navigation and preference recovery.
 - Changed: first visit follows operating system theme; touch preview keeps external links and separate visit CTA.
-- Validation: pending CI and manual review; no PWA or new worlds.
+- Validation: merged in PR #2 after verify and preview review; no PWA or new worlds.
 
 ## v2.1.0
 - Added: world catalog, schema, deterministic static generation, CI, unit and Chromium regression tests.
