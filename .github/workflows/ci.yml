@@ -83,3 +83,16 @@ jobs:
         with:
           name: atlas-quality-report
           path: test-results/atlas-quality/
+  mobile-orb-assets:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==11.3.0
+      - run: python tools/responsive_orbs.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mobile-orb-assets
+          path: test-results/mobile-orbs/
