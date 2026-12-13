@@ -128,3 +128,17 @@ html{scroll-padding-top:calc(var(--header-height-actual,var(--header-height)) + 
 /* Dawn uses the circular artwork frame, without the rectangular dark ambient plate. */
 :root[data-theme="light"] .tree-section::before{opacity:0}
 @media(prefers-color-scheme:light){:root:not([data-theme]) .tree-section::before{opacity:0}}
+
+/* Companion: independent visit and favorite controls. */
+.companion-card{min-width:0;display:flex;flex-direction:column;gap:8px}
+.companion-card .realm-card{flex:1}
+.companion{width:min(100% - 32px,1100px);margin:64px auto;padding:clamp(16px,4vw,40px);border:1px solid var(--color-border);border-radius:20px;background:var(--color-surface);color:var(--color-text-primary);overflow-wrap:anywhere;scroll-margin-top:calc(var(--header-height-actual,92px) + 16px)}
+.companion h2{font-family:var(--serif);color:var(--color-gold);font-size:clamp(28px,4vw,44px);margin:0 0 12px}
+.companion h3{color:var(--color-gold);margin:24px 0 8px}
+.companion-list{padding-inline-start:24px;line-height:1.8}
+.companion-list a{color:var(--color-sapphire);text-decoration:underline}
+.companion-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.companion-actions label{display:flex;gap:8px;align-items:center;min-height:44px}
+.companion-button{font:inherit;color:var(--color-text-primary);background:var(--color-surface-elevated);border:1px solid var(--color-border);border-radius:10px;min-height:44px;padding:8px 14px;cursor:pointer;white-space:normal}
+.companion-button[aria-pressed="true"]{color:var(--color-gold);border-color:var(--color-gold)}
+.companion-status{color:var(--color-text-secondary)}
