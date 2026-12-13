@@ -89,7 +89,54 @@ def interactions(browser,url):
     page.goto(url);expect(page.locator('.atlas-fallback a')).to_be_visible()
     expect(page.locator('.ygg-controls')).to_be_visible();expect(page.locator('.realm-card')).to_have_count(6)
     context.close()
-    print('PASS Atlas filter, keyboard, no inferred visit, no-JS and failure isolation')
+    print('PASS Atlas filter, route invalidation, bookmark focus, mouse pan, no inferred visit, no-JS and failure isolation')
+def touch_and_route(browser,url):
+    # Synthetic public-schema-compatible fixture is served only inside the test.
+    graph=json.loads((ROOT/'data/atlas/graph.json').read_text())
+    def portal(id,from_id,to_id,access):
+        return dict(id=id,fromRealmUnused=None,**{'from':from_id,'to':to_id},type='EXPEDITION_PORTAL',direction='DIRECTED',access=access,canonClass='SIMULATION',publicationStatus='PUBLIC',sourceRefs=['bridge'],conditions={k:'TEST ONLY' for k in ('ko','en','ja')})
+    graph['portals']=[portal('test-a','marie','skuld','OPEN'),portal('test-b','skuld','serena','INVITATION_REQUIRED')]
+    for p in graph['portals']: p.pop('fromRealmUnused')
+    context=browser.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,service_workers='block')
+    page=context.new_page()
+    page.route('**/data/atlas/graph.json',lambda route:route.fulfill(json=graph))
+    page.goto(url)
+    atlas=page.locator('#world-atlas')
+    expect(atlas).to_have_attribute('data-ready','true')
+    route=atlas.locator('.atlas-detail').last
+    route.locator('select').first.select_option('marie')
+    route.locator('select').last.select_option('serena')
+    route.locator('input[type=checkbox]').check()
+    route.locator('button').click()
+    expect(atlas.locator('.atlas-edge[data-active=true]')).to_have_count(2)
+    expect(route.locator('[role=status]')).not_to_have_text('')
+    route.locator('input[type=checkbox]').uncheck()
+    expect(atlas.locator('.atlas-edge[data-active=true]')).to_have_count(0)
+    expect(route.locator('[role=status]')).to_have_text('')
+    route.locator('input[type=checkbox]').check()
+    route.locator('button').click()
+    atlas.locator('.atlas-controls select').nth(2).select_option('OPEN')
+    expect(atlas.locator('.atlas-edge')).to_have_count(1)
+    expect(route.locator('[role=status]')).to_have_text('')
+    svg=atlas.locator('.atlas-map svg')
+    svg.scroll_into_view_if_needed()
+    box=svg.bounding_box()
+    x=box['x']+box['width']/2;y=box['y']+box['height']/2
+    cdp=context.new_cdp_session(page)
+    def dispatch(kind,points):
+        cdp.send('Input.dispatchTouchEvent',{'type':kind,'touchPoints':[{'x':a,'y':b,'id':i} for i,(a,b) in enumerate(points)]})
+    before=svg.get_attribute('viewBox')
+    dispatch('touchStart',[(x-75,y-35)])
+    dispatch('touchMove',[(x-40,y-15)])
+    dispatch('touchEnd',[])
+    assert svg.get_attribute('viewBox')!=before
+    width=float(svg.get_attribute('viewBox').split()[2])
+    dispatch('touchStart',[(x-24,y),(x+24,y)])
+    dispatch('touchMove',[(x-48,y),(x+48,y)])
+    dispatch('touchEnd',[])
+    assert float(svg.get_attribute('viewBox').split()[2])<width
+    context.close()
+    print('PASS Atlas emulated touch pan/pinch and synthetic route/access invalidation')
 def transition(browser,url,release,previous):
     release['directory']=previous
     context=browser.new_context()
@@ -127,6 +174,7 @@ if __name__=='__main__':
             browser=p.chromium.launch()
             matrix(browser,url)
             interactions(browser,url)
+            touch_and_route(browser,url)
             archive=subprocess.check_output(['git','archive',BASE],cwd=ROOT)
             with TemporaryDirectory() as d:
                 with tarfile.open(fileobj=io.BytesIO(archive)) as tar: tar.extractall(d,filter='data')

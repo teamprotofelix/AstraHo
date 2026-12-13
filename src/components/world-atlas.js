@@ -56,8 +56,8 @@ export async function initWorldAtlas(doc,win,worlds){
  const pointers=new Map();let moved=false;
  const measure=()=>{const p=[...pointers.values()];return {x:p.reduce((n,v)=>n+v.x,0)/p.length,y:p.reduce((n,v)=>n+v.y,0)/p.length,d:p.length===2?Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y):0};};
  svg.addEventListener('pointerdown',e=>{
-  if(e.button!==0||pointers.size>=2||(e.pointerType!=='touch'&&e.target.closest('.atlas-node')))return;
   if(!pointers.size)moved=false;
+  if(e.button!==0||pointers.size>=2||(e.pointerType!=='touch'&&e.target.closest('.atlas-node')))return;
   pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(pointers.size===2){moved=true;for(const id of pointers.keys())try{svg.setPointerCapture(id);}catch{/* pointer ended */}}
  });
@@ -96,7 +96,7 @@ export async function initWorldAtlas(doc,win,worlds){
  }
  function paintExtra(){
   extra.replaceChildren();if(mode==='realm'){extra.hidden=true;return;}extra.hidden=false;extra.append(create('h3',T[mode]));
-  const records=(mode==='portal'?graph.portals:graph.expeditions).filter(r=>visible.some(v=>v.id===(r.from??r.originRealmId))&&visible.some(v=>v.id===(r.to??r.destinationRealmId)));
+  const records=(mode==='portal'?graph.portals:graph.expeditions).filter(r=>visible.some(v=>v.id===(r.from??r.originRealmId))&&visible.some(v=>v.id===(r.to??r.destinationRealmId))&&(mode!=='portal'||!access.value||r.access===access.value));
   if(!records.length){extra.append(create('p',T.none));return;}
   for(const r of records){const from=r.from??r.originRealmId,to=r.to??r.destinationRealmId;extra.append(create('p',byId.get(from).name+' → '+byId.get(to).name+' · '+(r.access??r.status)+' · '+r.canonClass),create('p',r.conditions?.[lang]??r.localizedSummary?.[lang]),sourceList(r.sourceRefs));}
  }
@@ -110,7 +110,7 @@ export async function initWorldAtlas(doc,win,worlds){
  function saveFilters(){clearRoute();persist({filters:{canon:canon.value,exploration:explore.value,access:access.value,favoritesOnly:fav.checked}});paint();}
  function reset(){search.value=canon.value=explore.value=access.value='';fav.checked=false;saveFilters();}
  for(const e of [origin,destination,invite])e.addEventListener('change',()=>{clearRoute();paintMap();});
- routeBox.append(create('h3',T.route),label(T.from,origin),label(T.to,destination),label(T.invitation,invite),btn(T.route,()=>{route=findRoute(graph,origin.value,destination.value,{allowInvitation:invite.checked});routeText.textContent=route?T.candidate+': '+route.realms.map(id=>byId.get(id).name).join(' → ')+(route.requiresInvitation?' · '+T.invitation:''):T.noRoute;mode='portal';persist({mode});paint();}),routeText);
+ routeBox.append(create('h3',T.route),create('p',{ko:'현재 표시된 세계 및 포탈만 탐색합니다.',en:'Searches only currently displayed realms and portals.',ja:'現在表示中の世界とポータルのみを探索します。'}[lang]),label(T.from,origin),label(T.to,destination),label(T.invitation,invite),btn(T.route,()=>{const ids=new Set(visible.map(r=>r.id));route=findRoute({...graph,realms:visible,portals:graph.portals.filter(p=>ids.has(p.from)&&ids.has(p.to)&&(!access.value||p.access===access.value))},origin.value,destination.value,{allowInvitation:invite.checked});routeText.textContent=route?T.candidate+': '+route.realms.map(id=>byId.get(id).name).join(' → ')+(route.requiresInvitation?' · '+T.invitation:''):T.noRoute;mode='portal';persist({mode});paint();}),routeText);
  controls.append(search,label(T.canon,canon),label(T.exploration,explore),label(T.access,access),label(T.favorites,fav),btn(T.reset,reset),btn(localLabels[1],()=>{const result=atlasStore.reset();saveStatus.textContent=result.status==='ok'?'':localLabels[7];if(result.status==='ok'){apply(result.state);search.value='';clearRoute();camera={x:0,y:0,w:800,h:480};setCamera();paint();}}));
  search.addEventListener('input',()=>{clearRoute();paint();});for(const e of [canon,explore,access,fav])e.addEventListener('change',saveFilters);
  win.addEventListener('storage',e=>{if(e.key===ATLAS_KEY||e.key===null){clearRoute();apply(atlasStore.read().state);paint();}});

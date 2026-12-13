@@ -95,9 +95,9 @@ npm run verify
 |---|---|---|
 | v2.1.0 | Infrastructure Hardening | 카탈로그·빌드·CI (완료) |
 | v2.2.0 | Celestial Interface | 테마·다국어·UI/UX (완료) |
-| v2.3.0 | ASTRA Companion | PWA·개인화 (Draft, 검증 중) |
-| v2.4.0 | Living Yggdrasil | 동적 세계수 (계획) |
-| v2.5.0 | World Atlas | 세계 지도 (계획) |
+| v2.3.0 | ASTRA Companion | PWA·개인화 (완료) |
+| v2.4.0 | Living Yggdrasil | 동적 세계수 (완료) |
+| v2.5.0 | World Atlas | 세계 지도 (Draft PR #5) |
 | v2.6.0 | The Family of Stars | 승무원 아카이브 (계획) |
 | v2.7.0 | Akashic Intelligence | 기록 검색 (계획) |
 | v2.8.0 | Persistent Voyage | 항해 기억 (계획) |

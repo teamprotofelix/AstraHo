@@ -27,4 +27,6 @@
 ## Unreleased — v2.5.0 World Atlas
 
 - Initial public graph and schema, SVG map, filters, conservative route discovery and independent Atlas enhancement.
+- Fixed: route state invalidates on selection/filter/mode changes, routes respect visible realms and access filters, and keyboard focus survives bookmark changes.
+- Added: direct pointer pan/pinch and original SVG celestial chart ornament; regression checks with synthetic travel records isolated to tests.
 - Target version metadata is 2.5.0 in the development branch; no release or preview deployment claimed.

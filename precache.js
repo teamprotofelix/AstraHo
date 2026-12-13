@@ -133,7 +133,7 @@ self.ASTRA_PRECACHE = {
     ],
     [
       "src/components/world-atlas.js",
-      "325499de9a4075c8510c5aad74ad5f3480c5e862"
+      "3c3903a667eb396b164eb58c8823fdeffafeeff9"
     ],
     [
       "src/components/world-preview.js",
