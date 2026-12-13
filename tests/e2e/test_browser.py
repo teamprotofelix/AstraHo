@@ -12,6 +12,10 @@ out=ROOT/'test-results';out.mkdir(exist_ok=True)
 release_overrides={}
 
 class ReleaseHandler(SimpleHTTPRequestHandler):
+    def end_headers(self):
+        # Reproduce a realistic fresh HTTP-cache entry for the old stylesheet.
+        if self.path.split('?',1)[0]=='/styles.css':self.send_header('Cache-Control','public, max-age=3600')
+        super().end_headers()
     def do_GET(self):
         path=self.path.split('?',1)[0]
         override=release_overrides.get(path)
@@ -290,6 +294,11 @@ try:
           }));
         }""")
         expect(page.get_by_text('오프라인 콘텐츠 준비 완료 · v2.6.1')).to_be_visible()
+        assert page.evaluate("fetch('/styles.css').then(r=>r.text()).then(css=>css.includes('update test'))")
+        # A rejected candidate must not leave a partial cache or replace the active worker.
+        assert page.evaluate("(async()=>{const names=(await caches.keys()).filter(k=>k.startsWith('astra-companion:'));return names.length===1})()")
+        assert page.evaluate('navigator.serviceWorker.getRegistration().then(r=>!r.waiting&&!r.installing)')
+        print('PASS partial rollback rejected despite fresh HTTP cache; active release and cache intact')
         release_overrides.clear()
         page.evaluate('navigator.serviceWorker.ready.then(reg => reg.update())')
         wait_for_worker(page,'navigator.serviceWorker.getRegistration().then(reg => !!reg?.waiting)')

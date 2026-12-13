@@ -61,9 +61,11 @@ export function initPwa(doc,win,t){
  // Existing installations still check for updates promptly. A first visit
  // starts the full verified offline download only after the hero has painted
  // and the browser yields an idle slot. It remains automatic and bounded.
- let started=false;
- const begin=()=>{if(started)return;started=true;register();};
+ let started=false,deadline;
+ const begin=()=>{if(started)return;started=true;win.clearTimeout(deadline);register();};
  const schedule=()=>{if(sw.controller){begin();return;}
+  // Hidden pages may suspend requestAnimationFrame; installation still has a fallback.
+  deadline=win.setTimeout(begin,4000);
   const idle=()=>{if(typeof win.requestIdleCallback==='function')win.requestIdleCallback(begin,{timeout:2000});else win.setTimeout(begin,0);};
   const afterPaint=()=>win.requestAnimationFrame(()=>win.requestAnimationFrame(idle));
   const image=doc.querySelector('.tree-image');
