@@ -25,7 +25,8 @@
   <link rel="alternate" hreflang="x-default" href="https://astra.moip.ai.kr/">
   <link rel="apple-touch-icon" href="../assets/icons/astra-apple-180.png">
   <link rel="manifest" href="../site.webmanifest">
-  <link rel="preload" as="image" type="image/webp" href="../assets/world-tree.webp" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" href="../assets/world-tree-mobile.webp" media="(max-width: 600px)" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" href="../assets/world-tree.webp" media="(min-width: 601px)" fetchpriority="high">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../src/components/world-atlas.css">
   <script type="module" src="../app.js"></script>
@@ -63,8 +64,9 @@
       <div class="tree-section__topline" aria-hidden="true"><span>✧ THE CELESTIAL TREE ✧</span><span>DISCOVER SIX WORLDS</span></div>
       <h2 class="sr-only" id="tree-title">Six fruits of the ASTRA World Tree</h2>
       <div class="tree-aura" aria-hidden="true"></div>
+      <div class="ygg-controls-slot"></div>
       <div class="tree-stage">
-        <img class="tree-image" src="../assets/world-tree.webp" width="1254" height="1254" alt="A majestic golden and blue World Tree with a constellation border and swirling galactic roots." decoding="async" fetchpriority="high">
+        <picture><source media="(max-width: 600px)" srcset="../assets/world-tree-mobile.webp"><img class="tree-image" src="../assets/world-tree.webp" width="1254" height="1254" alt="A majestic golden and blue World Tree with a constellation border and swirling galactic roots." decoding="async" fetchpriority="high"></picture>
         <span class="tree-ring tree-ring--one" aria-hidden="true"></span>
         <span class="tree-ring tree-ring--two" aria-hidden="true"></span>
         <a class="orb orb--marie" data-realm="marie" href="https://marie.moip.ai.kr/" target="_blank" rel="noopener noreferrer" aria-label="01 Marie World, A little universe with Marie (new tab)">

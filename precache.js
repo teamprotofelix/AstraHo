@@ -5,7 +5,7 @@ self.ASTRA_PRECACHE = {
   "files": [
     [
       "app.js",
-      "939e26570749f39c953093278cb970b864747590"
+      "8857f538924a1154105a778e49f2ddbf5f4f7806"
     ],
     [
       "assets/atlas/atlas-dawn.webp",
@@ -96,6 +96,10 @@ self.ASTRA_PRECACHE = {
       "8e481ac46e15b1ed454a3a0393c73a87b99097e1"
     ],
     [
+      "assets/world-tree-mobile.webp",
+      "00ed795f7f67d0b4c14e320cb52794f181ae64eb"
+    ],
+    [
       "assets/world-tree.webp",
       "1907e332ea2dcc5ec3232b4487fa057e2a0391e4"
     ],
@@ -113,15 +117,15 @@ self.ASTRA_PRECACHE = {
     ],
     [
       "en/index.html",
-      "6d86828776c862f99b1e0b1c9a8bc9d4361e9bb5"
+      "79ee96cb46e7783c169e0dfa54b5ad50bccc5632"
     ],
     [
       "index.html",
-      "f3f2343c7fef5dac63eab282d725d1bfeb45445d"
+      "7adddb5b51e323dc1641073b810c9b1f051fb79b"
     ],
     [
       "ja/index.html",
-      "96d044b3c1cea1df853bb02f4e2a6a069920a15f"
+      "0cc1bcf41ab7e3632a5097b08f76406456533850"
     ],
     [
       "site.webmanifest",
@@ -133,7 +137,7 @@ self.ASTRA_PRECACHE = {
     ],
     [
       "src/components/navigation.js",
-      "e3b7ee99c77b43add686fbfcfdbe8993ee2d76b0"
+      "4cd9aa84e67851500aba96ff3a4fa63fac384fb2"
     ],
     [
       "src/components/world-atlas.css",
@@ -153,7 +157,7 @@ self.ASTRA_PRECACHE = {
     ],
     [
       "src/components/yggdrasil.js",
-      "aa6ce6e0208da610b337e04a9e95a11bf7826c21"
+      "4d6be2e822a14bc0d7f00b336eb200165f412a48"
     ],
     [
       "src/core/atlas-graph.js",
@@ -181,7 +185,7 @@ self.ASTRA_PRECACHE = {
     ],
     [
       "src/core/theme-bootstrap.js",
-      "069f37a8e3d49a65640fa6b3e0b3351d7831c0d3"
+      "fed92be4947f2d7759dbec6362daa11dce01b334"
     ],
     [
       "src/core/theme.js",
@@ -197,7 +201,7 @@ self.ASTRA_PRECACHE = {
     ],
     [
       "styles.css",
-      "b0f30af75c952188a18d2bf062599fc85f7512d4"
+      "fb0fcffb9984b7c33ad32378efc21c2ca761311e"
     ]
   ]
 };

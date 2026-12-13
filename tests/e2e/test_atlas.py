@@ -98,6 +98,27 @@ def interactions(browser,url):
     expect(page.locator('.ygg-controls')).to_be_visible();expect(page.locator('.realm-card')).to_have_count(6)
     context.close()
     print('PASS Atlas filter, route invalidation, bookmark focus, mouse pan, no inferred visit, no-JS and failure isolation')
+def cold_start(browser,url):
+    context=browser.new_context(viewport={'width':390,'height':844},service_workers='block',reduced_motion='reduce')
+    page=context.new_page();requests=[]
+    page.on('request',lambda req:requests.append(req.url))
+    page.goto(url)
+    page.wait_for_timeout(500)
+    assert page.locator('.tree-image').evaluate("(img)=>img.currentSrc.endsWith('/assets/world-tree-mobile.webp')")
+    assert not any('/data/atlas/graph.json' in x or '/src/components/world-atlas.js' in x for x in requests),requests
+    expect(page.locator('#world-atlas')).not_to_have_attribute('data-ready','true')
+    page.locator('.orb[data-realm=marie]').focus()
+    page.locator('.portal-detail .companion-button').last.click()
+    expect(page.locator('#world-atlas')).to_have_attribute('data-ready','true')
+    expect(page.locator('.atlas-list button[data-id=marie]')).to_have_attribute('aria-pressed','true')
+    assert sum('/data/atlas/graph.json' in x for x in requests)==1
+    context.close()
+    context=browser.new_context(viewport={'width':1440,'height':900},service_workers='block',java_script_enabled=False)
+    page=context.new_page();page.goto(url+'en/')
+    assert page.locator('.tree-image').evaluate("(img)=>img.currentSrc.endsWith('/assets/world-tree.webp')")
+    expect(page.locator('.atlas-fallback a')).to_be_visible()
+    context.close()
+    print('PASS responsive official artwork, cold Atlas deferral, tree-to-Atlas selection and no-JS desktop')
 def touch_and_route(browser,url):
     # Synthetic public-schema-compatible fixture is served only inside the test.
     graph=json.loads((ROOT/'data/atlas/graph.json').read_text())
@@ -185,6 +206,7 @@ if __name__=='__main__':
             browser=p.chromium.launch()
             matrix(browser,url)
             interactions(browser,url)
+            cold_start(browser,url)
             touch_and_route(browser,url)
             archive=subprocess.check_output(['git','archive',BASE],cwd=ROOT)
             with TemporaryDirectory() as d:

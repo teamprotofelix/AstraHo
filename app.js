@@ -19,7 +19,7 @@ const selected=new URL(location.href).searchParams.get('world');
 if(worlds.some(w=>w.id===selected)){const a=[...document.querySelectorAll('.orb')].find(a=>a.dataset.realm===selected);a?.dispatchEvent(new Event('pointerenter'));const clean=new URL(location.href);clean.searchParams.delete('world');history.replaceState(null,'',clean);}
 
 // Optional graphics must not block core links, companion or PWA.
-import('./src/components/yggdrasil.js').then(({initYggdrasil})=>initYggdrasil(document,window,localized,t)).catch(error=>console.warn('Optional Yggdrasil unavailable',error));
+import('./src/components/yggdrasil.js').then(({initYggdrasil})=>initYggdrasil(document,window,localized,t)).catch(error=>{const slot=document.querySelector('.ygg-controls-slot');if(slot)slot.dataset.failed='true';console.warn('Optional Yggdrasil unavailable',error);});
 
 // Fetch Atlas only when the user approaches it or explicitly navigates there.
 const atlasSection=document.getElementById('world-atlas');
