@@ -123,6 +123,12 @@ jobs:
               runs=[json.loads((root/f'lighthouse-{version}-{i}.json').read_text()) for i in (1,2,3)]
               medians[version]={k:round(statistics.median(r['categories'][k]['score'] for r in runs)*100) for k in runs[0]['categories']}
           print('FAMILY_LIGHTHOUSE_MEDIANS',json.dumps(medians))
+          for version in (25,26):
+              for i in (1,2,3):
+                  j=json.loads((root/f'lighthouse-{version}-{i}.json').read_text());a=j['audits']
+                  print('FAMILY_LIGHTHOUSE_RUN',version,i,json.dumps({k:a[k].get('numericValue') for k in ('first-contentful-paint','largest-contentful-paint','total-blocking-time','cumulative-layout-shift','speed-index','interactive')}))
+          target={'performance':90,'accessibility':95,'best-practices':95,'seo':95}
+          print('FAMILY_LIGHTHOUSE_TARGET',json.dumps({k:medians[26][k]>=v for k,v in target.items()}))
           (root/'lighthouse-medians.json').write_text(json.dumps(medians,indent=2))
           PY
       - uses: actions/upload-artifact@v4

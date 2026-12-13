@@ -81,6 +81,20 @@ def synthetic(browser,url):
     assert not errors,errors
     ctx.close()
     print('PASS Family synthetic 100 characters / 250 edges, mouse activation, keyboard, drag and endpoint filtering')
+def cold_render(browser,url):
+    # Block service workers in this visual-order check, never in the offline tests.
+    ctx=browser.new_context(viewport={'width':390,'height':844},service_workers='block')
+    page=ctx.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+    page.add_init_script("""window.__astraCold={};new PerformanceObserver(list=>{for(const e of list.getEntries())window.__astraCold[e.name]=e.startTime}).observe({type:'paint',buffered:true})""")
+    page.goto(url)
+    tree=page.locator('.tree-section');expect(tree).to_have_attribute('data-yggdrasil','true')
+    page.locator('.tree-image').evaluate('(img)=>img.decode()')
+    expect(tree).to_have_attribute('data-ygg-running','true')
+    timing=page.evaluate("""()=>({paint:window.__astraCold,hero:performance.getEntriesByType('resource').find(e=>e.name.endsWith('/world-tree-mobile.webp'))?.startTime,modules:performance.getEntriesByType('resource').find(e=>e.name.endsWith('/app.js'))?.startTime})""")
+    assert timing['hero'] is not None and timing['modules'] is not None and timing['hero']<=timing['modules'],timing
+    assert not errors,errors
+    print('PASS cold hero preload precedes app module; motion starts after image decode',timing)
+    ctx.close()
 def main():
     release={'directory':ROOT}
     server=ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,release=release))
@@ -89,7 +103,7 @@ def main():
     try:
         with sync_playwright() as p:
             browser=p.chromium.launch()
-            matrix(browser,url);interactions(browser,url);synthetic(browser,url)
+            cold_render(browser,url);matrix(browser,url);interactions(browser,url);synthetic(browser,url)
             with TemporaryDirectory() as tmp:
                 previous=Path(tmp);archive=subprocess.check_output(['git','archive',BASE],cwd=ROOT)
                 with tarfile.open(fileobj=io.BytesIO(archive)) as t:t.extractall(previous,filter='data')
