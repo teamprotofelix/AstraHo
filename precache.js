@@ -5,7 +5,7 @@ self.ASTRA_PRECACHE = {
   "files": [
     [
       "app.js",
-      "1ade2629f6cf3c01335209fec4b28b00536ab907"
+      "68ec564dc67e5280a43b7104310b4c696928f637"
     ],
     [
       "assets/companion-sanctuary.webp",
@@ -96,16 +96,20 @@ self.ASTRA_PRECACHE = {
       "1167165d8d90cee5b8c61da4c4204091963a2dad"
     ],
     [
+      "data/atlas/graph.json",
+      "bf3bf548d3abc9d96c62328c21c239db629e5bdc"
+    ],
+    [
       "en/index.html",
-      "5e63f0b1de71751213ef51740f2deaa83ed51fc3"
+      "f48a59011f827153d691a46684023d63519e8214"
     ],
     [
       "index.html",
-      "54e736f1f79760c1b4ebaa413f3781169fa9e5b8"
+      "0727534f1431a0ef540a316e3b60b7448358392e"
     ],
     [
       "ja/index.html",
-      "3190c8080f612d084822b409b107fd1116dc13bf"
+      "f84351e807eb670ef4804800c038eee1c909354a"
     ],
     [
       "site.webmanifest",
@@ -117,7 +121,15 @@ self.ASTRA_PRECACHE = {
     ],
     [
       "src/components/navigation.js",
-      "f52dfb2e3cf2ef46efb4396e93f6e047a17d84cb"
+      "e3b7ee99c77b43add686fbfcfdbe8993ee2d76b0"
+    ],
+    [
+      "src/components/world-atlas.css",
+      "cce6fbe1d250a0bc66f87ad8cfb384827af6a318"
+    ],
+    [
+      "src/components/world-atlas.js",
+      "6953a6b05767610c85007a55c4e849ee1e54553c"
     ],
     [
       "src/components/world-preview.js",
@@ -130,6 +142,10 @@ self.ASTRA_PRECACHE = {
     [
       "src/components/yggdrasil.js",
       "aa6ce6e0208da610b337e04a9e95a11bf7826c21"
+    ],
+    [
+      "src/core/atlas-graph.js",
+      "89eb992b2353f8b3989cbcbdb050fed63302b045"
     ],
     [
       "src/core/catalog.js",
