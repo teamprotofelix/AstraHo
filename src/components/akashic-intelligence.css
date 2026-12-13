@@ -1,0 +1,11 @@
+#akashic-intelligence{position:relative;max-width:1320px;margin:4rem auto;padding:clamp(16px,4vw,48px);color:var(--color-text,inherit);border:1px solid var(--color-border,#8b774d);border-radius:24px;background:var(--color-surface);scroll-margin-top:calc(var(--header-height-actual,88px) + 16px);overflow-wrap:anywhere}
+.akashic-kicker{letter-spacing:.16em;font-size:.78rem;color:var(--color-accent,#bf9d55)}
+.akashic-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:14px 0}.akashic-tools[hidden]{display:none}
+.akashic-tools label{display:grid;gap:5px;flex:1 1 145px;min-width:0;font-size:.85rem}
+#akashic-intelligence :is(button,input,select){font:inherit;max-width:100%;min-height:44px;border:1px solid var(--color-border,#8b774d);border-radius:9px;padding:8px 12px;background:var(--color-surface);color:inherit}
+#akashic-intelligence button{cursor:pointer;white-space:normal}#akashic-intelligence button[aria-pressed=true]{outline:2px solid #bf9d55;outline-offset:2px}
+#akashic-intelligence :focus-visible{outline:3px solid #bf9d55;outline-offset:3px}
+.akashic-view{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:12px;align-items:start}
+.akashic-card,.akashic-detail{border:1px solid var(--color-border,#8b774d);border-radius:12px;padding:15px;min-width:0}
+.akashic-card p,.akashic-detail p{margin:.65rem 0}.akashic-detail{margin-top:18px}.akashic-detail:empty{display:none}.akashic-detail button{margin:4px}.akashic-graph{width:100%;max-height:420px;grid-column:1/-1}.akashic-view ul{grid-column:1/-1;padding-left:22px}
+@media(max-width:530px){#akashic-intelligence{margin:2rem 12px}.akashic-tools label{flex-basis:100%}.akashic-tools button{flex:1 1 130px}}
