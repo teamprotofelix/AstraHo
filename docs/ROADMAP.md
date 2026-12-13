@@ -35,14 +35,14 @@
 - 완료 기준: 경로·세계 간 관계, 실제 WebP·README, 성능 및 공개 HTTPS 검증
 - 위험: 복잡한 탐색
 
-## v2.6.0 — The Family of Stars (Draft PR #6; verification pending)
+## v2.6.0 — The Family of Stars (merged PR #6; deployment separate)
 - 목표·범위: 승무원 아카이브
 - 선행: v2.5.0
 - 기술: 인물 스키마
 - 완료 기준: 정전 및 출처 분리
 - 위험: 정전 충돌
 
-## v2.7.0 — Akashic Intelligence
+## v2.7.0 — Akashic Intelligence (development foundation; incomplete)
 - 목표·범위: 기록 검색
 - 선행: v2.6.0
 - 기술: 검색 인덱스
