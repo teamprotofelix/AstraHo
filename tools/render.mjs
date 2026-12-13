@@ -8,7 +8,7 @@ function render(worlds,template,cssTemplate){
  const n=x=>String(x).padStart(2,"0"), ordered=[...worlds].sort((a,b)=>a.order-b.order), orbs=[...worlds].sort((a,b)=>a.orbOrder-b.orbOrder), total=n(worlds.length);
  const link=w=>`href="${esc(w.url)}" target="_blank" rel="noopener noreferrer"`;
  const orb=w=>`        <a class="orb orb--${w.id}" data-realm="${w.id}" ${link(w)} aria-label="${esc(w.accessibilityLabel)}">
-          <img src="${esc(w.orbImage)}" alt="" width="480" height="480" decoding="async" fetchpriority="low"><span class="orb__label">${n(w.order)} · ${esc(w.orbLabel)}</span>
+          <picture class="orb-art"><source media="(max-width: 600px)" srcset="${esc(w.orbImage.replace(/\.webp$/,"-mobile.webp"))}"><img src="${esc(w.orbImage)}" alt="" width="480" height="480" decoding="async" fetchpriority="low"></picture><span class="orb__label">${n(w.order)} · ${esc(w.orbLabel)}</span>
         </a>`;
  const gate=w=>`        <a ${link(w)} data-realm="${w.id}"><span>${n(w.order)}</span> ${esc(w.shortName)}</a>`;
  const card=w=>`        <a class="realm-card realm-card--${w.id}" ${link(w)} aria-label="${esc(w.cardLabel)}">

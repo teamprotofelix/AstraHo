@@ -11,7 +11,7 @@ def serve(root):
     s=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(root)))
     threading.Thread(target=s.serve_forever,daemon=True).start()
     return s
-def sample(browser,url,version,duration):
+def sample(browser,url,version,duration,workload='combined'):
     ctx=browser.new_context(viewport={'width':1440,'height':900},service_workers='block',color_scheme='dark')
     page=ctx.new_page();page.goto(url);expect(page.locator('.ygg-controls')).to_be_visible()
     atlas=page.locator('#world-atlas')
@@ -32,18 +32,21 @@ def sample(browser,url,version,duration):
         if version=='2.5.0':
             for m in ('realm','portal','expedition'):
                 atlas.locator(f'[data-mode={m}]').click()
-            atlas.locator('input[type=search]').fill('marie')
-            atlas.locator('input[type=search]').fill('')
+            field=atlas.locator('input[type=search]')
+            if workload=='keyboard':
+                field.press_sequentially('marie');field.press('ControlOrMeta+a');field.press('Backspace')
+            else:
+                field.fill('marie');field.fill('')
             atlas.locator('[data-mode=realm]').click()
         cycles+=1
         if time.monotonic()-start>=len(samples)*duration/6:snap()
         page.wait_for_timeout(200)
     snap();ctx.close()
-    result=dict(version=version,elapsedSeconds=round(time.monotonic()-start,2),cycles=cycles,samples=samples,heapDeltaBytes=samples[-1]['heapBytes']-samples[0]['heapBytes'],nodeDelta=samples[-1]['dom']['nodes']-samples[0]['dom']['nodes'],listenerDelta=samples[-1]['dom']['jsEventListeners']-samples[0]['dom']['jsEventListeners'])
+    result=dict(version=version,workload=workload,elapsedSeconds=round(time.monotonic()-start,2),cycles=cycles,samples=samples,heapDeltaBytes=samples[-1]['heapBytes']-samples[0]['heapBytes'],nodeDelta=samples[-1]['dom']['nodes']-samples[0]['dom']['nodes'],listenerDelta=samples[-1]['dom']['jsEventListeners']-samples[0]['dom']['jsEventListeners'])
     print('ATLASMETRICS '+json.dumps(result,separators=(',',':')),flush=True)
     return result
 if __name__=='__main__':
-    ap=argparse.ArgumentParser();ap.add_argument('--duration',type=int,default=120);a=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('--duration',type=int,default=120);ap.add_argument('--soak',type=int,default=0);a=ap.parse_args()
     if a.duration<60:raise ValueError('minimum 60 seconds per version')
     with tempfile.TemporaryDirectory() as d:
         b=subprocess.check_output(['git','archive',BASE],cwd=ROOT)
@@ -53,6 +56,7 @@ if __name__=='__main__':
             with sync_playwright() as p:
                 browser=p.chromium.launch()
                 results=[sample(browser,f'http://127.0.0.1:{old.server_port}/','2.4.0',a.duration),sample(browser,f'http://127.0.0.1:{new.server_port}/','2.5.0',a.duration)]
+                if a.soak:results.append(sample(browser,f'http://127.0.0.1:{new.server_port}/','2.5.0',a.soak,'keyboard'))
                 browser.close()
             (OUT/'memory-comparison.json').write_text(json.dumps(results,indent=2))
         finally:old.shutdown();new.shutdown();old.server_close();new.server_close()

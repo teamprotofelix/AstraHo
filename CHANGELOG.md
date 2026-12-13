@@ -32,4 +32,5 @@
 - Added: original 1920×1080 Night/Dawn WebP backgrounds (68,962 bytes combined), five real Atlas and three actual historical Yggdrasil WebP captures in README, and same-run memory/DOM/frame and Lighthouse comparison jobs.
 - Performance review: reuse Atlas SVG nodes and artwork across repeated paints, defer first service worker registration until load, and prioritize the official world-tree image over orb images. Re-measure on the same CI environment.
 - Performance remediation: responsive tree derivative, stable control space, lazy Atlas loading, bounded HTML node caches, isolated DOM/heap diagnostics and cold-start regression.
+- Performance: six verified 192px mobile orb derivatives, reduced mobile blur surfaces, equal-workload plain-input controls and five-minute keyboard soak.
 - Target version metadata is 2.5.0 in the development branch; no release or preview deployment claimed.

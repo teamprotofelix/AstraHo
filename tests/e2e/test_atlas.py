@@ -105,6 +105,7 @@ def cold_start(browser,url):
     page.goto(url)
     page.wait_for_timeout(500)
     assert page.locator('.tree-image').evaluate("(img)=>img.currentSrc.endsWith('/assets/world-tree-mobile.webp')")
+    assert page.locator('.orb img').evaluate_all("imgs=>imgs.length===6&&imgs.every(i=>i.currentSrc.endsWith('-mobile.webp'))")
     assert not any('/data/atlas/graph.json' in x or '/src/components/world-atlas.js' in x for x in requests),requests
     expect(page.locator('#world-atlas')).not_to_have_attribute('data-ready','true')
     page.locator('.orb[data-realm=marie]').focus()
@@ -116,6 +117,7 @@ def cold_start(browser,url):
     context=browser.new_context(viewport={'width':1440,'height':900},service_workers='block',java_script_enabled=False)
     page=context.new_page();page.goto(url+'en/')
     assert page.locator('.tree-image').evaluate("(img)=>img.currentSrc.endsWith('/assets/world-tree.webp')")
+    assert page.locator('.orb img').evaluate_all("imgs=>imgs.length===6&&imgs.every(i=>!i.currentSrc.endsWith('-mobile.webp')&&i.currentSrc.endsWith('.webp'))")
     expect(page.locator('.atlas-fallback a')).to_be_visible()
     context.close()
     print('PASS responsive official artwork, cold Atlas deferral, tree-to-Atlas selection and no-JS desktop')

@@ -68,24 +68,48 @@ self.ASTRA_PRECACHE = {
       "c931ad12bba6bbc78062ad6784e1d8c4bd3dea1c"
     ],
     [
+      "assets/orb-astra-mobile.webp",
+      "3c6784b1afd30a27f44231d95b78b6b3ca16bde0"
+    ],
+    [
       "assets/orb-astra.webp",
       "2840f8ccde4a9a72e1a0cf2519c5ce977e4765ef"
+    ],
+    [
+      "assets/orb-astraho-mobile.webp",
+      "e174bebf8f796624d81f098eddb53a8ca3901c99"
     ],
     [
       "assets/orb-astraho.webp",
       "506f978f22c80fe15a34d3ade167d9c9db218a80"
     ],
     [
+      "assets/orb-marie-mobile.webp",
+      "a322cb0f98405005700548c123036d6220fd8154"
+    ],
+    [
       "assets/orb-marie.webp",
       "8a293123f7e2915efbff40241d9aed1d061b5c55"
+    ],
+    [
+      "assets/orb-observatory-mobile.webp",
+      "fc819c2ff7f13faf871a76a1fd22d490c8830bf9"
     ],
     [
       "assets/orb-observatory.webp",
       "76f15b45bf5f266aed32ac2a492fca5fd8c2e4dd"
     ],
     [
+      "assets/orb-serena-mobile.webp",
+      "cce7c9abd5eb52b595f8ff94acf2ca8ffa5860be"
+    ],
+    [
       "assets/orb-serena.webp",
       "aa80d8f4878ea73ca9bfdd6e296f8fa3a5d18246"
+    ],
+    [
+      "assets/orb-skuld-mobile.webp",
+      "09766d70f27ffc40fc7422fbc2b3227333991360"
     ],
     [
       "assets/orb-skuld.webp",
@@ -117,15 +141,15 @@ self.ASTRA_PRECACHE = {
     ],
     [
       "en/index.html",
-      "79ee96cb46e7783c169e0dfa54b5ad50bccc5632"
+      "8415fe831d275dba3141fc9d2c14d27114aa8639"
     ],
     [
       "index.html",
-      "7adddb5b51e323dc1641073b810c9b1f051fb79b"
+      "c8a286aa8d2c6e468f0f722585df313704475f04"
     ],
     [
       "ja/index.html",
-      "0cc1bcf41ab7e3632a5097b08f76406456533850"
+      "d21c33897045ac032908e83fd9758e7904579a0e"
     ],
     [
       "site.webmanifest",
@@ -201,7 +225,7 @@ self.ASTRA_PRECACHE = {
     ],
     [
       "styles.css",
-      "fb0fcffb9984b7c33ad32378efc21c2ca761311e"
+      "506bd100077a29d779f0374b6860e4c6759da6a3"
     ]
   ]
 };

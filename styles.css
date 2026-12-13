@@ -209,3 +209,13 @@ html{scroll-padding-top:calc(var(--header-height-actual,var(--header-height)) + 
 :root[data-theme] .ygg-controls-slot:not([data-failed]){min-height:94px}
 @media(max-width:600px){:root[data-theme] .ygg-controls-slot:not([data-failed]){min-height:128px}}
 @media(max-width:1199px){:root[data-nav-pending] .site-header .nav{display:none!important}}
+
+/* Same official artwork, smaller mobile decode and fewer large blur surfaces. */
+.orb-art{display:contents}
+@media(max-width:600px){
+ .tree-aura{filter:none;background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(120,167,239,.14),transparent 100%)}
+ .tree-image{filter:none}
+ .tree-section::before{filter:none}
+ .orb{filter:drop-shadow(0 0 6px var(--glow))}
+ .orb:hover,.orb:focus-visible{filter:drop-shadow(0 0 10px var(--glow))}
+}
