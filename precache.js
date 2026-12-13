@@ -165,11 +165,11 @@ self.ASTRA_PRECACHE = {
     ],
     [
       "src/components/family-of-stars.css",
-      "61671ab1a8be25cda2dcde13a218b3429601d0eb"
+      "c14c27753ed8874662ca1bdb21fb826d52eea398"
     ],
     [
       "src/components/family-of-stars.js",
-      "0974e12bcf685be4ab56520fbe6f186c02fd89ef"
+      "0e5637e76598c12cc48824d9657016175db1ce53"
     ],
     [
       "src/components/my-universe.js",
@@ -217,7 +217,7 @@ self.ASTRA_PRECACHE = {
     ],
     [
       "src/core/family-catalog.js",
-      "de8ab3c59b40adda82eea6614310e16b39394683"
+      "3af5cf58fb3b7dd288923cf984c309e789e1a624"
     ],
     [
       "src/core/preferences.js",
