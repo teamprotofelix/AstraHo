@@ -8,6 +8,14 @@ self.ASTRA_PRECACHE = {
       "b4b5cd5f81e0247920cf4de5d5d9df99fda08bda"
     ],
     [
+      "assets/akashic/akashic-dawn.webp",
+      "459c7dbbc38176529fde22145775b95a6c9ff70a"
+    ],
+    [
+      "assets/akashic/akashic-night.webp",
+      "fd8a1a75d76288840c30b78c5aa6c708adc316f5"
+    ],
+    [
       "assets/akashic/knowledge-network.svg",
       "5c5569bc0474420db91cb1868eebd1efd6ee44fc"
     ],
@@ -165,27 +173,27 @@ self.ASTRA_PRECACHE = {
     ],
     [
       "generated/akashic/catalog.json",
-      "7f43b6ea456af94233751e383c5edf107b5ea0bc"
+      "e82f1f12533b1bdda7a29957d1e9a8cb15cfdaa0"
     ],
     [
       "generated/akashic/graph.json",
-      "a84a51817624ab1861de7b5beac3d19f475b9183"
+      "79cb6572e520b67e89ca85278faa8c79a361109d"
     ],
     [
       "generated/akashic/index-en.json",
-      "e82fe4b3789a7ca3546b50b5cbc140ffb5de9a2f"
+      "fc1a7df241ae056ba2ae3a96e3d50576a718efd3"
     ],
     [
       "generated/akashic/index-ja.json",
-      "4c73ce941ef59ed92de5776b249d446a666781e7"
+      "b8981b867064352a75730a644e94c244e61880d7"
     ],
     [
       "generated/akashic/index-ko.json",
-      "8440e425a9bf3c40eee0bf8193fa7d5d1b481dd8"
+      "f90702d0f76419b0b23fb4218f549f3822377906"
     ],
     [
       "generated/akashic/manifest.json",
-      "b14d00d3dd1cfd7f3303e917ad1d723dc493019f"
+      "77f05b4fdd725eb2d8bfe787d6422317200be81b"
     ],
     [
       "index.html",
@@ -201,11 +209,11 @@ self.ASTRA_PRECACHE = {
     ],
     [
       "src/components/akashic-intelligence.css",
-      "905e14645b35097a05eb15c96bcfac74d1503965"
+      "11bc87aece9b1773e22e1d2ebce862279b4495d3"
     ],
     [
       "src/components/akashic-intelligence.js",
-      "7d5c161602b9e83b0cc33fa4737c2f14ee288f00"
+      "bd1a34883ee94132b3ad317cc88c7707c75c9fd1"
     ],
     [
       "src/components/family-of-stars.css",
@@ -245,7 +253,7 @@ self.ASTRA_PRECACHE = {
     ],
     [
       "src/core/akashic-catalog.js",
-      "15d0b4b54d322802f0c38e2b880d527b4710ac8b"
+      "ba7db402faa00ded7cd45b65450dbc36d031af8d"
     ],
     [
       "src/core/akashic-search.js",

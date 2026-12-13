@@ -4,7 +4,7 @@ from functools import partial
 from threading import Thread
 from tempfile import TemporaryDirectory
 from pathlib import Path
-import io,subprocess,tarfile,json,time
+import io,subprocess,tarfile,json,time,hashlib
 from playwright.sync_api import sync_playwright,expect
 from test_yggdrasil import ROOT,OUT,Handler,ready,assert_release,switch_release
 def assert_no_overflow(page,case):
@@ -45,6 +45,50 @@ def cross_links(browser,url):
     context.close()
     print('PASS independent tree, Atlas, Family and Akashic round trips')
 
+
+def populated_archive(browser,url):
+    # Intercept a TEST-ONLY catalog and matching digest/index; never modify public files.
+    code=r"""import fs from 'node:fs';
+import crypto from 'node:crypto';
+import {createIndex} from './src/core/akashic-search.js';
+const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+const catalog=read('generated/akashic/catalog.json'),manifest=read('generated/akashic/manifest.json');
+const source=catalog.sources[0].id,L={ko:'검사용 기록',en:'Fixture event',ja:'検査記録'};
+const record=(id,chronology)=>({id,recordType:'EVENT',entityRef:{system:'approved',id:id.split(':')[1]},localizedTitle:L,localizedSummary:L,aliases:[],canonClass:'UNKNOWN',sourceRefs:[source],edition:'fixture-current',publicationStatus:'PUBLIC',recordStatus:'CURRENT',chronology});
+catalog.records.push(record('event:fixture-world',{timeDomain:'WORLD_TIME',calendarId:'fixture-calendar',localizedLabel:L}),record('event:fixture-story',{timeDomain:'NARRATIVE_ORDER',sequence:2}),record('event:fixture-unknown',{timeDomain:'UNKNOWN'}));
+catalog.editions.push({id:'fixture-edition',recordId:'event:fixture-story',edition:'fixture-old',recordStatus:'SUPERSEDED',localizedSummary:L,sourceRefs:[source],publicationStatus:'PUBLIC'});
+catalog.conflicts.push({id:'fixture-conflict',recordRefs:['event:fixture-world','event:fixture-story'],sourceRefs:[source],status:'OPEN',localizedSummary:L,publicationStatus:'PUBLIC'});
+const json=x=>JSON.stringify(x,null,2)+'\n',outputs={'catalog.json':json(catalog)};
+for(const l of ['ko','en','ja'])outputs['index-'+l+'.json']=json(createIndex(catalog,l));
+manifest.recordCount=catalog.records.length;
+for(const [k,v] of Object.entries(outputs))manifest.contentDigests[k]=crypto.createHash('sha256').update(v).digest('hex');
+outputs['manifest.json']=json(manifest);console.log(JSON.stringify(outputs));"""
+    outputs=json.loads(subprocess.check_output(['node','--input-type=module','-e',code],cwd=ROOT,text=True))
+    ctx=browser.new_context(viewport={'width':390,'height':844},service_workers='block')
+    page=ctx.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+    page.route('**/generated/akashic/*',lambda route:route.fulfill(content_type='application/json',body=outputs[route.request.url.rsplit('/',1)[-1]]) if route.request.url.rsplit('/',1)[-1] in outputs else route.continue_())
+    page.goto(url+'#akashic-intelligence');s=page.locator('#akashic-intelligence');expect(s).to_have_attribute('data-ready','true')
+    s.locator('[data-akashic-mode=chronicle]').click()
+    for domain,rid in [('WORLD_TIME','event:fixture-world'),('NARRATIVE_ORDER','event:fixture-story'),('UNKNOWN','event:fixture-unknown'),('REAL_TIME','event:astra-v26-merge')]:
+        expect(s.locator(f'[data-time-domain={domain}] [data-akashic-record="{rid}"]')).to_have_count(1)
+    s.locator('[data-time-domain=NARRATIVE_ORDER] [data-akashic-record="event:fixture-story"]').click()
+    expect(s.locator('[data-akashic-edition=fixture-edition]')).to_be_visible()
+    s.locator('[data-akashic-edition=fixture-edition] summary').click();expect(s.locator('[data-akashic-edition=fixture-edition] a')).to_be_visible()
+    s.locator('[data-akashic-mode=canon]').click();expect(s.locator('[data-akashic-conflict=fixture-conflict]')).to_be_visible()
+    s.locator('[data-akashic-conflict=fixture-conflict] [data-akashic-record="event:fixture-world"]').click()
+    expect(s.locator('.akashic-detail')).to_contain_text('event:fixture-world')
+    s.locator('.akashic-advanced summary').click()
+    s.locator('[data-akashic-filter=state]').select_option('CURRENT')
+    s.locator('input[type=search]').fill('Marie')
+    expect(s.locator('.akashic-view mark').first).to_be_visible()
+    state=page.evaluate("JSON.parse(localStorage.getItem('astra.akashic.v1'))")
+    assert state['filters']['state']=='CURRENT' and 'query' not in state and 'Marie' not in json.dumps(state)
+    page.reload();expect(s).to_have_attribute('data-ready','true');expect(s.locator('[data-akashic-filter=state]')).to_have_value('CURRENT');expect(s.locator('input[type=search]')).to_have_value('')
+    assert_no_overflow(page,'populated archive')
+    assert not errors,errors
+    ctx.close()
+    print('PASS populated chronology, edition comparison, conflict links, filters and no query persistence')
+
 def main():
     release={'directory':ROOT}
     server=ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,release=release))
@@ -55,6 +99,7 @@ def main():
             browser=p.chromium.launch()
             fallback_links(browser,url)
             cross_links(browser,url)
+            populated_archive(browser,url)
             count=0
             for width in (320,390,768,1280,1440,1920):
                 for lang in ('ko','en','ja'):

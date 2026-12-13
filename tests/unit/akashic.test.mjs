@@ -49,7 +49,29 @@ test('1000 synthetic records: exact multilingual retrieval and bounded output',(
 test('approved fixture events, editions, conflicts and non-public rejection',()=>{
  const x=input(),base=deriveCatalog(x),sid=base.sources[0].id,localizedTitle={ko:'검사',en:'Fixture',ja:'検査'};
  const record=(id,recordType,chronology)=>({id,recordType,entityRef:{system:'approved',id},localizedTitle,aliases:[],canonClass:'UNKNOWN',sourceRefs:[sid],edition:'test-current',publicationStatus:'PUBLIC',...(chronology?{chronology}:{})});
- x.approved={records:[record('event-real','EVENT',{timeDomain:'REAL_TIME',start:'2026-01-01'}),record('event-story','EVENT',{timeDomain:'NARRATIVE_ORDER',sequence:2}),record('event-unknown','EVENT',{timeDomain:'UNKNOWN'}),...['LORE','TECHNOLOGY','LOCATION','DOCUMENT'].map(t=>record('test-'+t.toLowerCase(),t))],editions:[{id:'old',recordId:'event:event-real',edition:'test-previous',recordStatus:'SUPERSEDED',localizedSummary:localizedTitle,sourceRefs:[sid],publicationStatus:'PUBLIC'}],conflicts:[{id:'conflict',recordRefs:['event:event-real','event:event-story'],sourceRefs:[sid],status:'OPEN',localizedSummary:localizedTitle,publicationStatus:'PUBLIC'}]};
+ x.approved={sources:[],records:[record('event-real','EVENT',{timeDomain:'REAL_TIME',start:'2026-01-01'}),record('event-story','EVENT',{timeDomain:'NARRATIVE_ORDER',sequence:2}),record('event-unknown','EVENT',{timeDomain:'UNKNOWN'}),...['LORE','TECHNOLOGY','LOCATION','DOCUMENT'].map(t=>record('test-'+t.toLowerCase(),t))],editions:[{id:'old',recordId:'event:event-real',edition:'test-previous',recordStatus:'SUPERSEDED',localizedSummary:localizedTitle,sourceRefs:[sid],publicationStatus:'PUBLIC'}],conflicts:[{id:'conflict',recordRefs:['event:event-real','event:event-story'],sourceRefs:[sid],status:'OPEN',localizedSummary:localizedTitle,publicationStatus:'PUBLIC'}]};
  const result=deriveCatalog(x);assert.equal(RECORD_TYPES.length,16);assert.equal(result.editions.length,1);assert.equal(result.conflicts.length,1);assert.deepEqual(chronologyGroups(result).map(g=>g.domain),['REAL_TIME','NARRATIVE_ORDER','UNKNOWN']);
  x.approved.editions[0].publicationStatus='PRIVATE';assert.throws(()=>deriveCatalog(x),/non-public/);x.approved.editions[0].publicationStatus='PUBLIC';x.approved.conflicts[0].recordRefs.push('missing');assert.throws(()=>deriveCatalog(x),/invalid conflict/);
+});
+
+test('all six populated upstream collections retain explicit public identities',()=>{
+ const x=input(),person=x.family.characters[0],cont=person.continuityId,src=person.sourceRefs,canonClass=person.canonClass,edition=person.edition,L={ko:'시험',en:'Fixture',ja:'試験'},base={publicationStatus:'PUBLIC',sourceRefs:src,continuityId:cont,canonClass,edition};
+ const a=x.atlas.realms[0],b=x.atlas.realms[1],ar={publicationStatus:'PUBLIC',canonClass:a.canonClass,sourceRefs:a.sourceRefs};
+ x.atlas.portals.push({...ar,id:'fixture-portal',from:a.id,to:b.id,direction:'DIRECTED',type:'EXPEDITION_PORTAL',access:'OPEN',conditions:L});
+ x.atlas.expeditions.push({...ar,id:'fixture-expedition',originRealmId:a.id,destinationRealmId:b.id,continuityId:a.continuityId,title:L,localizedSummary:L,status:'OBSERVED'});
+ x.family.characters.push({...person,id:'fixture-person',localizedName:L,name:'Fixture',aliases:['Fixture']});
+ x.family.organizations.push({...base,id:'fixture-org',localizedName:L,worldRefs:person.worldRefs});
+ x.family.affiliations.push({id:'fixture-affiliation',publicationStatus:'PUBLIC',sourceRefs:src,characterId:person.id,organizationId:'fixture-org',localizedRank:L,localizedRole:L,localizedDuties:L,status:'CURRENT',validFrom:null,validTo:null,continuityId:cont});
+ x.family.relationships.push({...base,id:'fixture-relationship',fromCharacterId:person.id,toCharacterId:'fixture-person',relationshipType:'COMPANION',direction:'UNDIRECTED',localizedDescription:L});
+ x.family.growthEvents.push({...base,id:'fixture-growth',characterRefs:[person.id],worldRefs:person.worldRefs,organizationRefs:['fixture-org'],eventType:'TEST',localizedTitle:L,localizedSummary:L,chronology:{kind:'STORY_ORDER',date:null,order:2,label:null}});
+ const d=deriveCatalog(x);for(const type of ['PORTAL','EXPEDITION','ORGANIZATION','AFFILIATION','RELATIONSHIP','GROWTH'])assert.equal(d.records.filter(r=>r.recordType===type).length,1);
+ assert(chronologyGroups(d).some(g=>g.domain==='NARRATIVE_ORDER'&&g.records[0].id==='growth:fixture-growth'));
+ x.family.affiliations[0].organizationId='missing';assert.throws(()=>deriveCatalog(x),/invalid endpoint/);
+});
+test('actual approved release entry and advanced filters preserve provenance',()=>{
+ const x=input();x.approved=read('data/akashic/public.json');const d=deriveCatalog(x),i=createIndex(d,'en');
+ assert(d.records.some(r=>r.id==='event:astra-v26-merge'&&r.chronology.timeDomain==='REAL_TIME'));
+ assert.equal(search(d,i,{type:'EVENT',event:'SOFTWARE_RELEASE',tag:'SOFTWARE_RELEASE',state:'CURRENT'}).total,1);
+ assert.equal(search(d,i,{character:'character:marie-asteria-public'}).total,1);
+ assert(search(d,i,{world:'realm:marie'}).results.some(x=>x.record.id==='world:marie'));
 });

@@ -362,6 +362,104 @@
                 "continuityId"
               ]
             }
+          },
+          {
+            "if": {
+              "properties": {
+                "recordType": {
+                  "const": "ORGANIZATION"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "worldRefs",
+                "continuityId"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "recordType": {
+                  "const": "AFFILIATION"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "characterRefs",
+                "organizationRefs",
+                "continuityId"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "recordType": {
+                  "const": "RELATIONSHIP"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "characterRefs",
+                "direction",
+                "continuityId"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "recordType": {
+                  "const": "PORTAL"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "worldRefs",
+                "direction",
+                "localizedSummary"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "recordType": {
+                  "const": "EXPEDITION"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "worldRefs",
+                "chronology",
+                "eventType"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "recordType": {
+                  "const": "GROWTH"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "characterRefs",
+                "worldRefs",
+                "organizationRefs",
+                "chronology",
+                "eventType",
+                "continuityId"
+              ]
+            }
           }
         ]
       }

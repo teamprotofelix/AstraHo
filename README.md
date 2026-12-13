@@ -179,3 +179,11 @@ Public knowledge archive · multilingual local search · source ledger · knowle
 ### Akashic public review evidence
 
 The previous verified candidate `7fb9c1f` passed 756 browser combinations, 8 CI jobs and public HTTPS checks. [Actual Chromium review images and reports (CI artifacts)](https://github.com/teamprotofelix/AstraHo/actions/runs/49136908677). The current candidate expands all 16 type registrations and separates chronological domains, public historical editions and explicit conflicts. No new fictional public records are invented. Latest results are required before release.
+
+### Original Akashic archive artwork
+
+| Night | Dawn |
+|---|---|
+| <img src="assets/akashic/akashic-night.webp" alt="Decorative golden knowledge network, dark theme"> | <img src="assets/akashic/akashic-dawn.webp" alt="Decorative blue and gold knowledge network, light theme"> |
+
+1280×360 lossless WebP; original non-canonical decorative geometry. Public software history is separated from fictional continuity. Actual review captures are produced by the CI image job; they are not concept art.

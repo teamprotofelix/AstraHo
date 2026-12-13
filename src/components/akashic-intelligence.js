@@ -19,17 +19,17 @@ export async function initAkashic(doc,win){
  const el=(tag,text,cls)=>{const n=doc.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n;};
  const btn=(text,fn)=>{const n=el('button',text);n.type='button';n.addEventListener('click',fn);return n;};
  const link=(text,url)=>{const parsed=new URL(url);if(parsed.protocol!=='https:'||parsed.username||parsed.password)throw Error('Unsafe Akashic link');const a=el('a',text);a.href=parsed.href;a.target='_blank';a.rel='noopener noreferrer';return a;};
- const defaults=()=>({version:1,favorites:[],recent:[],mode:'archive',selected:null});
- const restore=()=>{try{const s=JSON.parse(win.localStorage.getItem(KEY));if(s?.version!==1)return defaults();const ids=a=>[...new Set(Array.isArray(a)?a.filter(x=>byId.has(x)):[])].slice(0,100);return {version:1,favorites:ids(s.favorites),recent:ids(s.recent).slice(0,20),mode:modes.includes(s.mode)?s.mode:'archive',selected:byId.has(s.selected)?s.selected:null};}catch{return defaults();}};
+ const defaults=()=>({version:1,favorites:[],recent:[],mode:'archive',selected:null,filters:{}});
+ const restore=()=>{try{const s=JSON.parse(win.localStorage.getItem(KEY));if(s?.version!==1)return defaults();const ids=a=>[...new Set(Array.isArray(a)?a.filter(x=>byId.has(x)):[])].slice(0,100);return {version:1,favorites:ids(s.favorites),recent:ids(s.recent).slice(0,20),mode:modes.includes(s.mode)?s.mode:'archive',selected:byId.has(s.selected)?s.selected:null,filters:Object.fromEntries(Object.entries(s.filters&&typeof s.filters==='object'?s.filters:{}).filter(([k,v])=>['type','canon','continuity','source','world','character','organization','state','event','tag','sort'].includes(k)&&typeof v==='string'&&v.length<=200||k==='favoritesOnly'&&typeof v==='boolean'))};}catch{return defaults();}};
  let state=restore(),offset=0,composing=false,zoom=1,centerX=320,centerY=210;
  const panel=el('div',null,'akashic-panel'),tabs=el('div',null,'akashic-tools'),tools=el('div',null,'akashic-tools'),view=el('div',null,'akashic-view'),detail=el('article',null,'akashic-detail'),status=el('p'),saveStatus=el('p');
  status.setAttribute('role','status');saveStatus.setAttribute('role','status');detail.tabIndex=-1;
- const persist=()=>{try{win.localStorage.setItem(KEY,JSON.stringify(state));saveStatus.textContent='';}catch{saveStatus.textContent=L[19];}};
+ const persist=()=>{state.filters=Object.fromEntries(Object.entries(filterControls).map(([k,c])=>[k,c.value]));state.filters.favoritesOnly=fav.checked;try{win.localStorage.setItem(KEY,JSON.stringify(state));saveStatus.textContent='';}catch{saveStatus.textContent=L[19];}};
  const input=el('input');input.type='search';input.maxLength=200;
  const select=(values)=>{const s=el('select');for(const [value,name] of [['',L[10]],...values]){const o=el('option',name);o.value=value;s.append(o);}return s;};
  const type=select(RECORD_TYPES.map(x=>[x,x])),canon=select(['CANON','WORLD','BRANCH','SIMULATION','UNKNOWN'].map(x=>[x,x])),continuity=select([...new Set(catalog.records.map(r=>r.continuityId).filter(Boolean))].sort().map(x=>[x,x])),source=select(catalog.sources.map(x=>[x.id,x.title])),fav=el('input');fav.type='checkbox';
  const optionsFor=kind=>catalog.records.filter(r=>r.recordType===kind).map(r=>[r.id,loc(r.localizedTitle)]);
- const world=select(optionsFor('WORLD')),character=select(optionsFor('CHARACTER')),organization=select(optionsFor('ORGANIZATION')),recordState=select(RECORD_STATES.map(x=>[x,x])),event=select([...new Set(catalog.records.map(r=>r.eventType).filter(Boolean))].sort().map(x=>[x,x])),tag=select([...new Set(catalog.records.flatMap(r=>r.tags??[]))].sort().map(x=>[x,x])),sort=select([['relevance',A[7]],['title',A[8]],['real-time',A[9]]]);const extraControls=[world,character,organization,recordState,event,tag,sort];extraControls.forEach((c,i)=>c.dataset.akashicFilter=['world','character','organization','state','event','tag','sort'][i]);
+ const world=select(optionsFor('WORLD')),character=select(optionsFor('CHARACTER')),organization=select(optionsFor('ORGANIZATION')),recordState=select(RECORD_STATES.map(x=>[x,x])),event=select([...new Set(catalog.records.map(r=>r.eventType).filter(Boolean))].sort().map(x=>[x,x])),tag=select([...new Set(catalog.records.flatMap(r=>r.tags??[]))].sort().map(x=>[x,x])),sort=select([['relevance',A[7]],['title',A[8]],['real-time',A[9]]]);const extraControls=[world,character,organization,recordState,event,tag,sort];const filterControls={type,canon,continuity,source,world,character,organization,state:recordState,event,tag,sort};const applyFilters=()=>{for(const [k,c] of Object.entries(filterControls)){const v=state.filters?.[k];c.value=[...c.options].some(o=>o.value===v)?v:'';}fav.checked=state.filters?.favoritesOnly===true;};applyFilters();extraControls.forEach((c,i)=>c.dataset.akashicFilter=['world','character','organization','state','event','tag','sort'][i]);
  const wrap=(text,control)=>{const l=el('label',text);l.append(control);return l;};
  const reset=()=>{for(const c of [input,type,canon,continuity,source,...extraControls])c.value='';fav.checked=false;offset=0;};
  const choose=(id,focus=false)=>{if(!byId.has(id))return;state.selected=id;state.recent=[id,...state.recent.filter(x=>x!==id)].slice(0,20);persist();paintDetail();paintRecent();if(focus)detail.focus();};
@@ -39,6 +39,7 @@ export async function initAkashic(doc,win){
  const changed=()=>{offset=0;state.selected=null;paint();persist();};
  input.addEventListener('compositionstart',()=>composing=true);input.addEventListener('compositionend',()=>{composing=false;changed();});input.addEventListener('input',()=>{if(!composing)changed();});for(const c of [type,canon,continuity,source,fav,...extraControls])c.addEventListener('change',changed);
  const openRecord=(id)=>{if(!byId.has(id))return;reset();state.mode='archive';state.selected=id;paint();section.scrollIntoView({block:'start'});choose(id,true);};
+ const highlight=(element,value)=>{const text=String(value??''),needle=input.value.trim();if(!needle||needle.length>200){element.textContent=text;return;}const hay=text.toLowerCase(),q=needle.toLowerCase();if(hay.length!==text.length||q.length!==needle.length){element.textContent=text;return;}let from=0,at;while((at=hay.indexOf(q,from))>=0){element.append(doc.createTextNode(text.slice(from,at)),el('mark',text.slice(at,at+q.length)));from=at+q.length;}element.append(doc.createTextNode(text.slice(from)));};
  const recordButton=(id,description)=>{const b=btn(description??loc(byId.get(id)?.localizedTitle),()=>openRecord(id));b.dataset.akashicRecord=id;return b;};
  const related=id=>catalog.relations.filter(e=>e.from===id||e.to===id).map(e=>({edge:e,id:e.from===id?e.to:e.from}));
  function paintDetail(){
@@ -75,7 +76,7 @@ export async function initAkashic(doc,win){
   if(state.mode==='archive'){
    const result=search(catalog,index,{query:input.value,type:type.value,canon:canon.value,continuity:continuity.value,source:source.value,world:world.value,character:character.value,organization:organization.value,state:recordState.value,event:event.value,tag:tag.value,sort:sort.value,favorites:fav.checked?state.favorites:null,limit:12,offset});
    status.textContent=result.total+' '+L[18];if(!result.total)view.append(el('p',L[11]));
-   for(const {record:r,reasons} of result.results){const card=el('article',null,'akashic-card'),b=btn(loc(r.localizedTitle),()=>choose(r.id,true));b.dataset.akashicRecord=r.id;card.append(b,el('p',r.recordType+' · '+r.canonClass),el('p',loc(r.localizedSummary)));if(reasons.length)card.append(el('small',reasons.join(' · ')));view.append(card);}
+   for(const {record:r,reasons} of result.results){const card=el('article',null,'akashic-card'),b=btn(loc(r.localizedTitle),()=>choose(r.id,true));b.dataset.akashicRecord=r.id;const summary=el('p');b.textContent='';highlight(b,loc(r.localizedTitle));highlight(summary,loc(r.localizedSummary));card.append(b,el('p',r.recordType+' · '+r.canonClass),summary);if(reasons.length)card.append(el('small',reasons.join(' · ')));view.append(card);}
    if(offset>0)view.append(btn(L[16],()=>{offset=Math.max(0,offset-12);paint();}));if(offset+12<result.total)view.append(btn(L[17],()=>{offset+=12;paint();}));
   }else if(state.mode==='graph')graph();
   else if(state.mode==='sources'){for(const s of catalog.sources){const p=el('article',null,'akashic-card');p.append(recordButton(s.id,s.title),el('p',s.edition+' · '+s.publicationStatus),link(L[22],s.url),el('p',A[24]+': '+catalog.records.filter(r=>r.id!==s.id&&r.sourceRefs.includes(s.id)).length));view.append(p);}}
@@ -92,8 +93,8 @@ export async function initAkashic(doc,win){
  const recent=el('div',null,'akashic-recent');
  const paintRecent=()=>{recent.replaceChildren(el('h3',L[30]));for(const id of state.recent.slice(0,5))recent.append(recordButton(id));};
  panel.append(stats,el('p',L[20]),tabs,tools,status,view,detail,recent,saveStatus);section.append(panel);
- win.addEventListener('storage',e=>{if(e.key===KEY){state=restore();paint();}});
+ win.addEventListener('storage',e=>{if(e.key===KEY){state=restore();applyFilters();paint();}});
  doc.addEventListener('astra:open-akashic',e=>{if(byId.has(e.detail?.id))openRecord(e.detail.id);});
- const deep=new URL(win.location.href).searchParams.get('akashic');if(byId.has(deep)){state.selected=deep;state.mode='archive';}
+ const deep=new URL(win.location.href).searchParams.get('akashic');if(byId.has(deep)){reset();state.selected=deep;state.mode='archive';}
  paint();section.querySelector('.akashic-fallback')?.setAttribute('hidden','');section.dataset.ready='true';return {openRecord};
 }

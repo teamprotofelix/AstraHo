@@ -9,12 +9,13 @@
   "recordTypes": [
     "CHARACTER",
     "CONTINUITY",
+    "EVENT",
     "REALM_RELATION",
     "SOURCE",
     "WORLD"
   ],
-  "recordCount": 24,
-  "sourceCount": 2,
+  "recordCount": 26,
+  "sourceCount": 3,
   "availableResources": [
     "catalog.json",
     "graph.json",
@@ -23,10 +24,10 @@
     "index-ko.json"
   ],
   "contentDigests": {
-    "catalog.json": "ff5e2e4eb80d119f2122db9502fdf52c3eaf27a6e9a1319831d5a7f95299aec4",
-    "graph.json": "5963adb977a295fe8da7e7721499e73427f858de5b176d17a0882a38dba1019c",
-    "index-ko.json": "e01fab0c06f5e2a956cc0fd92dc94cf4643afb3512a5202bcce8f39c35e92d56",
-    "index-en.json": "235816f80f441d5bb806fb40fbbf054d4de46104f551d52198e3b3d460f34372",
-    "index-ja.json": "71df7e0cb1c7e81a6d1e6a140c07ee12f5308ecdce8a1c22c3cef60e10005463"
+    "catalog.json": "2fd377feda25a550869404ca200fa235a7585d10ddd34b4284cb30a7f4ae6218",
+    "graph.json": "1b2723c4e4a2d2676302ca9b8e38b321b0f80182f2c7606cac21b769432abb6d",
+    "index-ko.json": "fcce91ecfda23aef43a4793e27ff211ed71a261aa7d2416bb9af15869079f353",
+    "index-en.json": "8f618a2d2ce6fbc490626bf724aed8052bbcd35a4f500cd318b4d4391f64cc3e",
+    "index-ja.json": "87adbe308037fd50c06a73ee006715b286a949b2702191a4e41607b36f795cda"
   }
 }

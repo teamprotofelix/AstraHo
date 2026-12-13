@@ -65,6 +65,33 @@
       }
     },
     {
+      "id": "event:astra-v26-merge",
+      "fields": {
+        "title": [
+          "astra v2.6.0 merged into main",
+          "astra v2.6.0 を main にマージ",
+          "astra v2.6.0 운영 브랜치 병합"
+        ],
+        "alias": [],
+        "summary": [
+          "2026年12月13日、公開リポジトリの pr #6 が main にマージされました。ソフトウェア開発の履歴であり、世界内事件やサイトの配備成功を意味しません。",
+          "2026년 12월 13일 공개 저장소의 pr #6이 main에 병합되었습니다. 이 기록은 소프트웨어 개발 연혁이며 세계관 내부 사건 또는 실제 사이트 배포 성공을 뜻하지 않습니다.",
+          "public repository pr #6 was merged into main on december 13, 2026. this is software development history, not an in-world event or proof of website deployment."
+        ],
+        "tag": [
+          "software_release"
+        ],
+        "source": [
+          "astra v2.6.0 — pr #6 merge commit"
+        ],
+        "meta": [
+          "event",
+          "event:astra-v26-merge",
+          "unknown"
+        ]
+      }
+    },
+    {
       "id": "realm-relation:link-astra",
       "fields": {
         "title": [
@@ -419,6 +446,25 @@
           "realm:skuld",
           "unknown",
           "world"
+        ]
+      }
+    },
+    {
+      "id": "source:approved:astra-v26-merge",
+      "fields": {
+        "title": [
+          "astra v2.6.0 — pr #6 merge commit"
+        ],
+        "alias": [],
+        "summary": [],
+        "tag": [],
+        "source": [
+          "astra v2.6.0 — pr #6 merge commit"
+        ],
+        "meta": [
+          "source",
+          "source:approved:astra-v26-merge",
+          "unknown"
         ]
       }
     },
