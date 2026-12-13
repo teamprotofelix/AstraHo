@@ -105,6 +105,7 @@ def interactions(browser,url):
     expect(section).to_have_attribute('data-ygg-effects','off')
     context.set_offline(True)
     page.reload()
+    assert page.evaluate("""async()=>{for(const mode of ['dark','light']){const im=new Image();im.src='/assets/yggdrasil/constellation-'+mode+'.webp';await im.decode();if(im.naturalWidth!==960||im.naturalHeight!==540)return false;}return true;}""")
     expect(section).to_have_attribute('data-ygg-view','constellation')
     expect(section).to_have_attribute('data-ygg-effects','off')
     page.locator('.orb[data-realm="serena"]').focus()
@@ -170,22 +171,41 @@ def assert_release(page,directory,version):
 
 def switch_release(context,page,release,directory,version,url,old_version):
     # Keep an additional controlled tab alive to verify no forced activation.
-    old_dir=release['directory']
     other=context.new_page();other.goto(url)
     ready(other,old_version)
     release['directory']=directory
     page.evaluate('navigator.serviceWorker.getRegistration().then(r=>r.update())')
     page.wait_for_function('navigator.serviceWorker.getRegistration().then(r=>!!r.waiting)',timeout=30000)
-    assert_release_waiting=other.evaluate('navigator.serviceWorker.getRegistration().then(r=>!!r.waiting)')
-    assert assert_release_waiting
+    other.wait_for_function('navigator.serviceWorker.getRegistration().then(r=>!!r.waiting)',timeout=30000)
     assert controller_status(other)['version']==old_version
     page.close()
-    assert other.evaluate('navigator.serviceWorker.getRegistration().then(r=>!!r.waiting)')
+    other.wait_for_function('navigator.serviceWorker.getRegistration().then(r=>!!r.waiting)',timeout=30000)
     assert controller_status(other)['version']==old_version
+    # Identify the actual target worker before closing the final old tab.
+    target=None
+    for worker in reversed(context.service_workers):
+        try:
+            if worker.evaluate('self.ASTRA_PRECACHE?.version')==version:
+                target=worker
+                break
+        except Exception:
+            continue
+    assert target is not None, 'Target worker missing'
     other.close()
-    # Do not treat a registration-wide state observed by a waiting worker as
-    # proof that the new worker controls a document. A real navigation may
-    # cross the activation boundary; verify the controller before a reload.
+    # Activation is not complete until the target's own cache is the only
+    # release cache and its activation event has finished.
+    assert target.evaluate("""async()=>{
+      const hex=b=>Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('');
+      const prefix='astra-companion:'+self.location.origin+':';
+      const name=prefix+hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(self.ASTRA_PRECACHE))));
+      const deadline=Date.now()+30000;
+      while(Date.now()<deadline){
+        const names=(await caches.keys()).filter(k=>k.startsWith(prefix));
+        if(names.length===1&&names[0]===name&&!self.registration.waiting&&self.registration.active?.state==='activated')return true;
+        await new Promise(r=>setTimeout(r,50));
+      }
+      return false;
+    }"""), 'Target worker failed to activate and retire old cache'
     page=context.new_page()
     first=page.goto(url)
     try:
@@ -195,8 +215,8 @@ def switch_release(context,page,release,directory,version,url,old_version):
         }""",timeout=30000)
         before=controller_status(page)
         print('First navigation',version,'HTTP',first.status,'controller',before)
-        # Reload after the activated controller takes over, as required by the
-        # existing Companion update contract. The target version is mandatory.
+        assert before.get('ready') is True and before.get('version')==version,before
+        assert_release(page,directory,version)
         page.reload()
         assert_release(page,directory,version)
         return page

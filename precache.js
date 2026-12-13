@@ -88,6 +88,14 @@ self.ASTRA_PRECACHE = {
       "1907e332ea2dcc5ec3232b4487fa057e2a0391e4"
     ],
     [
+      "assets/yggdrasil/constellation-dark.webp",
+      "76ee8138119160dcf3991db7af02dc96b2b61c39"
+    ],
+    [
+      "assets/yggdrasil/constellation-light.webp",
+      "1167165d8d90cee5b8c61da4c4204091963a2dad"
+    ],
+    [
       "en/index.html",
       "5e63f0b1de71751213ef51740f2deaa83ed51fc3"
     ],
@@ -157,7 +165,7 @@ self.ASTRA_PRECACHE = {
     ],
     [
       "styles.css",
-      "f44a646c783f546e20ec154dd62d1ed4244de4e9"
+      "b0f30af75c952188a18d2bf062599fc85f7512d4"
     ]
   ]
 };

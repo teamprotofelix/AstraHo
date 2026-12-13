@@ -10,7 +10,13 @@
 
 ## Living Yggdrasil · The World Tree Awakens.
 
-공식 세계수의 SVG 에너지 경로와 심장, 별자리 모드, 효과 설정 및 즐겨찾기 표시. 신규 Chromium 화면 및 측정 자료는 PR의 CI browser-regression artifact로 제공하도록 테스트를 구성했습니다. [설계 및 제한사항](docs/YGGDRASIL.md).
+공식 세계수의 SVG 에너지 경로와 심장, 별자리 모드, 효과 설정 및 즐겨찾기 표시. 신규 Chromium 화면 및 측정 자료는 [PR #4의 CI browser-regression artifact](https://github.com/teamprotofelix/AstraHo/pull/4/checks)로 제공합니다. 아래는 실제 인터페이스 캡처가 아닌 별자리 모드용 배경 자산입니다.
+
+| Celestial Night background | Celestial Dawn background |
+|---|---|
+| <img src="assets/yggdrasil/constellation-dark.webp" alt="Dark constellation background" width="480"> | <img src="assets/yggdrasil/constellation-light.webp" alt="Light constellation background" width="480"> |
+
+ [설계 및 제한사항](docs/YGGDRASIL.md).
 
 ## Celestial Interface · A New Light for Infinite Worlds
 

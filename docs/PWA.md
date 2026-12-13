@@ -19,3 +19,5 @@ Use **Repair offline content** while online to restore missing resources for the
 ## Living Yggdrasil release transition
 
 The optional graphics module remains part of the verified app shell. ASTRA_STATUS now reports the release cache identity and missing paths; status requests are tied to the controller that sent them and refreshed on controller changes, readiness, page restore and visibility. The real archived-release test checks that the last old tab retains its old controller, then checks the new document after activation and reload, hashes all cached resources, checks the served app module, verifies offline mode and preserves Companion/theme settings in both directions. No forced skipWaiting is introduced. CI failure diagnostics are written to test-results.
+
+The transition test waits for each tab's own registration view to reflect the waiting worker, then verifies the target worker retires the old cache before reopening. It requires the correct controller on the initial navigation and again after reload. Both constellation WebP assets are required cache entries and are decoded while offline.

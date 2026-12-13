@@ -199,3 +199,7 @@ html{scroll-padding-top:calc(var(--header-height-actual,var(--header-height)) + 
 :root[data-theme="light"] .tree-section[data-ygg-view="constellation"] .ygg-flow{filter:brightness(.56)}
 .ygg-controls button[aria-pressed="true"]{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:530px){.tree-section[data-ygg-view="constellation"] .orb__label{max-width:76px}.tree-section[data-ygg-view="constellation"] .orb{width:clamp(42px,12%,60px)}}
+
+/* Optimized constellation artwork; the SVG and HTML remain interactive. */
+.tree-section[data-ygg-view="constellation"] .tree-stage{background:radial-gradient(ellipse,transparent 32%,rgba(7,14,30,.20) 60%,transparent 75%),url("assets/yggdrasil/constellation-dark.webp") center/cover no-repeat}
+:root[data-theme="light"] .tree-section[data-ygg-view="constellation"] .tree-stage{background:radial-gradient(ellipse,transparent 40%,rgba(238,244,251,.22) 72%),url("assets/yggdrasil/constellation-light.webp") center/cover no-repeat}
