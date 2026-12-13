@@ -170,5 +170,32 @@ try:
             page.goto(url+lang+'/',wait_until='networkidle')
             screenshot_webp(page,f'locale-{lang}.webp')
             page.close()
+        # Companion: a genuine offline browser context, not a simulated UI flag.
+        context=browser.new_context(viewport={'width':390,'height':844},reduced_motion='reduce')
+        page=context.new_page()
+        page.goto(url)
+        page.wait_for_function("navigator.serviceWorker.controller !== null", timeout=30000)
+        expect(page.locator('#my-universe')).to_contain_text('오프라인 콘텐츠 준비 완료',timeout=30000)
+        button=page.locator('.companion-card button').first
+        button.click()
+        expect(button).to_have_attribute('aria-pressed','true')
+        page.locator('.orb[data-realm="marie"]').focus()
+        assert page.evaluate("JSON.parse(localStorage.getItem('astra.companion.v1')).recents.length") == 0
+        page.route('https://marie.moip.ai.kr/**',lambda route:route.abort())
+        with context.expect_page() as popup:
+            page.locator('.realm-card').first.click()
+        popup.value.close()
+        assert page.evaluate("JSON.parse(localStorage.getItem('astra.companion.v1')).recents[0].worldId")=='marie'
+        context.set_offline(True)
+        for language in ('','en/','ja/'):
+            page.goto(url+language)
+            expect(page.locator('.realm-card')).to_have_count(6)
+            expect(page.locator('.companion-card button').first).to_have_attribute('aria-pressed','true')
+            page.evaluate("Promise.all([...document.images].map(i=>{i.loading='eager';return i.decode()}))")
+        page.locator('.companion-card button').first.click()
+        expect(page.locator('.companion-card button').first).to_have_attribute('aria-pressed','false')
+        context.set_offline(False)
+        context.close()
+        print('PASS Companion offline, three languages, favorites and real link activation')
         browser.close()
 finally: server.shutdown()
