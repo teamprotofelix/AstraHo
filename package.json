@@ -9,10 +9,10 @@
   "scripts": {
     "dev": "python3 -m http.server 8000 --bind 127.0.0.1",
     "build": "python3 tools/validate_site.py --catalog-only && node tools/build.mjs && node tools/generate-precache.mjs",
-    "lint": "node --check app.js && node --check src/core/catalog.js && node --check src/components/world-tree.js && node --check src/components/world-preview.js && node --check tools/build.mjs && node --check tools/render.mjs && node --check src/core/preferences.js && node --check src/core/theme.js && node --check src/core/theme-bootstrap.js && node --check src/core/translations.js && node --check src/components/navigation.js && node --check tools/localize.mjs && node --check sw.js && node --check src/core/pwa.js && node --check src/core/companion-storage.js && node --check src/components/my-universe.js && node --check tools/generate-precache.mjs",
+    "lint": "node --check app.js && node --check src/core/catalog.js && node --check src/components/world-tree.js && node --check src/components/world-preview.js && node --check tools/build.mjs && node --check tools/render.mjs && node --check src/core/preferences.js && node --check src/core/theme.js && node --check src/core/theme-bootstrap.js && node --check src/core/translations.js && node --check src/components/navigation.js && node --check tools/localize.mjs && node --check sw.js && node --check tools/rollback-sw.js && node --check src/core/pwa.js && node --check src/core/companion-storage.js && node --check src/components/my-universe.js && node --check tools/generate-precache.mjs",
     "validate": "node tools/build.mjs --check && node tools/generate-precache.mjs --check && python3 tools/validate_site.py",
     "test": "node --test tests/unit/*.test.mjs && python3 -m unittest discover -s tests/unit -p 'test_*.py'",
-    "test:e2e": "python3 tests/e2e/test_browser.py",
+    "test:e2e": "python3 tests/e2e/test_browser.py && python3 tests/e2e/test_pre_pwa_rollback.py",
     "verify": "npm run lint && npm run validate && npm test && npm run test:e2e"
   }
 }

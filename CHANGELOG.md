@@ -3,6 +3,7 @@
 ## v2.3.0 (Draft; verification pending)
 - Added: local Companion data, favorites, recent link openings, install assistance and version-verified app shell.
 - Added: Offline Sanctuary artwork, official standard and maskable icons, Apple touch icon, localized status and cache repair.
+- Fixed: rolling back to the pre-PWA v2.2.0 release replaces the Companion worker, clears its caches, and reloads earlier site files while preserving browser personalization.
 - Verification: browser tests cover installability, two-tab synchronization, missing cache entries, offline locale navigation, updates and rollback.
 
 ## v2.2.0

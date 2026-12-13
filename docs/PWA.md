@@ -8,6 +8,8 @@ Chromium-family browsers can use the in-page install button when available, or t
 
 The active worker serves its own release, including while online. When the update notice appears, close all old controlled ASTRA tabs and app windows to allow the new worker to activate. If a deployment or rollback is incomplete, the current worker keeps serving its verified release.
 
+Rolling back to v2.2.0 uses a [replacement service worker](DEPLOYMENT.md#pwa-이전-버전으로-롤백). Once the last controlled tab or app closes, the replacement clears the Companion caches and reloads same-origin files from the network for existing registrations. Favorites and journey settings are available when Companion is deployed again.
+
 ## Cache and personalization
 
 `npm run build` records Git blob SHA-1 identifiers for every runtime resource. The worker verifies the response bytes before populating an origin-scoped, release-specific cache. These hashes detect inconsistent deployment files. Publisher authentication relies on HTTPS and the site's deployment controls.

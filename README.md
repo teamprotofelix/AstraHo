@@ -62,7 +62,7 @@ flowchart TD
 
 World Catalog → Schema Validation → Static Build → World Tree Interface → GitHub Pages
 
-외부 CDN·계정·런타임 API 없이 동작한다. 세계수와 갤러리 링크는 JS가 없어도 이용할 수 있다. 오프라인 PWA는 v2.3.0 계획이다.
+외부 CDN·계정·런타임 API 없이 동작한다. 세계수와 갤러리 링크는 JS가 없어도 이용할 수 있다. Companion은 출시 버전별 오프라인 캐시를 사용하며 [PWA 이전 버전으로 되돌리는 절차](docs/DEPLOYMENT.md#pwa-이전-버전으로-롤백)를 제공한다.
 
 ## Development · 개발
 
