@@ -80,7 +80,7 @@ def run():
             im.verify()
     assert (ROOT/'CNAME').read_text().strip()=='astra.moip.ai.kr'
     assert (ROOT/'.nojekyll').exists()
-    assert any(t=='meta' and a.get('http-equiv')=='Content-Security-Policy' and "connect-src 'none'" in a['content'] for t,a in p.tags)
+    assert any(t=='meta' and a.get('http-equiv')=='Content-Security-Policy' and "connect-src 'self'" in a['content'] and "worker-src 'self'" in a['content'] and 'unsafe-inline' not in a['content'] and 'unsafe-eval' not in a['content'] for t,a in p.tags)
     for f in ('robots.txt','sitemap.xml','README.md','assets/og-cover.jpg'): assert (ROOT/f).is_file()
     assert (ROOT/'assets/world-tree.webp').stat().st_size>250000
     print('PASS: catalog, links, assets, original artwork hashes, CSP, manifest and production domain')
