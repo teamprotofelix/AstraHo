@@ -8,6 +8,10 @@ from playwright.sync_api import sync_playwright,expect
 from PIL import Image
 from test_yggdrasil import ROOT,OUT,Handler,ready,assert_release,switch_release
 BASE='c23eafa3ef545329c4d8d88b02634442ebbbdda1'
+def assert_no_overflow(page,case):
+    diagnostic=page.evaluate("""()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,offenders:[...document.querySelectorAll('body *')].filter(e=>e.getClientRects().length).map(e=>{const r=e.getBoundingClientRect();return {tag:e.tagName,id:e.id,cls:typeof e.className==='string'?e.className:'svg',left:Math.round(r.left),right:Math.round(r.right),width:Math.round(r.width),scroll:e.scrollWidth,client:e.clientWidth}}).filter(x=>x.right>innerWidth+1||x.left< -1).slice(0,30)})""")
+    assert diagnostic['scroll']<=diagnostic['width'],(case,diagnostic)
+
 def matrix(browser,url):
     count=0
     for width in (320,390,768,1280,1440,1920):
@@ -22,7 +26,7 @@ def matrix(browser,url):
                 for mode in ('archive','bonds','organization','growth'):
                     b=s.locator(f'[data-family-mode={mode}]');b.click();expect(b).to_have_attribute('aria-pressed','true')
                     expect(s.locator('[data-family-id]')).to_have_count(1)
-                    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(width,lang,theme,mode)
+                    assert_no_overflow(page,(width,lang,theme,mode))
                     count+=1
                     if width in (390,1440) and lang=='ko' and theme in ('light','dark'):
                         s.locator('[data-family-id]').click()
@@ -44,7 +48,8 @@ def interactions(browser,url):
     other.get_by_role('button',name='초기화',exact=True).click();expect(s.locator('input[type=search]')).to_have_value('');second.close()
     s.locator('[data-family-id]').click()
     s.locator('[data-family-mode=bonds]').click();expect(s.locator('svg [role=button]')).to_have_count(1)
-    s.locator('.family-profile button').last.click()
+    expect(s.locator('.family-profile [data-family-atlas]')).to_have_count(1)
+    s.locator('.family-profile [data-family-atlas]').click()
     atlas=page.locator('#world-atlas');expect(atlas).to_have_attribute('data-ready','true')
     expect(atlas.locator('.atlas-node[data-selected=true]')).to_have_count(1)
     atlas.locator('.atlas-detail button').filter(has_text='관련 공개 인물 보기').click()
@@ -110,10 +115,10 @@ def main():
                 with tarfile.open(fileobj=io.BytesIO(archive)) as t:t.extractall(previous,filter='data')
                 release['directory']=previous
                 context=browser.new_context();page=context.new_page();page.goto(url);ready(page,'2.5.0');assert_release(page,previous,'2.5.0')
-                page=switch_release(context,page,release,ROOT,'2.6.1',url,'2.5.0')
+                page=switch_release(context,page,release,ROOT,'2.7.0',url,'2.5.0')
                 context.set_offline(True);page.goto(url+'#family-of-stars');expect(page.locator('#family-of-stars')).to_have_attribute('data-ready','true');context.set_offline(False)
-                page=switch_release(context,page,release,previous,'2.5.0',url,'2.6.1')
-                page=switch_release(context,page,release,ROOT,'2.6.1',url,'2.5.0')
+                page=switch_release(context,page,release,previous,'2.5.0',url,'2.7.0')
+                page=switch_release(context,page,release,ROOT,'2.7.0',url,'2.5.0')
                 context.close()
             browser.close()
     finally:server.shutdown()

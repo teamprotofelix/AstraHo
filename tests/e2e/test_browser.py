@@ -268,7 +268,7 @@ try:
         next_css=original_css+b'\n/* update test */\n'
         precache=(ROOT/'precache.js').read_text()
         manifest=json.loads(precache.split(' = ',1)[1].strip().removesuffix(';'))
-        manifest['version']='2.6.2'
+        manifest['version']='2.7.1'
         for entry in manifest['files']:
             if entry[0]=='styles.css':
                 entry[1]=hashlib.sha1(b'blob '+str(len(next_css)).encode()+b'\0'+next_css).hexdigest()
@@ -284,7 +284,7 @@ try:
         page.goto(url)
         wait_for_worker(page,'navigator.serviceWorker.getRegistration().then(reg => !!reg?.active && !reg.waiting)')
         page.reload()
-        expect(page.get_by_text('오프라인 콘텐츠 준비 완료 · v2.6.2')).to_be_visible(timeout=30000)
+        expect(page.get_by_text('오프라인 콘텐츠 준비 완료 · v2.7.1')).to_be_visible(timeout=30000)
         assert page.evaluate("fetch('/styles.css').then(r=>r.text()).then(css=>css.includes('update test'))")
 
         # A partially published rollback must never replace the active release.
@@ -299,7 +299,7 @@ try:
             if(worker.state==='redundant'||worker.state==='installed')resolve(worker.state==='redundant');
           }));
         }""")
-        expect(page.get_by_text('오프라인 콘텐츠 준비 완료 · v2.6.2')).to_be_visible()
+        expect(page.get_by_text('오프라인 콘텐츠 준비 완료 · v2.7.1')).to_be_visible()
         assert page.evaluate("fetch('/styles.css').then(r=>r.text()).then(css=>css.includes('update test'))")
         # A rejected candidate must not leave a partial cache or replace the active worker.
         assert page.evaluate("(async()=>{const names=(await caches.keys()).filter(k=>k.startsWith('astra-companion:'));return names.length===1})()")
@@ -313,7 +313,7 @@ try:
         page.goto(url)
         wait_for_worker(page,'navigator.serviceWorker.getRegistration().then(reg => !!reg?.active && !reg.waiting)')
         page.reload()
-        expect(page.get_by_text('오프라인 콘텐츠 준비 완료 · v2.6.1')).to_be_visible(timeout=30000)
+        expect(page.get_by_text('오프라인 콘텐츠 준비 완료 · v2.7.0')).to_be_visible(timeout=30000)
         assert page.evaluate("fetch('/styles.css').then(r=>r.text()).then(css=>!css.includes('update test'))")
         context.close()
         print('PASS Companion installable manifest, cache repair, two tabs, update and rollback')

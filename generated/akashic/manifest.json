@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "targetReleaseVersion": "2.7.0",
+  "supportedLanguages": [
+    "ko",
+    "en",
+    "ja"
+  ],
+  "recordTypes": [
+    "CHARACTER",
+    "CONTINUITY",
+    "EVENT",
+    "REALM_RELATION",
+    "SOURCE",
+    "WORLD"
+  ],
+  "recordCount": 30,
+  "sourceCount": 4,
+  "availableResources": [
+    "catalog.json",
+    "graph.json",
+    "index-en.json",
+    "index-ja.json",
+    "index-ko.json"
+  ],
+  "contentDigests": {
+    "catalog.json": "24371c504110955d3270971226f4972e3505291c5078e7f62b853e12a34973fc",
+    "graph.json": "e1a133efcf4dfdff5aef65efe84422f7b291123ef2714fedb12f31f977d221f3",
+    "index-ko.json": "b967357fd79cca3d96f28b4985890113a3457d9ee09cfeec66467bd77da48922",
+    "index-en.json": "543f0688ae0c452a9625fbf90fe0d1be098e0db3906b56ac1e0489250a2efa2b",
+    "index-ja.json": "13bf5791824c2d323133d9dff53a6b91b8d78c383db60d90e123ba50b3dc68c8"
+  }
+}

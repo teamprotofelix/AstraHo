@@ -4,7 +4,7 @@
   <p><strong>One Tree. Infinite Worlds. Eternal Memories.</strong></p>
   <p>하나의 세계수. 무한한 세계. 영원한 기억.</p>
   <p><a href="https://astra.moip.ai.kr/">공식 포털 · Explore the Worlds</a></p>
-  <p>v2.6.1 · Celestial Portals (review candidate) · v2.6.0 merged PR #6 · Vanilla JavaScript · Static Web · GitHub Pages</p>
+  <p>v2.6.1 · Celestial Portals (merged PR #8) · v2.7.0 review candidate · Vanilla JavaScript · Static Web · GitHub Pages</p>
   <p><a href="https://github.com/teamprotofelix/AstraHo/actions/workflows/ci.yml"><img src="https://github.com/teamprotofelix/AstraHo/actions/workflows/ci.yml/badge.svg" alt="ASTRA CI"></a></p>
 </div>
 
@@ -116,8 +116,8 @@ npm run verify
 | v2.3.0 | ASTRA Companion | PWA·개인화 (완료) |
 | v2.4.0 | Living Yggdrasil | 동적 세계수 (완료) |
 | v2.5.0 | World Atlas | 세계 지도 (merged PR #5) |
-| v2.6.0 | The Family of Stars | 승무원 아카이브 (Draft PR #6) |
-| v2.7.0 | Akashic Intelligence | 기록 검색 (계획) |
+| v2.6.0 | The Family of Stars | 승무원 아카이브 (merged PR #6) |
+| v2.7.0 | Akashic Intelligence | 공개 기록 검색·연대기·판본·정전 관제 (PR #7 검토 중) |
 | v2.8.0 | Persistent Voyage | 항해 기억 (계획) |
 | v2.9.0 | Dimensional Yggdrasil | 선택형 3D (계획) |
 | v3.0.0 | The Living World Ecosystem | 통합 생태계 (계획) |
@@ -147,7 +147,7 @@ Initial public graph, SVG realm/portal/expedition views, search, filters and rou
 |---|---|
 | <img src="assets/readme/atlas-en.webp" width="480" alt="Actual English Atlas"> | <img src="assets/readme/atlas-ja.webp" width="480" alt="Actual Japanese Atlas"> |
 
-Captures were produced from the candidate stylesheet by Chromium in [CI run 49107197479](https://github.com/teamprotofelix/AstraHo/actions/runs/49107197479), not from a design mockup. [Review site](https://astra-pr.moip.ai.kr/#world-atlas).
+Captures were produced from the candidate stylesheet by Chromium in [CI run 49107197479](https://github.com/teamprotofelix/AstraHo/actions/runs/49107197479), not from a design mockup.
 
 ```mermaid
 flowchart LR
@@ -181,3 +181,21 @@ Every Star Has a Name. Every Soul Has a Story. Four views, source-based profiles
 | <img src="assets/readme/family-desktop.webp" width="480" alt="Actual desktop Family archive"> | <img src="assets/readme/family-mobile.webp" width="260" alt="Actual mobile Family bonds"> |
 
 Generated from candidate runtime with the new artwork in [CI run 49116547940](https://github.com/teamprotofelix/AstraHo/actions/runs/49116547940). Only the public simulation record appears; synthetic graph fixtures never enter public data.
+
+## Akashic Intelligence — v2.7.0 review candidate
+
+<img src="assets/akashic/knowledge-network.svg" alt="Original decorative celestial knowledge network, not canonical artwork">
+
+Public knowledge archive · multilingual local search · source ledger · knowledge graph · independent continuity. Static resources: [manifest](generated/akashic/manifest.json), [catalog](generated/akashic/catalog.json), [graph](generated/akashic/graph.json). [Implementation status](docs/AKASHIC_INTELLIGENCE.md). Draft; no production release claimed.
+
+### Akashic public review evidence
+
+The previous verified candidate `7fb9c1f` passed 756 browser combinations, 8 CI jobs and public HTTPS checks. [Actual Chromium review images and reports (CI artifacts)](https://github.com/teamprotofelix/AstraHo/actions/runs/49136908677). The current candidate expands all 16 type registrations and separates chronological domains, public historical editions and explicit conflicts. No new fictional public records are invented. Latest results are required before release.
+
+### Original Akashic archive artwork
+
+| Night | Dawn |
+|---|---|
+| <img src="assets/akashic/akashic-night.webp" alt="Decorative golden knowledge network, dark theme"> | <img src="assets/akashic/akashic-dawn.webp" alt="Decorative blue and gold knowledge network, light theme"> |
+
+1280×360 lossless WebP; original non-canonical decorative geometry. Public software history is separated from fictional continuity. Actual review captures are produced by the CI image job; they are not concept art.

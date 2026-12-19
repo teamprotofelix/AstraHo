@@ -32,18 +32,19 @@
   <script type="module" src="app.js"></script>
   <title>ASTRA — The World Tree · 세계의 관문</title>
   <link rel="stylesheet" href="src/components/family-of-stars.css">
+  <link rel="stylesheet" href="src/components/akashic-intelligence.css">
 </head>
 <body id="top">
   <a class="skip-link" href="#worlds">세계 목록으로 건너뛰기</a>
   <div class="spacegrain" aria-hidden="true"></div>
   <header class="site-header">
-    <a class="brand" href="#top" aria-label="아스트라 세계수 처음으로">
+    <a class="brand" href="#top" aria-description="ASTRA LIVING WORLDS — 아스트라 세계수 처음으로">
       <img src="assets/original-emblem.webp" alt="" width="56" height="56">
       <span class="brand__word">ASTRA<span>LIVING WORLDS</span></span>
     </a>
     <button class="menu-toggle" type="button" aria-controls="celestial-nav" aria-expanded="false" hidden>메뉴</button>
     <nav class="nav" id="celestial-nav" aria-label="페이지 이동">
-      <a href="#top">홈</a><a href="#tree">세계수</a><a href="#world-atlas">세계관 지도</a><a href="#family-of-stars">별의 가족</a><a class="nav__highlight" href="#worlds">세계 탐험</a><a href="#about">프로젝트 소개</a>
+      <a href="#top">홈</a><a href="#tree">세계수</a><a href="#world-atlas">세계관 지도</a><a href="#family-of-stars">별의 가족</a><a href="#akashic-intelligence">아카식 기록관</a><a class="nav__highlight" href="#worlds">세계 탐험</a><a href="#about">프로젝트 소개</a>
       <div class="settings">
         <div class="language-links" aria-label="언어 선택"><a href="/" hreflang="ko" lang="ko" data-language="ko" aria-current="page">한국어</a><a href="/en/" hreflang="en" lang="en" data-language="en">English</a><a href="/ja/" hreflang="ja" lang="ja" data-language="ja">日本語</a></div>
         <label class="theme-control" hidden>테마 선택 <select id="theme-select"><option value="light">☀ 라이트</option><option value="dark">☾ 다크</option><option value="system">▣ 시스템</option></select><span id="resolved-theme" aria-live="polite"></span></label>
@@ -101,13 +102,13 @@
         <div class="portal-detail__actions"><a class="portal-detail__visit" id="realm-visit" href="#worlds">세계 보기 <span aria-hidden="true">↗</span></a></div>
       </div>
       <div class="gate-index" aria-label="세계 바로 가기">
-        <a class="world-gate world-gate--myrmyl" href="https://myrmyl.moip.ai.kr/" target="_blank" rel="noopener noreferrer" data-realm="myrmyl" aria-label="미르의 신전 방문하기 (새 탭)"><img src="assets/portal-myrmyl.webp" width="600" height="400" alt="" fetchpriority="low" loading="lazy" decoding="async"><span class="world-gate__caption">미르의 신전 <span aria-hidden="true">↗</span></span></a>
-        <a class="world-gate world-gate--marie" href="https://marie.moip.ai.kr/" target="_blank" rel="noopener noreferrer" data-realm="marie" aria-label="마리 월드 방문하기 (새 탭)"><img src="assets/portal-marie.webp" width="600" height="400" alt="" fetchpriority="low" loading="lazy" decoding="async"><span class="world-gate__caption">마리 <span aria-hidden="true">↗</span></span></a>
-        <a class="world-gate world-gate--astraho" href="https://astraho.moip.ai.kr/" target="_blank" rel="noopener noreferrer" data-realm="astraho" aria-label="아스트라호 월드 방문하기 (새 탭)"><img src="assets/portal-astraho.webp" width="600" height="400" alt="" fetchpriority="low" loading="lazy" decoding="async"><span class="world-gate__caption">아스트라호 <span aria-hidden="true">↗</span></span></a>
-        <a class="world-gate world-gate--skuld" href="https://skuldlab.moip.ai.kr/" target="_blank" rel="noopener noreferrer" data-realm="skuld" aria-label="스쿨드 랩 방문하기 (새 탭)"><img src="assets/portal-skuld.webp" width="600" height="400" alt="" fetchpriority="low" loading="lazy" decoding="async"><span class="world-gate__caption">스쿨드 <span aria-hidden="true">↗</span></span></a>
-        <a class="world-gate world-gate--astra" href="https://protofelix.moip.ai.kr/astra/" target="_blank" rel="noopener noreferrer" data-realm="astra" aria-label="아스트라호 오리진 방문하기 (새 탭)"><img src="assets/portal-astra.webp" width="600" height="400" alt="" fetchpriority="low" loading="lazy" decoding="async"><span class="world-gate__caption">오리진 <span aria-hidden="true">↗</span></span></a>
-        <a class="world-gate world-gate--serena" href="https://protofelix.moip.ai.kr/serena/" target="_blank" rel="noopener noreferrer" data-realm="serena" aria-label="세레나의 서재 방문하기 (새 탭)"><img src="assets/portal-serena.webp" width="600" height="400" alt="" fetchpriority="low" loading="lazy" decoding="async"><span class="world-gate__caption">세레나 <span aria-hidden="true">↗</span></span></a>
-        <a class="world-gate world-gate--observatory" href="https://protofelix.moip.ai.kr/observatory/" target="_blank" rel="noopener noreferrer" data-realm="observatory" aria-label="별빛 전망대 방문하기 (새 탭)"><img src="assets/portal-observatory.webp" width="600" height="400" alt="" fetchpriority="low" loading="lazy" decoding="async"><span class="world-gate__caption">전망대 <span aria-hidden="true">↗</span></span></a>
+        <a class="world-gate world-gate--myrmyl" href="https://myrmyl.moip.ai.kr/" target="_blank" rel="noopener noreferrer" data-realm="myrmyl" aria-description="미르의 신전 방문하기 (새 탭)"><img src="assets/portal-myrmyl.webp" width="600" height="400" alt="" fetchpriority="low" loading="lazy" decoding="async"><span class="world-gate__caption">미르의 신전 <span aria-hidden="true">↗</span></span></a>
+        <a class="world-gate world-gate--marie" href="https://marie.moip.ai.kr/" target="_blank" rel="noopener noreferrer" data-realm="marie" aria-description="마리 월드 방문하기 (새 탭)"><img src="assets/portal-marie.webp" width="600" height="400" alt="" fetchpriority="low" loading="lazy" decoding="async"><span class="world-gate__caption">마리 <span aria-hidden="true">↗</span></span></a>
+        <a class="world-gate world-gate--astraho" href="https://astraho.moip.ai.kr/" target="_blank" rel="noopener noreferrer" data-realm="astraho" aria-description="아스트라호 월드 방문하기 (새 탭)"><img src="assets/portal-astraho.webp" width="600" height="400" alt="" fetchpriority="low" loading="lazy" decoding="async"><span class="world-gate__caption">아스트라호 <span aria-hidden="true">↗</span></span></a>
+        <a class="world-gate world-gate--skuld" href="https://skuldlab.moip.ai.kr/" target="_blank" rel="noopener noreferrer" data-realm="skuld" aria-description="스쿨드 랩 방문하기 (새 탭)"><img src="assets/portal-skuld.webp" width="600" height="400" alt="" fetchpriority="low" loading="lazy" decoding="async"><span class="world-gate__caption">스쿨드 <span aria-hidden="true">↗</span></span></a>
+        <a class="world-gate world-gate--astra" href="https://protofelix.moip.ai.kr/astra/" target="_blank" rel="noopener noreferrer" data-realm="astra" aria-description="아스트라호 오리진 방문하기 (새 탭)"><img src="assets/portal-astra.webp" width="600" height="400" alt="" fetchpriority="low" loading="lazy" decoding="async"><span class="world-gate__caption">오리진 <span aria-hidden="true">↗</span></span></a>
+        <a class="world-gate world-gate--serena" href="https://protofelix.moip.ai.kr/serena/" target="_blank" rel="noopener noreferrer" data-realm="serena" aria-description="세레나의 서재 방문하기 (새 탭)"><img src="assets/portal-serena.webp" width="600" height="400" alt="" fetchpriority="low" loading="lazy" decoding="async"><span class="world-gate__caption">세레나 <span aria-hidden="true">↗</span></span></a>
+        <a class="world-gate world-gate--observatory" href="https://protofelix.moip.ai.kr/observatory/" target="_blank" rel="noopener noreferrer" data-realm="observatory" aria-description="별빛 전망대 방문하기 (새 탭)"><img src="assets/portal-observatory.webp" width="600" height="400" alt="" fetchpriority="low" loading="lazy" decoding="async"><span class="world-gate__caption">전망대 <span aria-hidden="true">↗</span></span></a>
       </div>
     </section>
 
@@ -125,31 +126,31 @@
         <p class="section-heading__copy">각 열매는 하나의 세계를 품고 있습니다. 좋아하는 세계를 선택해 여행을 시작하세요.</p>
       </div>
       <div class="realm-grid">
-        <a class="realm-card realm-card--marie" href="https://marie.moip.ai.kr/" target="_blank" rel="noopener noreferrer" aria-label="마리 월드 방문하기 (새 탭)">
+        <a class="realm-card realm-card--marie" href="https://marie.moip.ai.kr/" target="_blank" rel="noopener noreferrer" aria-description="마리 월드 방문하기 (새 탭)">
           <span class="realm-card__visual"><img src="assets/fruit-marie.webp" alt="" width="1254" height="1254" loading="lazy" decoding="async"><span class="realm-card__number">01 / 07</span></span>
           <span class="realm-card__body"><span class="realm-card__theme">LIFE &amp; VOYAGE</span><span class="realm-card__name">Marie World</span><span class="realm-card__ko">마리와 함께하는 작은 우주</span><span class="realm-card__desc">마리의 우주선을 탐험하고 항해일지를 읽으며, 우리만의 별빛 여행을 시작해요.</span><span class="realm-card__cta">세계로 들어가기 <span aria-hidden="true">↗</span></span></span>
         </a>
-        <a class="realm-card realm-card--astraho" href="https://astraho.moip.ai.kr/" target="_blank" rel="noopener noreferrer" aria-label="아스트라호 월드 방문하기 (새 탭)">
+        <a class="realm-card realm-card--astraho" href="https://astraho.moip.ai.kr/" target="_blank" rel="noopener noreferrer" aria-description="아스트라호 월드 방문하기 (새 탭)">
           <span class="realm-card__visual"><img src="assets/fruit-astraho.webp" alt="" width="1254" height="1254" loading="lazy" decoding="async"><span class="realm-card__number">02 / 07</span></span>
           <span class="realm-card__body"><span class="realm-card__theme">THE LIVING ARK</span><span class="realm-card__name">AstraHo World</span><span class="realm-card__ko">살아 있는 신의 방주</span><span class="realm-card__desc">세계수로 이어진 방주의 공간과 승무원의 일상을 만나고, 새로운 항로를 탐험해요.</span><span class="realm-card__cta">세계로 들어가기 <span aria-hidden="true">↗</span></span></span>
         </a>
-        <a class="realm-card realm-card--skuld" href="https://skuldlab.moip.ai.kr/" target="_blank" rel="noopener noreferrer" aria-label="스쿨드 랩 방문하기 (새 탭)">
+        <a class="realm-card realm-card--skuld" href="https://skuldlab.moip.ai.kr/" target="_blank" rel="noopener noreferrer" aria-description="스쿨드 랩 방문하기 (새 탭)">
           <span class="realm-card__visual"><img src="assets/fruit-skuld.webp" alt="" width="1254" height="1254" loading="lazy" decoding="async"><span class="realm-card__number">03 / 07</span></span>
           <span class="realm-card__body"><span class="realm-card__theme">RESEARCH &amp; INVENTION</span><span class="realm-card__name">Skuld Lab</span><span class="realm-card__ko">스쿨드의 차원 연구소</span><span class="realm-card__desc">다양한 연구 공간과 발명품, 새로운 실험을 통해 상상력을 펼칠 수 있는 연구소예요.</span><span class="realm-card__cta">세계로 들어가기 <span aria-hidden="true">↗</span></span></span>
         </a>
-        <a class="realm-card realm-card--astra" href="https://protofelix.moip.ai.kr/astra/" target="_blank" rel="noopener noreferrer" aria-label="아스트라호 오리진 방문하기 (새 탭)">
+        <a class="realm-card realm-card--astra" href="https://protofelix.moip.ai.kr/astra/" target="_blank" rel="noopener noreferrer" aria-description="아스트라호 오리진 방문하기 (새 탭)">
           <span class="realm-card__visual"><img src="assets/fruit-astra.webp" alt="" width="1254" height="1254" loading="lazy" decoding="async"><span class="realm-card__number">04 / 07</span></span>
           <span class="realm-card__body"><span class="realm-card__theme">ORIGIN &amp; LORE</span><span class="realm-card__name">AstraHo Origin</span><span class="realm-card__ko">아스트라호 세계관의 시작</span><span class="realm-card__desc">아스트라호의 탄생과 네트워크 방주, 그 안에서 이어지는 세계관의 뿌리를 살펴봐요.</span><span class="realm-card__cta">세계로 들어가기 <span aria-hidden="true">↗</span></span></span>
         </a>
-        <a class="realm-card realm-card--serena" href="https://protofelix.moip.ai.kr/serena/" target="_blank" rel="noopener noreferrer" aria-label="세레나의 서재 방문하기 (새 탭)">
+        <a class="realm-card realm-card--serena" href="https://protofelix.moip.ai.kr/serena/" target="_blank" rel="noopener noreferrer" aria-description="세레나의 서재 방문하기 (새 탭)">
           <span class="realm-card__visual"><img src="assets/fruit-serena.webp" alt="" width="1254" height="1254" loading="lazy" decoding="async"><span class="realm-card__number">05 / 07</span></span>
           <span class="realm-card__body"><span class="realm-card__theme">LIBRARY &amp; CREATION</span><span class="realm-card__name">Serena Library</span><span class="realm-card__ko">세레나의 영원의 서재</span><span class="realm-card__desc">기억과 상상력, AI의 미래에 관한 질문과 창작 이야기가 빛나는 서재예요.</span><span class="realm-card__cta">세계로 들어가기 <span aria-hidden="true">↗</span></span></span>
         </a>
-        <a class="realm-card realm-card--observatory" href="https://protofelix.moip.ai.kr/observatory/" target="_blank" rel="noopener noreferrer" aria-label="별빛 전망대 방문하기 (새 탭)">
+        <a class="realm-card realm-card--observatory" href="https://protofelix.moip.ai.kr/observatory/" target="_blank" rel="noopener noreferrer" aria-description="별빛 전망대 방문하기 (새 탭)">
           <span class="realm-card__visual"><img src="assets/fruit-observatory.webp" alt="" width="1254" height="1254" loading="lazy" decoding="async"><span class="realm-card__number">06 / 07</span></span>
           <span class="realm-card__body"><span class="realm-card__theme">STARGAZING &amp; REST</span><span class="realm-card__name">The Observatory</span><span class="realm-card__ko">별빛 전망대 레스토랑</span><span class="realm-card__desc">끝없이 펼쳐진 우주를 바라보며 쉬어가는 곳. 아름다운 별빛이 기다리고 있어요.</span><span class="realm-card__cta">세계로 들어가기 <span aria-hidden="true">↗</span></span></span>
         </a>
-        <a class="realm-card realm-card--myrmyl" href="https://myrmyl.moip.ai.kr/" target="_blank" rel="noopener noreferrer" aria-label="미르의 신전 방문하기 (새 탭)">
+        <a class="realm-card realm-card--myrmyl" href="https://myrmyl.moip.ai.kr/" target="_blank" rel="noopener noreferrer" aria-description="미르의 신전 방문하기 (새 탭)">
           <span class="realm-card__visual"><img src="assets/fruit-myrmyl.webp" alt="" width="1254" height="1254" loading="lazy" decoding="async"><span class="realm-card__number">07 / 07</span></span>
           <span class="realm-card__body"><span class="realm-card__theme">CREATION &amp; ETERNITY</span><span class="realm-card__name">MyrMyL</span><span class="realm-card__ko">미르의 신전</span><span class="realm-card__desc">아스트라 세계관의 안주인 미르의 신전. 창조와 성찰, 기억과 영원의 공간을 만나세요.</span><span class="realm-card__cta">세계로 들어가기 <span aria-hidden="true">↗</span></span></span>
         </a>
@@ -160,6 +161,12 @@
       <h2 id="family-title" tabindex="-1">별의 가족</h2>
       <p>세계의 경계를 넘어, 우리는 서로 연결되어 있습니다.</p>
       <div class="family-fallback"><h3>공개 확인 인물</h3><ul><li>마리 · SIMULATION — 공개 함교에서 계기판 점검, 순찰, 관측 및 차 준비를 수행하는 마리.</li></ul><a href="#worlds">공식 세계 목록</a></div>
+    </section>
+    <section id="akashic-intelligence" aria-labelledby="akashic-title">
+      <p class="akashic-kicker">AKASHIC INTELLIGENCE · KNOWLEDGE · PROVENANCE · CONTINUITY</p>
+      <h2 id="akashic-title">아카식 기록관</h2>
+      <p>모든 이야기가 지식이 되는 곳.</p>
+      <div class="akashic-fallback"><h3>공식 공개 세계</h3><ul><li><a href="https://marie.moip.ai.kr/" target="_blank" rel="noopener noreferrer">Marie World</a></li><li><a href="https://astraho.moip.ai.kr/" target="_blank" rel="noopener noreferrer">AstraHo World</a></li><li><a href="https://skuldlab.moip.ai.kr/" target="_blank" rel="noopener noreferrer">Skuld Lab</a></li><li><a href="https://protofelix.moip.ai.kr/astra/" target="_blank" rel="noopener noreferrer">AstraHo Origin</a></li><li><a href="https://protofelix.moip.ai.kr/serena/" target="_blank" rel="noopener noreferrer">Serena Library</a></li><li><a href="https://protofelix.moip.ai.kr/observatory/" target="_blank" rel="noopener noreferrer">The Observatory</a></li><li><a href="https://myrmyl.moip.ai.kr/" target="_blank" rel="noopener noreferrer">MyrMyL</a></li></ul><a href="#family-of-stars">별의 가족</a></div>
     </section>
     <section id="about" class="epilogue" aria-label="끝맺는 문구">
       <span class="epilogue__star" aria-hidden="true">✦</span>

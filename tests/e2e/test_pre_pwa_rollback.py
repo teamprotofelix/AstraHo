@@ -72,7 +72,7 @@ def check_rollback(previous):
                 context = browser.new_context()
                 page = context.new_page()
                 page.goto(url)
-                ready = page.get_by_text('오프라인 콘텐츠 준비 완료 · v2.6.1', exact=True)
+                ready = page.get_by_text('오프라인 콘텐츠 준비 완료 · v2.7.0', exact=True)
                 expect(ready).to_be_visible(timeout=30_000)
                 favorite = page.locator('.companion-card button').first
                 favorite.click()

@@ -1,0 +1,684 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "records",
+    "sources",
+    "relations",
+    "editions",
+    "conflicts"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "publicationStatus",
+          "recordStatus",
+          "id",
+          "recordType",
+          "entityRef",
+          "localizedTitle",
+          "aliases",
+          "canonClass",
+          "sourceRefs",
+          "edition"
+        ],
+        "properties": {
+          "publicationStatus": {
+            "const": "PUBLIC"
+          },
+          "recordStatus": {
+            "enum": [
+              "CURRENT",
+              "SUPERSEDED",
+              "DISPUTED",
+              "UNCONFIRMED",
+              "ARCHIVED"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9:-]*$"
+          },
+          "recordType": {
+            "enum": [
+              "WORLD",
+              "CHARACTER",
+              "ORGANIZATION",
+              "AFFILIATION",
+              "EVENT",
+              "RELATIONSHIP",
+              "REALM_RELATION",
+              "PORTAL",
+              "EXPEDITION",
+              "GROWTH",
+              "LORE",
+              "TECHNOLOGY",
+              "LOCATION",
+              "DOCUMENT",
+              "SOURCE",
+              "CONTINUITY"
+            ]
+          },
+          "entityRef": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "system",
+              "id"
+            ],
+            "properties": {
+              "system": {
+                "enum": [
+                  "worlds",
+                  "atlas",
+                  "family",
+                  "provenance",
+                  "approved"
+                ]
+              },
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9:-]*$"
+              }
+            }
+          },
+          "localizedTitle": {
+            "type": "object",
+            "required": [
+              "ko",
+              "en",
+              "ja"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "ko": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              },
+              "ja": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "localizedSummary": {
+            "type": "object",
+            "required": [
+              "ko",
+              "en",
+              "ja"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "ko": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              },
+              "ja": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "canonClass": {
+            "enum": [
+              "CANON",
+              "WORLD",
+              "BRANCH",
+              "SIMULATION",
+              "UNKNOWN"
+            ]
+          },
+          "continuityId": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9:-]*$"
+          },
+          "sourceRefs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9:-]*$"
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          },
+          "edition": {
+            "type": "string",
+            "minLength": 1
+          },
+          "worldRefs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9:-]*$"
+            },
+            "uniqueItems": true
+          },
+          "relatedRecordRefs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9:-]*$"
+            },
+            "uniqueItems": true
+          },
+          "direction": {
+            "enum": [
+              "DIRECTED",
+              "UNDIRECTED",
+              "BIDIRECTIONAL"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          },
+          "localizedContent": {
+            "type": "object",
+            "required": [
+              "ko",
+              "en",
+              "ja"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "ko": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              },
+              "ja": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "characterRefs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9:-]*$"
+            },
+            "uniqueItems": true
+          },
+          "organizationRefs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9:-]*$"
+            },
+            "uniqueItems": true
+          },
+          "eventType": {
+            "type": "string",
+            "minLength": 1
+          },
+          "chronology": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "timeDomain"
+            ],
+            "properties": {
+              "timeDomain": {
+                "enum": [
+                  "WORLD_TIME",
+                  "REAL_TIME",
+                  "NARRATIVE_ORDER",
+                  "UNKNOWN"
+                ]
+              },
+              "calendarId": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9:-]*$"
+              },
+              "sequence": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "start": {
+                "type": "string",
+                "format": "date"
+              },
+              "localizedLabel": {
+                "type": "object",
+                "required": [
+                  "ko",
+                  "en",
+                  "ja"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "ko": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "en": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "ja": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "recordType": {
+                  "const": "CHARACTER"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "localizedSummary",
+                "tags",
+                "continuityId",
+                "worldRefs"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "recordType": {
+                  "const": "REALM_RELATION"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "localizedSummary",
+                "relatedRecordRefs",
+                "direction"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "recordType": {
+                  "const": "SOURCE"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "url"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "recordType": {
+                  "const": "CONTINUITY"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "continuityId"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "recordType": {
+                  "const": "ORGANIZATION"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "worldRefs",
+                "continuityId"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "recordType": {
+                  "const": "AFFILIATION"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "characterRefs",
+                "organizationRefs",
+                "continuityId"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "recordType": {
+                  "const": "RELATIONSHIP"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "characterRefs",
+                "direction",
+                "continuityId"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "recordType": {
+                  "const": "PORTAL"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "worldRefs",
+                "direction",
+                "localizedSummary"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "recordType": {
+                  "const": "EXPEDITION"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "worldRefs",
+                "chronology",
+                "eventType"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "recordType": {
+                  "const": "GROWTH"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "characterRefs",
+                "worldRefs",
+                "organizationRefs",
+                "chronology",
+                "eventType",
+                "continuityId"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "url",
+          "edition",
+          "publicationStatus"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9:-]*$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          },
+          "edition": {
+            "type": "string",
+            "minLength": 1
+          },
+          "publicationStatus": {
+            "const": "PUBLIC"
+          }
+        }
+      }
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "from",
+          "to",
+          "type",
+          "sourceRefs"
+        ],
+        "properties": {
+          "from": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9:-]*$"
+          },
+          "to": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9:-]*$"
+          },
+          "type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sourceRefs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9:-]*$"
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          }
+        }
+      }
+    },
+    "editions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "publicationStatus",
+          "recordId",
+          "edition",
+          "recordStatus",
+          "localizedSummary",
+          "sourceRefs"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9:-]*$"
+          },
+          "publicationStatus": {
+            "const": "PUBLIC"
+          },
+          "recordId": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9:-]*$"
+          },
+          "edition": {
+            "type": "string",
+            "minLength": 1
+          },
+          "recordStatus": {
+            "enum": [
+              "SUPERSEDED",
+              "ARCHIVED",
+              "DISPUTED"
+            ]
+          },
+          "localizedSummary": {
+            "type": "object",
+            "required": [
+              "ko",
+              "en",
+              "ja"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "ko": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              },
+              "ja": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "sourceRefs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9:-]*$"
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          }
+        }
+      }
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "publicationStatus",
+          "recordRefs",
+          "sourceRefs",
+          "status",
+          "localizedSummary"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9:-]*$"
+          },
+          "publicationStatus": {
+            "const": "PUBLIC"
+          },
+          "recordRefs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9:-]*$"
+            },
+            "uniqueItems": true,
+            "minItems": 2
+          },
+          "sourceRefs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9:-]*$"
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          },
+          "status": {
+            "enum": [
+              "OPEN",
+              "RESOLVED",
+              "UNCONFIRMED"
+            ]
+          },
+          "localizedSummary": {
+            "type": "object",
+            "required": [
+              "ko",
+              "en",
+              "ja"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "ko": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              },
+              "ja": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

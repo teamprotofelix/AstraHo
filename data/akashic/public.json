@@ -1,0 +1,49 @@
+{
+  "sources": [
+    {
+      "id": "astra-v26-merge",
+      "title": "ASTRA v2.6.0 — PR #6 merge commit",
+      "url": "https://github.com/teamprotofelix/AstraHo/commit/6bb618c5e248d37f39accc254f4e6c14cc06b524",
+      "edition": "Git commit 6bb618c5e248d37f39accc254f4e6c14cc06b524",
+      "publicationStatus": "PUBLIC"
+    }
+  ],
+  "records": [
+    {
+      "id": "astra-v26-merge",
+      "recordType": "EVENT",
+      "entityRef": {
+        "system": "approved",
+        "id": "astra-v26-merge"
+      },
+      "localizedTitle": {
+        "ko": "ASTRA v2.6.0 운영 브랜치 병합",
+        "en": "ASTRA v2.6.0 merged into main",
+        "ja": "ASTRA v2.6.0 を main にマージ"
+      },
+      "localizedSummary": {
+        "ko": "2026년 12월 13일 공개 저장소의 PR #6이 main에 병합되었습니다. 이 기록은 소프트웨어 개발 연혁이며 세계관 내부 사건 또는 실제 사이트 배포 성공을 뜻하지 않습니다.",
+        "en": "Public repository PR #6 was merged into main on December 13, 2026. This is software development history, not an in-world event or proof of website deployment.",
+        "ja": "2026年12月13日、公開リポジトリの PR #6 が main にマージされました。ソフトウェア開発の履歴であり、世界内事件やサイトの配備成功を意味しません。"
+      },
+      "aliases": [],
+      "tags": [
+        "SOFTWARE_RELEASE"
+      ],
+      "canonClass": "UNKNOWN",
+      "eventType": "SOFTWARE_RELEASE",
+      "chronology": {
+        "timeDomain": "REAL_TIME",
+        "start": "2026-12-13"
+      },
+      "sourceRefs": [
+        "source:approved:astra-v26-merge"
+      ],
+      "edition": "Git commit 6bb618c5e248d37f39accc254f4e6c14cc06b524",
+      "publicationStatus": "PUBLIC",
+      "recordStatus": "CURRENT"
+    }
+  ],
+  "editions": [],
+  "conflicts": []
+}

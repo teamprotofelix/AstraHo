@@ -42,11 +42,11 @@
 - 완료 기준: 정전 및 출처 분리
 - 위험: 정전 충돌
 
-## v2.6.1 — Celestial Portals (user-requested maintenance candidate)
+## v2.6.1 — Celestial Portals (merged PR #8)
 - 목표: 모바일 글자·여백·줄바꿈 개선, 이미지 중심 탐색, 미르의 신전 공식 연결
 - 범위: 기존 여섯 세계 보존, 일곱 번째 세계를 카탈로그·세계수·Atlas·PWA에 추가
 - 완료 기준: 기존 기능 회귀 없음, 한·영·일/테마/6개 화면 폭, 이미지와 링크 검증, 운영 승인
-- v2.7.0 Draft PR #7과 별도 유지; v2.6.1 승인·병합 후 v2.7.0의 최신 main 통합 및 재검증 필요
+- v2.7.0 Draft PR #7과 별도 유지; v2.6.1 병합본을 PR #7에 통합하고 재검증
 
 ## v2.7.0 — Akashic Intelligence (Draft PR #7)
 - 목표·범위: 기록 검색

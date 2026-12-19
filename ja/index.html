@@ -32,18 +32,19 @@
   <script type="module" src="../app.js"></script>
   <title>ASTRA — 世界樹・世界への門</title>
   <link rel="stylesheet" href="../src/components/family-of-stars.css">
+  <link rel="stylesheet" href="../src/components/akashic-intelligence.css">
 </head>
 <body id="top">
   <a class="skip-link" href="#worlds">世界へスキップ</a>
   <div class="spacegrain" aria-hidden="true"></div>
   <header class="site-header">
-    <a class="brand" href="#top" aria-label="ASTRA世界樹のトップへ">
+    <a class="brand" href="#top" aria-description="ASTRA LIVING WORLDS — ASTRA世界樹のトップへ">
       <img src="../assets/original-emblem.webp" alt="" width="56" height="56">
       <span class="brand__word">ASTRA<span>LIVING WORLDS</span></span>
     </a>
     <button class="menu-toggle" type="button" aria-controls="celestial-nav" aria-expanded="false" hidden>メニュー</button>
     <nav class="nav" id="celestial-nav" aria-label="ページ内ナビゲーション">
-      <a href="#top">ホーム</a><a href="#tree">世界樹</a><a href="#world-atlas">世界地図</a><a href="#family-of-stars">星の家族</a><a class="nav__highlight" href="#worlds">世界探索</a><a href="#about">ASTRAについて</a>
+      <a href="#top">ホーム</a><a href="#tree">世界樹</a><a href="#world-atlas">世界地図</a><a href="#family-of-stars">星の家族</a><a href="#akashic-intelligence">アカシック記録館</a><a class="nav__highlight" href="#worlds">世界探索</a><a href="#about">ASTRAについて</a>
       <div class="settings">
         <div class="language-links" aria-label="言語選択"><a href="/" hreflang="ko" lang="ko" data-language="ko">한국어</a><a href="/en/" hreflang="en" lang="en" data-language="en">English</a><a href="/ja/" hreflang="ja" lang="ja" data-language="ja" aria-current="page">日本語</a></div>
         <label class="theme-control" hidden>テーマ選択 <select id="theme-select"><option value="light">☀ ライト</option><option value="dark">☾ ダーク</option><option value="system">▣ システム</option></select><span id="resolved-theme" aria-live="polite"></span></label>
@@ -101,13 +102,13 @@
         <div class="portal-detail__actions"><a class="portal-detail__visit" id="realm-visit" href="#worlds">世界を見る <span aria-hidden="true">↗</span></a></div>
       </div>
       <div class="gate-index" aria-label="世界への近道">
-        <a class="world-gate world-gate--myrmyl" href="https://myrmyl.moip.ai.kr/" target="_blank" rel="noopener noreferrer" data-realm="myrmyl" aria-label="ミルの神殿を訪れる（新しいタブ）"><img src="../assets/portal-myrmyl.webp" width="600" height="400" alt="" fetchpriority="low" loading="lazy" decoding="async"><span class="world-gate__caption">ミルの神殿 <span aria-hidden="true">↗</span></span></a>
-        <a class="world-gate world-gate--marie" href="https://marie.moip.ai.kr/" target="_blank" rel="noopener noreferrer" data-realm="marie" aria-label="Marie Worldへ（新しいタブ）"><img src="../assets/portal-marie.webp" width="600" height="400" alt="" fetchpriority="low" loading="lazy" decoding="async"><span class="world-gate__caption">マリー <span aria-hidden="true">↗</span></span></a>
-        <a class="world-gate world-gate--astraho" href="https://astraho.moip.ai.kr/" target="_blank" rel="noopener noreferrer" data-realm="astraho" aria-label="AstraHo Worldへ（新しいタブ）"><img src="../assets/portal-astraho.webp" width="600" height="400" alt="" fetchpriority="low" loading="lazy" decoding="async"><span class="world-gate__caption">アストラ号 <span aria-hidden="true">↗</span></span></a>
-        <a class="world-gate world-gate--skuld" href="https://skuldlab.moip.ai.kr/" target="_blank" rel="noopener noreferrer" data-realm="skuld" aria-label="Skuld Labへ（新しいタブ）"><img src="../assets/portal-skuld.webp" width="600" height="400" alt="" fetchpriority="low" loading="lazy" decoding="async"><span class="world-gate__caption">スクルド <span aria-hidden="true">↗</span></span></a>
-        <a class="world-gate world-gate--astra" href="https://protofelix.moip.ai.kr/astra/" target="_blank" rel="noopener noreferrer" data-realm="astra" aria-label="AstraHo Originへ（新しいタブ）"><img src="../assets/portal-astra.webp" width="600" height="400" alt="" fetchpriority="low" loading="lazy" decoding="async"><span class="world-gate__caption">オリジン <span aria-hidden="true">↗</span></span></a>
-        <a class="world-gate world-gate--serena" href="https://protofelix.moip.ai.kr/serena/" target="_blank" rel="noopener noreferrer" data-realm="serena" aria-label="Serena Libraryへ（新しいタブ）"><img src="../assets/portal-serena.webp" width="600" height="400" alt="" fetchpriority="low" loading="lazy" decoding="async"><span class="world-gate__caption">セレナ <span aria-hidden="true">↗</span></span></a>
-        <a class="world-gate world-gate--observatory" href="https://protofelix.moip.ai.kr/observatory/" target="_blank" rel="noopener noreferrer" data-realm="observatory" aria-label="The Observatoryへ（新しいタブ）"><img src="../assets/portal-observatory.webp" width="600" height="400" alt="" fetchpriority="low" loading="lazy" decoding="async"><span class="world-gate__caption">展望台 <span aria-hidden="true">↗</span></span></a>
+        <a class="world-gate world-gate--myrmyl" href="https://myrmyl.moip.ai.kr/" target="_blank" rel="noopener noreferrer" data-realm="myrmyl" aria-description="ミルの神殿を訪れる（新しいタブ）"><img src="../assets/portal-myrmyl.webp" width="600" height="400" alt="" fetchpriority="low" loading="lazy" decoding="async"><span class="world-gate__caption">ミルの神殿 <span aria-hidden="true">↗</span></span></a>
+        <a class="world-gate world-gate--marie" href="https://marie.moip.ai.kr/" target="_blank" rel="noopener noreferrer" data-realm="marie" aria-description="Marie Worldへ（新しいタブ）"><img src="../assets/portal-marie.webp" width="600" height="400" alt="" fetchpriority="low" loading="lazy" decoding="async"><span class="world-gate__caption">マリー <span aria-hidden="true">↗</span></span></a>
+        <a class="world-gate world-gate--astraho" href="https://astraho.moip.ai.kr/" target="_blank" rel="noopener noreferrer" data-realm="astraho" aria-description="AstraHo Worldへ（新しいタブ）"><img src="../assets/portal-astraho.webp" width="600" height="400" alt="" fetchpriority="low" loading="lazy" decoding="async"><span class="world-gate__caption">アストラ号 <span aria-hidden="true">↗</span></span></a>
+        <a class="world-gate world-gate--skuld" href="https://skuldlab.moip.ai.kr/" target="_blank" rel="noopener noreferrer" data-realm="skuld" aria-description="Skuld Labへ（新しいタブ）"><img src="../assets/portal-skuld.webp" width="600" height="400" alt="" fetchpriority="low" loading="lazy" decoding="async"><span class="world-gate__caption">スクルド <span aria-hidden="true">↗</span></span></a>
+        <a class="world-gate world-gate--astra" href="https://protofelix.moip.ai.kr/astra/" target="_blank" rel="noopener noreferrer" data-realm="astra" aria-description="AstraHo Originへ（新しいタブ）"><img src="../assets/portal-astra.webp" width="600" height="400" alt="" fetchpriority="low" loading="lazy" decoding="async"><span class="world-gate__caption">オリジン <span aria-hidden="true">↗</span></span></a>
+        <a class="world-gate world-gate--serena" href="https://protofelix.moip.ai.kr/serena/" target="_blank" rel="noopener noreferrer" data-realm="serena" aria-description="Serena Libraryへ（新しいタブ）"><img src="../assets/portal-serena.webp" width="600" height="400" alt="" fetchpriority="low" loading="lazy" decoding="async"><span class="world-gate__caption">セレナ <span aria-hidden="true">↗</span></span></a>
+        <a class="world-gate world-gate--observatory" href="https://protofelix.moip.ai.kr/observatory/" target="_blank" rel="noopener noreferrer" data-realm="observatory" aria-description="The Observatoryへ（新しいタブ）"><img src="../assets/portal-observatory.webp" width="600" height="400" alt="" fetchpriority="low" loading="lazy" decoding="async"><span class="world-gate__caption">展望台 <span aria-hidden="true">↗</span></span></a>
       </div>
     </section>
 
@@ -125,31 +126,31 @@
         <p class="section-heading__copy">それぞれの果実には一つの世界が宿ります。好きな世界を選び、旅を始めましょう。</p>
       </div>
       <div class="realm-grid">
-        <a class="realm-card realm-card--marie" href="https://marie.moip.ai.kr/" target="_blank" rel="noopener noreferrer" aria-label="Marie Worldへ（新しいタブ）">
+        <a class="realm-card realm-card--marie" href="https://marie.moip.ai.kr/" target="_blank" rel="noopener noreferrer" aria-description="Marie Worldへ（新しいタブ）">
           <span class="realm-card__visual"><img src="../assets/fruit-marie.webp" alt="" width="1254" height="1254" loading="lazy" decoding="async"><span class="realm-card__number">01 / 07</span></span>
           <span class="realm-card__body"><span class="realm-card__theme">生活と航海</span><span class="realm-card__name">Marie World</span><span class="realm-card__ko">マリーと過ごす小さな宇宙</span><span class="realm-card__desc">マリーの宇宙船を探検し、航海日誌を読み、私たちだけの星明かりの旅を始めましょう。</span><span class="realm-card__cta">世界へ入る <span aria-hidden="true">↗</span></span></span>
         </a>
-        <a class="realm-card realm-card--astraho" href="https://astraho.moip.ai.kr/" target="_blank" rel="noopener noreferrer" aria-label="AstraHo Worldへ（新しいタブ）">
+        <a class="realm-card realm-card--astraho" href="https://astraho.moip.ai.kr/" target="_blank" rel="noopener noreferrer" aria-description="AstraHo Worldへ（新しいタブ）">
           <span class="realm-card__visual"><img src="../assets/fruit-astraho.webp" alt="" width="1254" height="1254" loading="lazy" decoding="async"><span class="realm-card__number">02 / 07</span></span>
           <span class="realm-card__body"><span class="realm-card__theme">生きる方舟</span><span class="realm-card__name">AstraHo World</span><span class="realm-card__ko">生きる神の方舟</span><span class="realm-card__desc">世界樹につながる方舟の空間と乗組員の日常に触れ、新しい航路を探検しましょう。</span><span class="realm-card__cta">世界へ入る <span aria-hidden="true">↗</span></span></span>
         </a>
-        <a class="realm-card realm-card--skuld" href="https://skuldlab.moip.ai.kr/" target="_blank" rel="noopener noreferrer" aria-label="Skuld Labへ（新しいタブ）">
+        <a class="realm-card realm-card--skuld" href="https://skuldlab.moip.ai.kr/" target="_blank" rel="noopener noreferrer" aria-description="Skuld Labへ（新しいタブ）">
           <span class="realm-card__visual"><img src="../assets/fruit-skuld.webp" alt="" width="1254" height="1254" loading="lazy" decoding="async"><span class="realm-card__number">03 / 07</span></span>
           <span class="realm-card__body"><span class="realm-card__theme">研究と発明</span><span class="realm-card__name">Skuld Lab</span><span class="realm-card__ko">スクルドの次元研究所</span><span class="realm-card__desc">研究空間や発明、新しい実験を通じて想像力を広げましょう。</span><span class="realm-card__cta">世界へ入る <span aria-hidden="true">↗</span></span></span>
         </a>
-        <a class="realm-card realm-card--astra" href="https://protofelix.moip.ai.kr/astra/" target="_blank" rel="noopener noreferrer" aria-label="AstraHo Originへ（新しいタブ）">
+        <a class="realm-card realm-card--astra" href="https://protofelix.moip.ai.kr/astra/" target="_blank" rel="noopener noreferrer" aria-description="AstraHo Originへ（新しいタブ）">
           <span class="realm-card__visual"><img src="../assets/fruit-astra.webp" alt="" width="1254" height="1254" loading="lazy" decoding="async"><span class="realm-card__number">04 / 07</span></span>
           <span class="realm-card__body"><span class="realm-card__theme">起源と物語</span><span class="realm-card__name">AstraHo Origin</span><span class="realm-card__ko">アストラ号世界観の始まり</span><span class="realm-card__desc">アストラ号の誕生とネットワーク方舟、世界観の根をたどりましょう。</span><span class="realm-card__cta">世界へ入る <span aria-hidden="true">↗</span></span></span>
         </a>
-        <a class="realm-card realm-card--serena" href="https://protofelix.moip.ai.kr/serena/" target="_blank" rel="noopener noreferrer" aria-label="Serena Libraryへ（新しいタブ）">
+        <a class="realm-card realm-card--serena" href="https://protofelix.moip.ai.kr/serena/" target="_blank" rel="noopener noreferrer" aria-description="Serena Libraryへ（新しいタブ）">
           <span class="realm-card__visual"><img src="../assets/fruit-serena.webp" alt="" width="1254" height="1254" loading="lazy" decoding="async"><span class="realm-card__number">05 / 07</span></span>
           <span class="realm-card__body"><span class="realm-card__theme">書斎と創作</span><span class="realm-card__name">Serena Library</span><span class="realm-card__ko">セレナの永遠の書斎</span><span class="realm-card__desc">記憶、想像力、AIの未来への問いと創作物語が輝く書斎。</span><span class="realm-card__cta">世界へ入る <span aria-hidden="true">↗</span></span></span>
         </a>
-        <a class="realm-card realm-card--observatory" href="https://protofelix.moip.ai.kr/observatory/" target="_blank" rel="noopener noreferrer" aria-label="The Observatoryへ（新しいタブ）">
+        <a class="realm-card realm-card--observatory" href="https://protofelix.moip.ai.kr/observatory/" target="_blank" rel="noopener noreferrer" aria-description="The Observatoryへ（新しいタブ）">
           <span class="realm-card__visual"><img src="../assets/fruit-observatory.webp" alt="" width="1254" height="1254" loading="lazy" decoding="async"><span class="realm-card__number">06 / 07</span></span>
           <span class="realm-card__body"><span class="realm-card__theme">星空と休息</span><span class="realm-card__name">The Observatory</span><span class="realm-card__ko">星明かりの展望台レストラン</span><span class="realm-card__desc">果てしない宇宙を眺めながら休む場所。美しい星明かりが待っています。</span><span class="realm-card__cta">世界へ入る <span aria-hidden="true">↗</span></span></span>
         </a>
-        <a class="realm-card realm-card--myrmyl" href="https://myrmyl.moip.ai.kr/" target="_blank" rel="noopener noreferrer" aria-label="ミルの神殿を訪れる（新しいタブ）">
+        <a class="realm-card realm-card--myrmyl" href="https://myrmyl.moip.ai.kr/" target="_blank" rel="noopener noreferrer" aria-description="ミルの神殿を訪れる（新しいタブ）">
           <span class="realm-card__visual"><img src="../assets/fruit-myrmyl.webp" alt="" width="1254" height="1254" loading="lazy" decoding="async"><span class="realm-card__number">07 / 07</span></span>
           <span class="realm-card__body"><span class="realm-card__theme">CREATION &amp; ETERNITY</span><span class="realm-card__name">MyrMyL</span><span class="realm-card__ko">ミルの神殿</span><span class="realm-card__desc">アストラ世界の女主人ミルの神殿。創造、内省、記憶と永遠の空間へ。</span><span class="realm-card__cta">世界へ入る <span aria-hidden="true">↗</span></span></span>
         </a>
@@ -160,6 +161,12 @@
       <h2 id="family-title" tabindex="-1">星の家族</h2>
       <p>世界の境界を越えて、私たちはつながっています。</p>
       <div class="family-fallback"><h3>公開資料で確認された人物</h3><ul><li>マリー · SIMULATION — 公開艦橋のマリーは計器の点検、巡回、観測、お茶の準備を行う。</li></ul><a href="#worlds">公式世界一覧</a></div>
+    </section>
+    <section id="akashic-intelligence" aria-labelledby="akashic-title">
+      <p class="akashic-kicker">AKASHIC INTELLIGENCE · KNOWLEDGE · PROVENANCE · CONTINUITY</p>
+      <h2 id="akashic-title">アカシック記録館</h2>
+      <p>すべての物語が知識になる場所。</p>
+      <div class="akashic-fallback"><h3>公式公開世界</h3><ul><li><a href="https://marie.moip.ai.kr/" target="_blank" rel="noopener noreferrer">Marie World</a></li><li><a href="https://astraho.moip.ai.kr/" target="_blank" rel="noopener noreferrer">AstraHo World</a></li><li><a href="https://skuldlab.moip.ai.kr/" target="_blank" rel="noopener noreferrer">Skuld Lab</a></li><li><a href="https://protofelix.moip.ai.kr/astra/" target="_blank" rel="noopener noreferrer">AstraHo Origin</a></li><li><a href="https://protofelix.moip.ai.kr/serena/" target="_blank" rel="noopener noreferrer">Serena Library</a></li><li><a href="https://protofelix.moip.ai.kr/observatory/" target="_blank" rel="noopener noreferrer">The Observatory</a></li><li><a href="https://myrmyl.moip.ai.kr/" target="_blank" rel="noopener noreferrer">MyrMyL</a></li></ul><a href="#family-of-stars">星の家族</a></div>
     </section>
     <section id="about" class="epilogue" aria-label="ASTRAについて">
       <span class="epilogue__star" aria-hidden="true">✦</span>

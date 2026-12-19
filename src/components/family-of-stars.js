@@ -69,7 +69,8 @@ export async function initFamily(doc,win,worlds){
   const parts=[portrait(c),el('h3',loc(c.localizedName)),el('p',c.id+' · '+c.canonClass+' · '+c.continuityId),el('p',loc(c.localizedSummary)),el('p',L[24]+': '+c.specialties.map(loc).join(' · ')),el('p',L[9]+': '+c.activityStatus),el('p',loc(c.localizedPersonality)),f];
   const affiliations=data.affiliations.filter(a=>a.characterId===c.id);for(const a of affiliations){parts.push(el('p',loc(data.organizations.find(o=>o.id===a.organizationId)?.localizedName)+' · '+loc(a.localizedRank)+' · '+loc(a.localizedRole)+' · '+loc(a.localizedDuties)),sources(a.sourceRefs));}
   if(!affiliations.length)parts.push(el('p',L[8]+': '+L[17]));
-  for(const id of c.worldRefs)parts.push(button(L[15]+' · '+worldName(id),()=>doc.dispatchEvent(new CustomEvent('astra:family-atlas',{detail:{id}}))));
+  for(const id of c.worldRefs){const b=button(L[15]+' · '+worldName(id),()=>doc.dispatchEvent(new CustomEvent('astra:family-atlas',{detail:{id}})));b.dataset.familyAtlas=id;parts.push(b);}
+  const archiveButton=button(({ko:'아카식 기록 보기',en:'View Akashic record',ja:'アカシック記録を見る'})[lang],()=>doc.dispatchEvent(new CustomEvent('astra:request-akashic',{detail:{id:'character:'+c.id}})));archiveButton.dataset.familyAkashic=c.id;parts.push(archiveButton);
   parts.push(el('h4',L[16]),sources(c.sourceRefs));detail.replaceChildren(...parts);
  }
  function paint(){
@@ -87,5 +88,5 @@ export async function initFamily(doc,win,worlds){
  win.addEventListener('storage',e=>{if(e.key===KEY||e.key===null){state=read();applyFilters();paint();}});
  view.append(tabs,tools,status,saveStatus,list,panel,detail);section.append(view);section.querySelector('.family-fallback').hidden=true;section.dataset.ready='true';
  const deep=new URL(win.location.href).searchParams.get('family');if(ids.has(deep)){clearFilters();state.selected=deep;}paint();
- return {openWorld(id){clearFilters();state.selected=null;state.mode='archive';worldFilter.value=id;saveFilters();paint();persist();section.scrollIntoView();section.querySelector('h2').focus();}};
+ return {openCharacter(id){if(!byId.has(id))return;clearFilters();state.mode='archive';state.selected=id;paint();persist();section.scrollIntoView();section.querySelector('h2').focus();},openWorld(id){clearFilters();state.selected=null;state.mode='archive';worldFilter.value=id;saveFilters();paint();persist();section.scrollIntoView();section.querySelector('h2').focus();}};
 }

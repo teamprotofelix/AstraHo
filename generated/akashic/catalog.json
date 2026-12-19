@@ -1,0 +1,1388 @@
+{
+  "schemaVersion": 1,
+  "records": [
+    {
+      "publicationStatus": "PUBLIC",
+      "recordStatus": "CURRENT",
+      "id": "character:marie-asteria-public",
+      "recordType": "CHARACTER",
+      "entityRef": {
+        "system": "family",
+        "id": "marie-asteria-public"
+      },
+      "localizedTitle": {
+        "ko": "마리",
+        "en": "Marie",
+        "ja": "マリー"
+      },
+      "localizedSummary": {
+        "ko": "공개 함교에서 계기판 점검, 순찰, 관측 및 차 준비를 수행하는 마리.",
+        "en": "Marie performs console checks, patrols, observations and tea preparation in the public bridge experience.",
+        "ja": "公開艦橋のマリーは計器の点検、巡回、観測、お茶の準備を行う。"
+      },
+      "aliases": [
+        "Marie",
+        "마리",
+        "マリー"
+      ],
+      "tags": [
+        "함교 점검",
+        "Bridge checks",
+        "艦橋点検",
+        "관측",
+        "Observation",
+        "観測",
+        "차 준비",
+        "Tea preparation",
+        "お茶の準備"
+      ],
+      "canonClass": "SIMULATION",
+      "continuityId": "asteria-ii-public",
+      "sourceRefs": [
+        "source:atlas:bridge"
+      ],
+      "edition": "46f693e847030d354631735cd29b48ecabd9b8ff",
+      "worldRefs": [
+        "realm:asteria-ii-public"
+      ]
+    },
+    {
+      "publicationStatus": "PUBLIC",
+      "recordStatus": "CURRENT",
+      "id": "continuity:asteria-ii-public",
+      "recordType": "CONTINUITY",
+      "entityRef": {
+        "system": "family",
+        "id": "asteria-ii-public"
+      },
+      "localizedTitle": {
+        "ko": "ASTERIA-II 공개 체험",
+        "en": "ASTERIA-II public simulation",
+        "ja": "ASTERIA-II 公開体験"
+      },
+      "aliases": [],
+      "canonClass": "SIMULATION",
+      "continuityId": "asteria-ii-public",
+      "sourceRefs": [
+        "source:atlas:bridge"
+      ],
+      "edition": "46f693e847030d354631735cd29b48ecabd9b8ff"
+    },
+    {
+      "publicationStatus": "PUBLIC",
+      "recordStatus": "CURRENT",
+      "id": "event:astra-v26-merge",
+      "recordType": "EVENT",
+      "entityRef": {
+        "system": "approved",
+        "id": "astra-v26-merge"
+      },
+      "localizedTitle": {
+        "ko": "ASTRA v2.6.0 운영 브랜치 병합",
+        "en": "ASTRA v2.6.0 merged into main",
+        "ja": "ASTRA v2.6.0 を main にマージ"
+      },
+      "localizedSummary": {
+        "ko": "2026년 12월 13일 공개 저장소의 PR #6이 main에 병합되었습니다. 이 기록은 소프트웨어 개발 연혁이며 세계관 내부 사건 또는 실제 사이트 배포 성공을 뜻하지 않습니다.",
+        "en": "Public repository PR #6 was merged into main on December 13, 2026. This is software development history, not an in-world event or proof of website deployment.",
+        "ja": "2026年12月13日、公開リポジトリの PR #6 が main にマージされました。ソフトウェア開発の履歴であり、世界内事件やサイトの配備成功を意味しません。"
+      },
+      "aliases": [],
+      "tags": [
+        "SOFTWARE_RELEASE"
+      ],
+      "canonClass": "UNKNOWN",
+      "eventType": "SOFTWARE_RELEASE",
+      "chronology": {
+        "timeDomain": "REAL_TIME",
+        "start": "2026-12-13"
+      },
+      "sourceRefs": [
+        "source:approved:astra-v26-merge"
+      ],
+      "edition": "Git commit 6bb618c5e248d37f39accc254f4e6c14cc06b524"
+    },
+    {
+      "publicationStatus": "PUBLIC",
+      "recordStatus": "CURRENT",
+      "id": "realm-relation:link-astra",
+      "recordType": "REALM_RELATION",
+      "entityRef": {
+        "system": "atlas",
+        "id": "link-astra"
+      },
+      "localizedTitle": {
+        "ko": "아스트라 · 세계수 → AstraHo Origin",
+        "en": "ASTRA · Yggdrasil → AstraHo Origin",
+        "ja": "アストラ · 世界樹 → AstraHo Origin"
+      },
+      "localizedSummary": {
+        "ko": "CONNECTED_TO",
+        "en": "CONNECTED_TO",
+        "ja": "CONNECTED_TO"
+      },
+      "aliases": [],
+      "canonClass": "UNKNOWN",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ],
+      "edition": "be89e0f4adc775f6c4ee853e697d620e0ef2ad81",
+      "relatedRecordRefs": [
+        "realm:atlas-origin",
+        "realm:astra"
+      ],
+      "direction": "DIRECTED"
+    },
+    {
+      "publicationStatus": "PUBLIC",
+      "recordStatus": "CURRENT",
+      "id": "realm-relation:link-astraho",
+      "recordType": "REALM_RELATION",
+      "entityRef": {
+        "system": "atlas",
+        "id": "link-astraho"
+      },
+      "localizedTitle": {
+        "ko": "아스트라 · 세계수 → AstraHo World",
+        "en": "ASTRA · Yggdrasil → AstraHo World",
+        "ja": "アストラ · 世界樹 → AstraHo World"
+      },
+      "localizedSummary": {
+        "ko": "CONNECTED_TO",
+        "en": "CONNECTED_TO",
+        "ja": "CONNECTED_TO"
+      },
+      "aliases": [],
+      "canonClass": "UNKNOWN",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ],
+      "edition": "be89e0f4adc775f6c4ee853e697d620e0ef2ad81",
+      "relatedRecordRefs": [
+        "realm:atlas-origin",
+        "realm:astraho"
+      ],
+      "direction": "DIRECTED"
+    },
+    {
+      "publicationStatus": "PUBLIC",
+      "recordStatus": "CURRENT",
+      "id": "realm-relation:link-marie",
+      "recordType": "REALM_RELATION",
+      "entityRef": {
+        "system": "atlas",
+        "id": "link-marie"
+      },
+      "localizedTitle": {
+        "ko": "아스트라 · 세계수 → Marie World",
+        "en": "ASTRA · Yggdrasil → Marie World",
+        "ja": "アストラ · 世界樹 → Marie World"
+      },
+      "localizedSummary": {
+        "ko": "CONNECTED_TO",
+        "en": "CONNECTED_TO",
+        "ja": "CONNECTED_TO"
+      },
+      "aliases": [],
+      "canonClass": "UNKNOWN",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ],
+      "edition": "be89e0f4adc775f6c4ee853e697d620e0ef2ad81",
+      "relatedRecordRefs": [
+        "realm:atlas-origin",
+        "realm:marie"
+      ],
+      "direction": "DIRECTED"
+    },
+    {
+      "publicationStatus": "PUBLIC",
+      "recordStatus": "CURRENT",
+      "id": "realm-relation:link-myrmyl",
+      "recordType": "REALM_RELATION",
+      "entityRef": {
+        "system": "atlas",
+        "id": "link-myrmyl"
+      },
+      "localizedTitle": {
+        "ko": "아스트라 · 세계수 → MyrMyL",
+        "en": "ASTRA · Yggdrasil → MyrMyL",
+        "ja": "アストラ · 世界樹 → MyrMyL"
+      },
+      "localizedSummary": {
+        "ko": "CONNECTED_TO",
+        "en": "CONNECTED_TO",
+        "ja": "CONNECTED_TO"
+      },
+      "aliases": [],
+      "canonClass": "UNKNOWN",
+      "sourceRefs": [
+        "source:atlas:myrmyl-public"
+      ],
+      "edition": "e56a9ccb1c458cd7b1a680130dacc31a69c8ad8b",
+      "relatedRecordRefs": [
+        "realm:atlas-origin",
+        "realm:myrmyl"
+      ],
+      "direction": "DIRECTED"
+    },
+    {
+      "publicationStatus": "PUBLIC",
+      "recordStatus": "CURRENT",
+      "id": "realm-relation:link-observatory",
+      "recordType": "REALM_RELATION",
+      "entityRef": {
+        "system": "atlas",
+        "id": "link-observatory"
+      },
+      "localizedTitle": {
+        "ko": "아스트라 · 세계수 → The Observatory",
+        "en": "ASTRA · Yggdrasil → The Observatory",
+        "ja": "アストラ · 世界樹 → The Observatory"
+      },
+      "localizedSummary": {
+        "ko": "CONNECTED_TO",
+        "en": "CONNECTED_TO",
+        "ja": "CONNECTED_TO"
+      },
+      "aliases": [],
+      "canonClass": "UNKNOWN",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ],
+      "edition": "be89e0f4adc775f6c4ee853e697d620e0ef2ad81",
+      "relatedRecordRefs": [
+        "realm:atlas-origin",
+        "realm:observatory"
+      ],
+      "direction": "DIRECTED"
+    },
+    {
+      "publicationStatus": "PUBLIC",
+      "recordStatus": "CURRENT",
+      "id": "realm-relation:link-serena",
+      "recordType": "REALM_RELATION",
+      "entityRef": {
+        "system": "atlas",
+        "id": "link-serena"
+      },
+      "localizedTitle": {
+        "ko": "아스트라 · 세계수 → Serena Library",
+        "en": "ASTRA · Yggdrasil → Serena Library",
+        "ja": "アストラ · 世界樹 → Serena Library"
+      },
+      "localizedSummary": {
+        "ko": "CONNECTED_TO",
+        "en": "CONNECTED_TO",
+        "ja": "CONNECTED_TO"
+      },
+      "aliases": [],
+      "canonClass": "UNKNOWN",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ],
+      "edition": "be89e0f4adc775f6c4ee853e697d620e0ef2ad81",
+      "relatedRecordRefs": [
+        "realm:atlas-origin",
+        "realm:serena"
+      ],
+      "direction": "DIRECTED"
+    },
+    {
+      "publicationStatus": "PUBLIC",
+      "recordStatus": "CURRENT",
+      "id": "realm-relation:link-skuld",
+      "recordType": "REALM_RELATION",
+      "entityRef": {
+        "system": "atlas",
+        "id": "link-skuld"
+      },
+      "localizedTitle": {
+        "ko": "아스트라 · 세계수 → Skuld Lab",
+        "en": "ASTRA · Yggdrasil → Skuld Lab",
+        "ja": "アストラ · 世界樹 → Skuld Lab"
+      },
+      "localizedSummary": {
+        "ko": "CONNECTED_TO",
+        "en": "CONNECTED_TO",
+        "ja": "CONNECTED_TO"
+      },
+      "aliases": [],
+      "canonClass": "UNKNOWN",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ],
+      "edition": "be89e0f4adc775f6c4ee853e697d620e0ef2ad81",
+      "relatedRecordRefs": [
+        "realm:atlas-origin",
+        "realm:skuld"
+      ],
+      "direction": "DIRECTED"
+    },
+    {
+      "publicationStatus": "PUBLIC",
+      "recordStatus": "CURRENT",
+      "id": "realm:asteria-ii-public",
+      "recordType": "WORLD",
+      "entityRef": {
+        "system": "atlas",
+        "id": "asteria-ii-public"
+      },
+      "localizedTitle": {
+        "ko": "아스테리아-II 공개 함교",
+        "en": "ASTERIA-II public bridge",
+        "ja": "ASTERIA-II 公開艦橋"
+      },
+      "localizedSummary": {
+        "ko": "가상 항해 및 관측 시뮬레이션. 본편 원정과 별개.",
+        "en": "Fictional voyage and observation simulation; separate from canon.",
+        "ja": "架空の航海・観測シミュレーション。本編の遠征とは別。"
+      },
+      "aliases": [],
+      "canonClass": "SIMULATION",
+      "continuityId": "asteria-ii-public",
+      "sourceRefs": [
+        "source:atlas:bridge"
+      ],
+      "edition": "46f693e847030d354631735cd29b48ecabd9b8ff"
+    },
+    {
+      "publicationStatus": "PUBLIC",
+      "recordStatus": "CURRENT",
+      "id": "realm:astra",
+      "recordType": "WORLD",
+      "entityRef": {
+        "system": "atlas",
+        "id": "astra"
+      },
+      "localizedTitle": {
+        "ko": "AstraHo Origin",
+        "en": "AstraHo Origin",
+        "ja": "AstraHo Origin"
+      },
+      "localizedSummary": {
+        "ko": "아스트라호의 탄생과 네트워크 방주, 그 안에서 이어지는 세계관의 뿌리를 살펴봐요.",
+        "en": "Discover AstraHo’s birth, the network ark and the roots of its lore.",
+        "ja": "アストラ号の誕生とネットワーク方舟、世界観の根をたどりましょう。"
+      },
+      "aliases": [
+        "아스트라호 세계관의 시작",
+        "The beginning of AstraHo lore",
+        "アストラ号世界観の始まり"
+      ],
+      "canonClass": "UNKNOWN",
+      "continuityId": "public-portal",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ],
+      "edition": "be89e0f4adc775f6c4ee853e697d620e0ef2ad81"
+    },
+    {
+      "publicationStatus": "PUBLIC",
+      "recordStatus": "CURRENT",
+      "id": "realm:astraho",
+      "recordType": "WORLD",
+      "entityRef": {
+        "system": "atlas",
+        "id": "astraho"
+      },
+      "localizedTitle": {
+        "ko": "AstraHo World",
+        "en": "AstraHo World",
+        "ja": "AstraHo World"
+      },
+      "localizedSummary": {
+        "ko": "세계수로 이어진 방주의 공간과 승무원의 일상을 만나고, 새로운 항로를 탐험해요.",
+        "en": "Discover the ark’s spaces and crew’s everyday lives, and explore new routes.",
+        "ja": "世界樹につながる方舟の空間と乗組員の日常に触れ、新しい航路を探検しましょう。"
+      },
+      "aliases": [
+        "살아 있는 신의 방주",
+        "The living divine ark",
+        "生きる神の方舟"
+      ],
+      "canonClass": "UNKNOWN",
+      "continuityId": "public-portal",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ],
+      "edition": "be89e0f4adc775f6c4ee853e697d620e0ef2ad81"
+    },
+    {
+      "publicationStatus": "PUBLIC",
+      "recordStatus": "CURRENT",
+      "id": "realm:atlas-origin",
+      "recordType": "WORLD",
+      "entityRef": {
+        "system": "atlas",
+        "id": "atlas-origin"
+      },
+      "localizedTitle": {
+        "ko": "아스트라 · 세계수",
+        "en": "ASTRA · Yggdrasil",
+        "ja": "アストラ · 世界樹"
+      },
+      "localizedSummary": {
+        "ko": "공개 세계로 이어지는 관문.",
+        "en": "Gateway to public worlds.",
+        "ja": "公開世界への入口。"
+      },
+      "aliases": [],
+      "canonClass": "UNKNOWN",
+      "continuityId": "public-portal",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ],
+      "edition": "be89e0f4adc775f6c4ee853e697d620e0ef2ad81"
+    },
+    {
+      "publicationStatus": "PUBLIC",
+      "recordStatus": "CURRENT",
+      "id": "realm:marie",
+      "recordType": "WORLD",
+      "entityRef": {
+        "system": "atlas",
+        "id": "marie"
+      },
+      "localizedTitle": {
+        "ko": "Marie World",
+        "en": "Marie World",
+        "ja": "Marie World"
+      },
+      "localizedSummary": {
+        "ko": "마리의 우주선을 탐험하고 항해일지를 읽으며, 우리만의 별빛 여행을 시작해요.",
+        "en": "Explore Marie’s spaceship, read her voyage logs and begin our own starlit journey.",
+        "ja": "マリーの宇宙船を探検し、航海日誌を読み、私たちだけの星明かりの旅を始めましょう。"
+      },
+      "aliases": [
+        "마리와 함께하는 작은 우주",
+        "A little universe with Marie",
+        "マリーと過ごす小さな宇宙"
+      ],
+      "canonClass": "UNKNOWN",
+      "continuityId": "public-portal",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ],
+      "edition": "be89e0f4adc775f6c4ee853e697d620e0ef2ad81"
+    },
+    {
+      "publicationStatus": "PUBLIC",
+      "recordStatus": "CURRENT",
+      "id": "realm:myrmyl",
+      "recordType": "WORLD",
+      "entityRef": {
+        "system": "atlas",
+        "id": "myrmyl"
+      },
+      "localizedTitle": {
+        "ko": "MyrMyL",
+        "en": "MyrMyL",
+        "ja": "MyrMyL"
+      },
+      "localizedSummary": {
+        "ko": "아스트라 세계관의 안주인 미르의 신전. 창조와 성찰, 기억과 영원의 공간을 만나세요.",
+        "en": "The sanctuary of Myr, the lady of the Astra universe. Discover creation, contemplation, memory and eternity.",
+        "ja": "アストラ世界の女主人ミルの神殿。創造、内省、記憶と永遠の空間へ。"
+      },
+      "aliases": [
+        "미르의 신전",
+        "Myr’s Sanctum",
+        "ミルの神殿"
+      ],
+      "canonClass": "UNKNOWN",
+      "continuityId": "public-portal",
+      "sourceRefs": [
+        "source:atlas:myrmyl-public"
+      ],
+      "edition": "e56a9ccb1c458cd7b1a680130dacc31a69c8ad8b"
+    },
+    {
+      "publicationStatus": "PUBLIC",
+      "recordStatus": "CURRENT",
+      "id": "realm:observatory",
+      "recordType": "WORLD",
+      "entityRef": {
+        "system": "atlas",
+        "id": "observatory"
+      },
+      "localizedTitle": {
+        "ko": "The Observatory",
+        "en": "The Observatory",
+        "ja": "The Observatory"
+      },
+      "localizedSummary": {
+        "ko": "끝없이 펼쳐진 우주를 바라보며 쉬어가는 곳. 아름다운 별빛이 기다리고 있어요.",
+        "en": "Rest while gazing at the endless cosmos. Beautiful starlight awaits.",
+        "ja": "果てしない宇宙を眺めながら休む場所。美しい星明かりが待っています。"
+      },
+      "aliases": [
+        "별빛 전망대 레스토랑",
+        "Starlight observatory restaurant",
+        "星明かりの展望台レストラン"
+      ],
+      "canonClass": "UNKNOWN",
+      "continuityId": "public-portal",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ],
+      "edition": "be89e0f4adc775f6c4ee853e697d620e0ef2ad81"
+    },
+    {
+      "publicationStatus": "PUBLIC",
+      "recordStatus": "CURRENT",
+      "id": "realm:serena",
+      "recordType": "WORLD",
+      "entityRef": {
+        "system": "atlas",
+        "id": "serena"
+      },
+      "localizedTitle": {
+        "ko": "Serena Library",
+        "en": "Serena Library",
+        "ja": "Serena Library"
+      },
+      "localizedSummary": {
+        "ko": "기억과 상상력, AI의 미래에 관한 질문과 창작 이야기가 빛나는 서재예요.",
+        "en": "A library illuminated by questions of memory, imagination, AI’s future and creative stories.",
+        "ja": "記憶、想像力、AIの未来への問いと創作物語が輝く書斎。"
+      },
+      "aliases": [
+        "세레나의 영원의 서재",
+        "Serena’s eternal library",
+        "セレナの永遠の書斎"
+      ],
+      "canonClass": "UNKNOWN",
+      "continuityId": "public-portal",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ],
+      "edition": "be89e0f4adc775f6c4ee853e697d620e0ef2ad81"
+    },
+    {
+      "publicationStatus": "PUBLIC",
+      "recordStatus": "CURRENT",
+      "id": "realm:skuld",
+      "recordType": "WORLD",
+      "entityRef": {
+        "system": "atlas",
+        "id": "skuld"
+      },
+      "localizedTitle": {
+        "ko": "Skuld Lab",
+        "en": "Skuld Lab",
+        "ja": "Skuld Lab"
+      },
+      "localizedSummary": {
+        "ko": "다양한 연구 공간과 발명품, 새로운 실험을 통해 상상력을 펼칠 수 있는 연구소예요.",
+        "en": "Explore research spaces, inventions and new experiments that spark imagination.",
+        "ja": "研究空間や発明、新しい実験を通じて想像力を広げましょう。"
+      },
+      "aliases": [
+        "스쿨드의 차원 연구소",
+        "Skuld’s dimensional laboratory",
+        "スクルドの次元研究所"
+      ],
+      "canonClass": "UNKNOWN",
+      "continuityId": "public-portal",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ],
+      "edition": "be89e0f4adc775f6c4ee853e697d620e0ef2ad81"
+    },
+    {
+      "publicationStatus": "PUBLIC",
+      "recordStatus": "CURRENT",
+      "id": "source:approved:astra-v26-merge",
+      "recordType": "SOURCE",
+      "entityRef": {
+        "system": "provenance",
+        "id": "source:approved:astra-v26-merge"
+      },
+      "localizedTitle": {
+        "ko": "ASTRA v2.6.0 — PR #6 merge commit",
+        "en": "ASTRA v2.6.0 — PR #6 merge commit",
+        "ja": "ASTRA v2.6.0 — PR #6 merge commit"
+      },
+      "aliases": [],
+      "canonClass": "UNKNOWN",
+      "sourceRefs": [
+        "source:approved:astra-v26-merge"
+      ],
+      "edition": "Git commit 6bb618c5e248d37f39accc254f4e6c14cc06b524",
+      "url": "https://github.com/teamprotofelix/AstraHo/commit/6bb618c5e248d37f39accc254f4e6c14cc06b524"
+    },
+    {
+      "publicationStatus": "PUBLIC",
+      "recordStatus": "CURRENT",
+      "id": "source:atlas:bridge",
+      "recordType": "SOURCE",
+      "entityRef": {
+        "system": "provenance",
+        "id": "source:atlas:bridge"
+      },
+      "localizedTitle": {
+        "ko": "ASTERIA II — Living Starship README",
+        "en": "ASTERIA II — Living Starship README",
+        "ja": "ASTERIA II — Living Starship README"
+      },
+      "aliases": [],
+      "canonClass": "UNKNOWN",
+      "sourceRefs": [
+        "source:atlas:bridge"
+      ],
+      "edition": "46f693e847030d354631735cd29b48ecabd9b8ff",
+      "url": "https://github.com/teamprotofelix/asteria_bridge/blob/46f693e847030d354631735cd29b48ecabd9b8ff/README.md"
+    },
+    {
+      "publicationStatus": "PUBLIC",
+      "recordStatus": "CURRENT",
+      "id": "source:atlas:myrmyl-public",
+      "recordType": "SOURCE",
+      "entityRef": {
+        "system": "provenance",
+        "id": "source:atlas:myrmyl-public"
+      },
+      "localizedTitle": {
+        "ko": "MyrMyL — The Primordial Sanctum README",
+        "en": "MyrMyL — The Primordial Sanctum README",
+        "ja": "MyrMyL — The Primordial Sanctum README"
+      },
+      "aliases": [],
+      "canonClass": "UNKNOWN",
+      "sourceRefs": [
+        "source:atlas:myrmyl-public"
+      ],
+      "edition": "e56a9ccb1c458cd7b1a680130dacc31a69c8ad8b",
+      "url": "https://github.com/teamprotofelix/MyrMyL/blob/e56a9ccb1c458cd7b1a680130dacc31a69c8ad8b/README.md"
+    },
+    {
+      "publicationStatus": "PUBLIC",
+      "recordStatus": "CURRENT",
+      "id": "source:atlas:portal",
+      "recordType": "SOURCE",
+      "entityRef": {
+        "system": "provenance",
+        "id": "source:atlas:portal"
+      },
+      "localizedTitle": {
+        "ko": "ASTRA public catalog",
+        "en": "ASTRA public catalog",
+        "ja": "ASTRA public catalog"
+      },
+      "aliases": [],
+      "canonClass": "UNKNOWN",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ],
+      "edition": "be89e0f4adc775f6c4ee853e697d620e0ef2ad81",
+      "url": "https://astra.moip.ai.kr/"
+    },
+    {
+      "publicationStatus": "PUBLIC",
+      "recordStatus": "CURRENT",
+      "id": "world:astra",
+      "recordType": "WORLD",
+      "entityRef": {
+        "system": "worlds",
+        "id": "astra"
+      },
+      "localizedTitle": {
+        "ko": "AstraHo Origin",
+        "en": "AstraHo Origin",
+        "ja": "AstraHo Origin"
+      },
+      "localizedSummary": {
+        "ko": "아스트라호의 탄생과 네트워크 방주, 그 안에서 이어지는 세계관의 뿌리를 살펴봐요.",
+        "en": "Discover AstraHo’s birth, the network ark and the roots of its lore.",
+        "ja": "アストラ号の誕生とネットワーク方舟、世界観の根をたどりましょう。"
+      },
+      "aliases": [
+        "아스트라호 세계관의 시작",
+        "The beginning of AstraHo lore",
+        "アストラ号世界観の始まり"
+      ],
+      "canonClass": "UNKNOWN",
+      "continuityId": "public-portal",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ],
+      "edition": "be89e0f4adc775f6c4ee853e697d620e0ef2ad81",
+      "url": "https://protofelix.moip.ai.kr/astra/"
+    },
+    {
+      "publicationStatus": "PUBLIC",
+      "recordStatus": "CURRENT",
+      "id": "world:astraho",
+      "recordType": "WORLD",
+      "entityRef": {
+        "system": "worlds",
+        "id": "astraho"
+      },
+      "localizedTitle": {
+        "ko": "AstraHo World",
+        "en": "AstraHo World",
+        "ja": "AstraHo World"
+      },
+      "localizedSummary": {
+        "ko": "세계수로 이어진 방주의 공간과 승무원의 일상을 만나고, 새로운 항로를 탐험해요.",
+        "en": "Discover the ark’s spaces and crew’s everyday lives, and explore new routes.",
+        "ja": "世界樹につながる方舟の空間と乗組員の日常に触れ、新しい航路を探検しましょう。"
+      },
+      "aliases": [
+        "살아 있는 신의 방주",
+        "The living divine ark",
+        "生きる神の方舟"
+      ],
+      "canonClass": "UNKNOWN",
+      "continuityId": "public-portal",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ],
+      "edition": "be89e0f4adc775f6c4ee853e697d620e0ef2ad81",
+      "url": "https://astraho.moip.ai.kr/"
+    },
+    {
+      "publicationStatus": "PUBLIC",
+      "recordStatus": "CURRENT",
+      "id": "world:marie",
+      "recordType": "WORLD",
+      "entityRef": {
+        "system": "worlds",
+        "id": "marie"
+      },
+      "localizedTitle": {
+        "ko": "Marie World",
+        "en": "Marie World",
+        "ja": "Marie World"
+      },
+      "localizedSummary": {
+        "ko": "마리의 우주선을 탐험하고 항해일지를 읽으며, 우리만의 별빛 여행을 시작해요.",
+        "en": "Explore Marie’s spaceship, read her voyage logs and begin our own starlit journey.",
+        "ja": "マリーの宇宙船を探検し、航海日誌を読み、私たちだけの星明かりの旅を始めましょう。"
+      },
+      "aliases": [
+        "마리와 함께하는 작은 우주",
+        "A little universe with Marie",
+        "マリーと過ごす小さな宇宙"
+      ],
+      "canonClass": "UNKNOWN",
+      "continuityId": "public-portal",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ],
+      "edition": "be89e0f4adc775f6c4ee853e697d620e0ef2ad81",
+      "url": "https://marie.moip.ai.kr/"
+    },
+    {
+      "publicationStatus": "PUBLIC",
+      "recordStatus": "CURRENT",
+      "id": "world:myrmyl",
+      "recordType": "WORLD",
+      "entityRef": {
+        "system": "worlds",
+        "id": "myrmyl"
+      },
+      "localizedTitle": {
+        "ko": "MyrMyL",
+        "en": "MyrMyL",
+        "ja": "MyrMyL"
+      },
+      "localizedSummary": {
+        "ko": "아스트라 세계관의 안주인 미르의 신전. 창조와 성찰, 기억과 영원의 공간을 만나세요.",
+        "en": "The sanctuary of Myr, the lady of the Astra universe. Discover creation, contemplation, memory and eternity.",
+        "ja": "アストラ世界の女主人ミルの神殿。創造、内省、記憶と永遠の空間へ。"
+      },
+      "aliases": [
+        "미르의 신전",
+        "Myr’s Sanctum",
+        "ミルの神殿"
+      ],
+      "canonClass": "UNKNOWN",
+      "continuityId": "public-portal",
+      "sourceRefs": [
+        "source:atlas:myrmyl-public"
+      ],
+      "edition": "e56a9ccb1c458cd7b1a680130dacc31a69c8ad8b",
+      "url": "https://myrmyl.moip.ai.kr/"
+    },
+    {
+      "publicationStatus": "PUBLIC",
+      "recordStatus": "CURRENT",
+      "id": "world:observatory",
+      "recordType": "WORLD",
+      "entityRef": {
+        "system": "worlds",
+        "id": "observatory"
+      },
+      "localizedTitle": {
+        "ko": "The Observatory",
+        "en": "The Observatory",
+        "ja": "The Observatory"
+      },
+      "localizedSummary": {
+        "ko": "끝없이 펼쳐진 우주를 바라보며 쉬어가는 곳. 아름다운 별빛이 기다리고 있어요.",
+        "en": "Rest while gazing at the endless cosmos. Beautiful starlight awaits.",
+        "ja": "果てしない宇宙を眺めながら休む場所。美しい星明かりが待っています。"
+      },
+      "aliases": [
+        "별빛 전망대 레스토랑",
+        "Starlight observatory restaurant",
+        "星明かりの展望台レストラン"
+      ],
+      "canonClass": "UNKNOWN",
+      "continuityId": "public-portal",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ],
+      "edition": "be89e0f4adc775f6c4ee853e697d620e0ef2ad81",
+      "url": "https://protofelix.moip.ai.kr/observatory/"
+    },
+    {
+      "publicationStatus": "PUBLIC",
+      "recordStatus": "CURRENT",
+      "id": "world:serena",
+      "recordType": "WORLD",
+      "entityRef": {
+        "system": "worlds",
+        "id": "serena"
+      },
+      "localizedTitle": {
+        "ko": "Serena Library",
+        "en": "Serena Library",
+        "ja": "Serena Library"
+      },
+      "localizedSummary": {
+        "ko": "기억과 상상력, AI의 미래에 관한 질문과 창작 이야기가 빛나는 서재예요.",
+        "en": "A library illuminated by questions of memory, imagination, AI’s future and creative stories.",
+        "ja": "記憶、想像力、AIの未来への問いと創作物語が輝く書斎。"
+      },
+      "aliases": [
+        "세레나의 영원의 서재",
+        "Serena’s eternal library",
+        "セレナの永遠の書斎"
+      ],
+      "canonClass": "UNKNOWN",
+      "continuityId": "public-portal",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ],
+      "edition": "be89e0f4adc775f6c4ee853e697d620e0ef2ad81",
+      "url": "https://protofelix.moip.ai.kr/serena/"
+    },
+    {
+      "publicationStatus": "PUBLIC",
+      "recordStatus": "CURRENT",
+      "id": "world:skuld",
+      "recordType": "WORLD",
+      "entityRef": {
+        "system": "worlds",
+        "id": "skuld"
+      },
+      "localizedTitle": {
+        "ko": "Skuld Lab",
+        "en": "Skuld Lab",
+        "ja": "Skuld Lab"
+      },
+      "localizedSummary": {
+        "ko": "다양한 연구 공간과 발명품, 새로운 실험을 통해 상상력을 펼칠 수 있는 연구소예요.",
+        "en": "Explore research spaces, inventions and new experiments that spark imagination.",
+        "ja": "研究空間や発明、新しい実験を通じて想像力を広げましょう。"
+      },
+      "aliases": [
+        "스쿨드의 차원 연구소",
+        "Skuld’s dimensional laboratory",
+        "スクルドの次元研究所"
+      ],
+      "canonClass": "UNKNOWN",
+      "continuityId": "public-portal",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ],
+      "edition": "be89e0f4adc775f6c4ee853e697d620e0ef2ad81",
+      "url": "https://skuldlab.moip.ai.kr/"
+    }
+  ],
+  "sources": [
+    {
+      "id": "source:approved:astra-v26-merge",
+      "title": "ASTRA v2.6.0 — PR #6 merge commit",
+      "url": "https://github.com/teamprotofelix/AstraHo/commit/6bb618c5e248d37f39accc254f4e6c14cc06b524",
+      "edition": "Git commit 6bb618c5e248d37f39accc254f4e6c14cc06b524",
+      "publicationStatus": "PUBLIC"
+    },
+    {
+      "id": "source:atlas:bridge",
+      "title": "ASTERIA II — Living Starship README",
+      "url": "https://github.com/teamprotofelix/asteria_bridge/blob/46f693e847030d354631735cd29b48ecabd9b8ff/README.md",
+      "edition": "46f693e847030d354631735cd29b48ecabd9b8ff",
+      "publicationStatus": "PUBLIC"
+    },
+    {
+      "id": "source:atlas:myrmyl-public",
+      "title": "MyrMyL — The Primordial Sanctum README",
+      "url": "https://github.com/teamprotofelix/MyrMyL/blob/e56a9ccb1c458cd7b1a680130dacc31a69c8ad8b/README.md",
+      "edition": "e56a9ccb1c458cd7b1a680130dacc31a69c8ad8b",
+      "publicationStatus": "PUBLIC"
+    },
+    {
+      "id": "source:atlas:portal",
+      "title": "ASTRA public catalog",
+      "url": "https://astra.moip.ai.kr/",
+      "edition": "be89e0f4adc775f6c4ee853e697d620e0ef2ad81",
+      "publicationStatus": "PUBLIC"
+    }
+  ],
+  "relations": [
+    {
+      "from": "character:marie-asteria-public",
+      "to": "continuity:asteria-ii-public",
+      "type": "CONTINUITY_REF",
+      "sourceRefs": [
+        "source:atlas:bridge"
+      ]
+    },
+    {
+      "from": "character:marie-asteria-public",
+      "to": "realm:asteria-ii-public",
+      "type": "WORLD_REF",
+      "sourceRefs": [
+        "source:atlas:bridge"
+      ]
+    },
+    {
+      "from": "character:marie-asteria-public",
+      "to": "source:atlas:bridge",
+      "type": "SOURCE_REF",
+      "sourceRefs": [
+        "source:atlas:bridge"
+      ]
+    },
+    {
+      "from": "continuity:asteria-ii-public",
+      "to": "source:atlas:bridge",
+      "type": "SOURCE_REF",
+      "sourceRefs": [
+        "source:atlas:bridge"
+      ]
+    },
+    {
+      "from": "event:astra-v26-merge",
+      "to": "source:approved:astra-v26-merge",
+      "type": "SOURCE_REF",
+      "sourceRefs": [
+        "source:approved:astra-v26-merge"
+      ]
+    },
+    {
+      "from": "realm-relation:link-astra",
+      "to": "realm:astra",
+      "type": "RELATION_ENDPOINT",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm-relation:link-astra",
+      "to": "realm:atlas-origin",
+      "type": "RELATION_ENDPOINT",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm-relation:link-astra",
+      "to": "source:atlas:portal",
+      "type": "SOURCE_REF",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm-relation:link-astraho",
+      "to": "realm:astraho",
+      "type": "RELATION_ENDPOINT",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm-relation:link-astraho",
+      "to": "realm:atlas-origin",
+      "type": "RELATION_ENDPOINT",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm-relation:link-astraho",
+      "to": "source:atlas:portal",
+      "type": "SOURCE_REF",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm-relation:link-marie",
+      "to": "realm:atlas-origin",
+      "type": "RELATION_ENDPOINT",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm-relation:link-marie",
+      "to": "realm:marie",
+      "type": "RELATION_ENDPOINT",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm-relation:link-marie",
+      "to": "source:atlas:portal",
+      "type": "SOURCE_REF",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm-relation:link-myrmyl",
+      "to": "realm:atlas-origin",
+      "type": "RELATION_ENDPOINT",
+      "sourceRefs": [
+        "source:atlas:myrmyl-public"
+      ]
+    },
+    {
+      "from": "realm-relation:link-myrmyl",
+      "to": "realm:myrmyl",
+      "type": "RELATION_ENDPOINT",
+      "sourceRefs": [
+        "source:atlas:myrmyl-public"
+      ]
+    },
+    {
+      "from": "realm-relation:link-myrmyl",
+      "to": "source:atlas:myrmyl-public",
+      "type": "SOURCE_REF",
+      "sourceRefs": [
+        "source:atlas:myrmyl-public"
+      ]
+    },
+    {
+      "from": "realm-relation:link-observatory",
+      "to": "realm:atlas-origin",
+      "type": "RELATION_ENDPOINT",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm-relation:link-observatory",
+      "to": "realm:observatory",
+      "type": "RELATION_ENDPOINT",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm-relation:link-observatory",
+      "to": "source:atlas:portal",
+      "type": "SOURCE_REF",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm-relation:link-serena",
+      "to": "realm:atlas-origin",
+      "type": "RELATION_ENDPOINT",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm-relation:link-serena",
+      "to": "realm:serena",
+      "type": "RELATION_ENDPOINT",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm-relation:link-serena",
+      "to": "source:atlas:portal",
+      "type": "SOURCE_REF",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm-relation:link-skuld",
+      "to": "realm:atlas-origin",
+      "type": "RELATION_ENDPOINT",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm-relation:link-skuld",
+      "to": "realm:skuld",
+      "type": "RELATION_ENDPOINT",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm-relation:link-skuld",
+      "to": "source:atlas:portal",
+      "type": "SOURCE_REF",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm:asteria-ii-public",
+      "to": "source:atlas:bridge",
+      "type": "SOURCE_REF",
+      "sourceRefs": [
+        "source:atlas:bridge"
+      ]
+    },
+    {
+      "from": "realm:astra",
+      "to": "source:atlas:portal",
+      "type": "SOURCE_REF",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm:astra",
+      "to": "world:astra",
+      "type": "OFFICIAL_WORLD_REF",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm:astraho",
+      "to": "source:atlas:portal",
+      "type": "SOURCE_REF",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm:astraho",
+      "to": "world:astraho",
+      "type": "OFFICIAL_WORLD_REF",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm:atlas-origin",
+      "to": "realm:astra",
+      "type": "CONNECTED_TO",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm:atlas-origin",
+      "to": "realm:astraho",
+      "type": "CONNECTED_TO",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm:atlas-origin",
+      "to": "realm:marie",
+      "type": "CONNECTED_TO",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm:atlas-origin",
+      "to": "realm:myrmyl",
+      "type": "CONNECTED_TO",
+      "sourceRefs": [
+        "source:atlas:myrmyl-public"
+      ]
+    },
+    {
+      "from": "realm:atlas-origin",
+      "to": "realm:observatory",
+      "type": "CONNECTED_TO",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm:atlas-origin",
+      "to": "realm:serena",
+      "type": "CONNECTED_TO",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm:atlas-origin",
+      "to": "realm:skuld",
+      "type": "CONNECTED_TO",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm:atlas-origin",
+      "to": "source:atlas:portal",
+      "type": "SOURCE_REF",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm:marie",
+      "to": "source:atlas:portal",
+      "type": "SOURCE_REF",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm:marie",
+      "to": "world:marie",
+      "type": "OFFICIAL_WORLD_REF",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm:myrmyl",
+      "to": "source:atlas:myrmyl-public",
+      "type": "SOURCE_REF",
+      "sourceRefs": [
+        "source:atlas:myrmyl-public"
+      ]
+    },
+    {
+      "from": "realm:myrmyl",
+      "to": "world:myrmyl",
+      "type": "OFFICIAL_WORLD_REF",
+      "sourceRefs": [
+        "source:atlas:myrmyl-public"
+      ]
+    },
+    {
+      "from": "realm:observatory",
+      "to": "source:atlas:portal",
+      "type": "SOURCE_REF",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm:observatory",
+      "to": "world:observatory",
+      "type": "OFFICIAL_WORLD_REF",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm:serena",
+      "to": "source:atlas:portal",
+      "type": "SOURCE_REF",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm:serena",
+      "to": "world:serena",
+      "type": "OFFICIAL_WORLD_REF",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm:skuld",
+      "to": "source:atlas:portal",
+      "type": "SOURCE_REF",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm:skuld",
+      "to": "world:skuld",
+      "type": "OFFICIAL_WORLD_REF",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "world:astra",
+      "to": "source:atlas:portal",
+      "type": "SOURCE_REF",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "world:astraho",
+      "to": "source:atlas:portal",
+      "type": "SOURCE_REF",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "world:marie",
+      "to": "source:atlas:portal",
+      "type": "SOURCE_REF",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "world:myrmyl",
+      "to": "source:atlas:myrmyl-public",
+      "type": "SOURCE_REF",
+      "sourceRefs": [
+        "source:atlas:myrmyl-public"
+      ]
+    },
+    {
+      "from": "world:observatory",
+      "to": "source:atlas:portal",
+      "type": "SOURCE_REF",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "world:serena",
+      "to": "source:atlas:portal",
+      "type": "SOURCE_REF",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "world:skuld",
+      "to": "source:atlas:portal",
+      "type": "SOURCE_REF",
+      "sourceRefs": [
+        "source:atlas:portal"
+      ]
+    }
+  ],
+  "editions": [],
+  "conflicts": []
+}

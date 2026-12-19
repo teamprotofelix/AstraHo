@@ -1,6 +1,14 @@
 # Changelog
 
-## Unreleased — v2.6.1 Celestial Portals
+## Unreleased — v2.7.0 Akashic Intelligence (review candidate)
+
+- Expanded public projection for all supported source collections; approved-only records, edition history and conflict ledger.
+- Four independently grouped time domains, advanced filters, source references and public edition comparisons. No fabricated event or prior edition.
+- Candidate verification pending; previous 8/8 CI and 756/756 matrix are not evidence for the new commit.
+- Public derived catalog, multilingual search, SHA-256 static resource manifest, five initial views, local favorites and recent records, initial bidirectional navigation, decorative SVG and browser matrix definition.
+- Full record types, edition/chronology workflows, graphics and quality validation remain incomplete.
+
+## v2.6.1 Celestial Portals (merged PR #8)
 
 - Seven visual world launchers with local WebP art, featured MyrMyL entry, comfortable type scale, and responsive action layout fixing the narrow map-action column.
 - Added official MyrMyL HTTPS destination, catalog, energy path, Atlas public-link relation and pinned source; no fictional expedition or canon event inferred.
