@@ -41,7 +41,7 @@ def cross_links(browser,url):
     page.locator('[data-family-akashic=marie-asteria-public]').click()
     expect(section.locator('.akashic-detail')).to_have_attribute('data-record','character:marie-asteria-public')
     text=section.locator('.akashic-detail').inner_text()
-    assert not any(x in text for x in ['판본','기록 ID','별빛 새기기','공개 범위','Bridge checks','README'])
+    assert not any(x in text for x in ['판본','기록 ID','즐겨찾기','공개 범위','Bridge checks','README'])
     expect(section.locator('.akashic-detail .memory-art')).to_be_visible()
     assert not errors,errors
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')

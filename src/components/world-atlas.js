@@ -145,7 +145,7 @@ export async function initWorldAtlas(doc,win,worlds){
   detailCache.set(r.id,items);reconcile(detail,items);
  }
  function paintExtra(){
-  if(mode==='realm'||!visible.length){extra.hidden=true;return;}extra.hidden=false;setText(extraHead,T[mode]);
+  if(mode==='realm'||!visible.length){extra.replaceChildren();extra.hidden=true;return;}extra.hidden=false;setText(extraHead,T[mode]);
   const records=(mode==='portal'?graph.portals:graph.expeditions).filter(r=>visible.some(v=>v.id===(r.from??r.originRealmId))&&visible.some(v=>v.id===(r.to??r.destinationRealmId))&&(mode!=='portal'||!access.value||r.access===access.value));
   const items=[extraHead];
   if(!records.length){
