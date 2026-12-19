@@ -89,7 +89,7 @@ def interactions(browser,url):
     page.evaluate('delete window.__atlasArt;delete window.__atlasNode;delete window.__atlasButton')
     svg.scroll_into_view_if_needed()
     before=svg.get_attribute('viewBox')
-    svg.dispatch_event('wheel',{'deltaY':-100,'clientX':300,'clientY':300})
+    svg.evaluate("e=>e.dispatchEvent(new WheelEvent('wheel',{deltaY:-100,clientX:300,clientY:300,cancelable:true}))")
     assert svg.get_attribute('viewBox')!=before
     svg.press('Home')
     assert svg.get_attribute('viewBox')==before

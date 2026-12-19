@@ -5,7 +5,7 @@ self.ASTRA_PRECACHE = {
   "files": [
     [
       "app.js",
-      "1a1465b4c542eba8c4715f84df1a2701a820aef5"
+      "3202a5a7a6c3c549eb07e6e5cc26579e5c442c13"
     ],
     [
       "assets/akashic/akashic-dawn.webp",
@@ -281,7 +281,7 @@ self.ASTRA_PRECACHE = {
     ],
     [
       "src/components/world-preview.js",
-      "f3f88f1dfdc4f7466ff41314b79c2e0fca6f6d37"
+      "2e26fde20e12781145eab953720de6ae189d24a3"
     ],
     [
       "src/components/world-tree.js",
