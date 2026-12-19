@@ -382,3 +382,26 @@ html body :is(.family-graph,.akashic-graph){background:radial-gradient(ellipse a
 html body .family-list img{border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px var(--rim)}
 html body :is(.family-profile,.atlas-detail,.akashic-detail,.companion-card) a{color:var(--color-gold);text-underline-offset:5px;text-decoration-color:var(--rim)}
 @media(max-width:600px){html body .family-list button{width:100%}.star-filters label{width:100%;justify-content:space-between}.star-filters select{max-width:60%}#akashic-intelligence .akashic-tools button{flex:1 1 42%}}
+/* Starlight · illustrated reading surfaces */
+#akashic-intelligence .memory-art{width:100%;aspect-ratio:2.45;object-fit:cover;object-position:center 48%;border-radius:16px;display:block;margin:0 0 14px}
+#akashic-intelligence .akashic-card>button:has(.memory-art)::before{content:none}
+#akashic-intelligence .akashic-card:has(.memory-art){padding:10px 10px 16px;box-shadow:0 12px 36px #0307211c}
+#akashic-intelligence .akashic-card:has(.memory-art) p{margin:0 6px;line-height:1.8;word-break:keep-all}
+#akashic-intelligence .akashic-detail{scroll-margin-top:110px;margin-bottom:28px}
+#akashic-intelligence .akashic-detail .memory-art{max-height:270px}
+#akashic-intelligence .akashic-detail h3,.family-profile h3{font-size:clamp(1.4rem,3vw,2rem);font-weight:550;color:var(--color-gold);margin:.6em 0}
+html body .family-panel:empty{display:none}
+html body .atlas-interface>button,.atlas-interface .atlas-detail a{display:inline-flex;align-items:center;min-height:44px;background:var(--veil);color:var(--color-gold);padding:9px 16px;border:1px solid var(--rim);border-radius:24px;text-decoration:none;font:inherit;cursor:pointer}
+html body .atlas-interface .atlas-detail[hidden]{display:none!important}
+html body .atlas-modes button{border:0;background:transparent;border-radius:0;padding:10px 4px;word-break:keep-all}
+html body .atlas-modes button[aria-pressed=true]{background:linear-gradient(transparent,color-mix(in srgb,var(--color-gold) 10%,transparent));box-shadow:inset 0 -2px var(--color-gold)}
+html body :is(.family-profile,.akashic-detail,.atlas-detail) button[aria-pressed]::before{content:"☆";margin-right:8px;color:var(--color-gold)}
+html body :is(.family-profile,.akashic-detail,.atlas-detail) button[aria-pressed=true]::before{content:"★"}
+html body .family-list button[data-family-id]{background:linear-gradient(100deg,#071023ed,#0a16355c),url("assets/family/family-night.webp") center/cover;color:#fff;border-radius:20px;padding:18px 24px;min-width:min(100%,300px);font-size:1.15rem}
+html body .family-profile img{border-radius:50%;box-shadow:0 0 26px var(--rim)}
+html body .atlas-interface .atlas-map{background:radial-gradient(ellipse at center,#203559,#070e20);color:#fff}
+.star-gates{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:12px}
+html body .atlas-interface .atlas-detail .star-gates :is(a,button){display:flex;flex-direction:column;align-items:start;gap:8px;margin:0;padding:0 0 12px;text-indent:12px;overflow:hidden;border-radius:16px;line-height:1.5;font-weight:600}
+.star-gates img{display:block;width:100%;aspect-ratio:1.9;object-fit:cover}
+.star-gates a:hover img{filter:brightness(1.16)}
+@media(max-width:540px){.star-gates{grid-template-columns:repeat(2,minmax(0,1fr))}.star-gates img{aspect-ratio:1.35}}

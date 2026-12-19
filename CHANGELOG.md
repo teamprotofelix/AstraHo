@@ -1,5 +1,8 @@
 # Changelog
 
+## v2.7.3 Starlight
+- Restore the sky on stale filters. Show routing only with usable portal data. Illustrate memories and keep provenance in the source library.
+
 ## v2.7.2 Aurora
 - Keep the map still until zoomed. Simplify profiles, archive filters, sources and graph navigation.
 

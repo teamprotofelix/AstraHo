@@ -81,3 +81,6 @@
 
 ## v2.7.2 Aurora
 Reading-first archive, crew profiles and bounded map navigation.
+
+## v2.7.3 Starlight
+Visitor-facing memory gallery and constellation markers. Web gateways stay distinct from expeditions.

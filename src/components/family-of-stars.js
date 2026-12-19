@@ -1,8 +1,8 @@
 import {filterCharacters,visibleRelationships,readFamilyState,emptyFilters} from '../core/family-catalog.js';
 const labels={
- ko:['인물 아카이브','별의 인연','조직','성장 연대기','검색','세계','정전','연속성','조직','활동 상태','즐겨찾기만','전체','초기화','공개 기록 없음','즐겨찾기','지도에서 보기','출처 및 판본','정보 미확정','확대','축소','중앙 정렬','저장 실패','관계 유형','관련 인물','전문 분야'],
- en:['Crew Archive','Stellar Bonds','Organization','Growth Chronicle','Search','World','Canon','Continuity','Organization','Activity','Favorites only','All','Reset','No public records','Favorite','View in Atlas','Sources and edition','Unknown','Zoom in','Zoom out','Center','Storage unavailable','Relationship type','Characters','Specialties'],
- ja:['人物アーカイブ','星の絆','組織','成長年表','検索','世界','正典','連続性','組織','活動状態','お気に入りのみ','すべて','リセット','公開記録なし','お気に入り','世界地図で見る','出典と版','未確定','拡大','縮小','中央に戻す','保存できません','関係の種類','関連人物','専門分野']
+ ko:['동료 만나기','별의 인연','조직','성장 연대기','검색','세계','정전','연속성','조직','활동 상태','새긴 별만','전체','초기화','공개 기록 없음','별빛 새기기','지도에서 보기','출처 및 판본','정보 미확정','확대','축소','중앙 정렬','저장 실패','관계 유형','관련 인물','전문 분야'],
+ en:['Crew Archive','Stellar Bonds','Organization','Growth Chronicle','Search','World','Canon','Continuity','Organization','Activity','Starred only','All','Reset','No public records','Mark a star','View in Atlas','Sources and edition','Unknown','Zoom in','Zoom out','Center','Storage unavailable','Relationship type','Characters','Specialties'],
+ ja:['人物アーカイブ','星の絆','組織','成長年表','検索','世界','正典','連続性','組織','活動状態','印のある星のみ','すべて','リセット','公開記録なし','星を刻む','世界地図で見る','出典と版','未確定','拡大','縮小','中央に戻す','保存できません','関係の種類','関連人物','専門分野']
 };
 const KEY='astra.family.v1',root=new URL('../../',import.meta.url);
 export async function initFamily(doc,win,worlds){
@@ -33,7 +33,7 @@ export async function initFamily(doc,win,worlds){
  const reset=()=>{clearFilters();paint();persist();};
  const resetPersonalization=()=>{clearFilters();state.selected=null;state.favorites=[];state.mode='archive';paint();persist();};
  const resetLabel=({ko:'개인화 전체 초기화',en:'Reset all personalization',ja:'個人設定をすべてリセット'})[lang];
- const resetConfirm=({ko:'즐겨찾기와 모든 개인 설정을 삭제하시겠습니까?',en:'Delete favorites and all personal settings?',ja:'お気に入りと個人設定をすべて削除しますか？'})[lang];
+ const resetConfirm=({ko:'새긴 별빛과 모든 개인 설정을 삭제하시겠습니까?',en:'Delete favorites and all personal settings?',ja:'星を刻むと個人設定をすべて削除しますか？'})[lang];
  search.maxLength=200;applyFilters();
  tools.append(wrap(L[4],search),wrap(L[5],worldFilter),wrap(L[6],canon),wrap(L[7],continuity),wrap(L[8],org),wrap(L[9],activity),wrap(L[22],type),wrap(L[10],fav),button(L[12],reset),button(resetLabel,()=>{if(win.confirm(resetConfirm))resetPersonalization();}));
  const filters=el('details',null,'star-filters'),fields=el('div',null,'family-tools');
@@ -57,7 +57,7 @@ export async function initFamily(doc,win,worlds){
  svg.addEventListener('pointerleave',e=>{if(!svg.hasPointerCapture(e.pointerId))pointers.delete(e.pointerId);});
  camera();
  const reconcile=(parent,items)=>{const keep=new Set(items);for(const child of [...parent.children])if(!keep.has(child))child.remove();for(let i=0;i<items.length;i++)if(parent.children[i]!==items[i])parent.insertBefore(items[i],parent.children[i]??null);};
- const portrait=c=>{const image=el('img');image.alt='';image.width=80;image.height=80;image.loading='lazy';const fallback=new URL('assets/family/symbols/unknown-person.svg',root).href;image.src=c.portrait?.path?.match(/^assets\/family\/portraits\/[a-z0-9-]+\.webp$/)?new URL(c.portrait.path,root).href:fallback;image.addEventListener('error',()=>{if(image.src!==fallback)image.src=fallback;},{once:true});return image;};
+ const portrait=c=>{const image=el('img');image.alt='';image.width=80;image.height=80;image.loading='lazy';const fallback=new URL('assets/family/symbols/unknown-person.svg',root).href;image.src=c.id==='marie-asteria-public'?new URL('assets/orb-marie-mobile.webp',root).href:c.portrait?.path?.match(/^assets\/family\/portraits\/[a-z0-9-]+\.webp$/)?new URL(c.portrait.path,root).href:fallback;image.addEventListener('error',()=>{if(image.src!==fallback)image.src=fallback;},{once:true});return image;};
  function sources(refs){const ul=el('ul');for(const id of refs){const s=sourceMap.get(id);if(!s||s.publicationStatus!=='PUBLIC'||!s.url.startsWith('https://'))continue;const li=el('li'),a=el('a',s.title);a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';li.append(a);ul.append(li);}return ul;}
  function graph(){
   const n=visible.length,cols=Math.ceil(Math.sqrt(n*16/9)),spacing=76;
@@ -72,24 +72,24 @@ export async function initFamily(doc,win,worlds){
  function profile(){
   const c=visible.find(x=>x.id===state.selected);if(!c){detail.hidden=true;lastProfile='';detail.replaceChildren();return;}detail.hidden=false;
   if(lastProfile===c.id){favoriteButton.setAttribute('aria-pressed',String(state.favorites.includes(c.id)));return;}lastProfile=c.id;
-  const f=button(L[14],()=>{state.favorites=state.favorites.includes(c.id)?state.favorites.filter(x=>x!==c.id):[...state.favorites,c.id];persist();paint();});favoriteButton=f;f.dataset.familyFavorite='true';f.setAttribute('aria-pressed',String(state.favorites.includes(c.id)));
-  const parts=[portrait(c),el('h3',loc(c.localizedName)),el('p',c.id+' · '+c.canonClass+' · '+c.continuityId),el('p',loc(c.localizedSummary)),el('p',L[24]+': '+c.specialties.map(loc).join(' · ')),el('p',L[9]+': '+c.activityStatus),el('p',loc(c.localizedPersonality)),f];
+  const f=button(L[14],()=>{state.favorites=state.favorites.includes(c.id)?state.favorites.filter(x=>x!==c.id):[...state.favorites,c.id];persist();paint();});f.setAttribute('aria-label',L[14]);favoriteButton=f;f.dataset.familyFavorite='true';f.setAttribute('aria-pressed',String(state.favorites.includes(c.id)));
+  const parts=[portrait(c),el('h3',loc(c.localizedName)),el('p',loc(c.localizedSummary)),el('p',L[24]+': '+c.specialties.map(loc).join(' · ')),el('p',loc(c.localizedPersonality)),f];
   const affiliations=data.affiliations.filter(a=>a.characterId===c.id);for(const a of affiliations){parts.push(el('p',loc(data.organizations.find(o=>o.id===a.organizationId)?.localizedName)+' · '+loc(a.localizedRank)+' · '+loc(a.localizedRole)+' · '+loc(a.localizedDuties)),sources(a.sourceRefs));}
-  if(!affiliations.length)parts.push(el('p',L[8]+': '+L[17]));
+
   for(const id of c.worldRefs){const b=button(L[15]+' · '+worldName(id),()=>doc.dispatchEvent(new CustomEvent('astra:family-atlas',{detail:{id}})));b.dataset.familyAtlas=id;parts.push(b);}
   const archiveButton=button(({ko:'아카식 기록 보기',en:'View Akashic record',ja:'アカシック記録を見る'})[lang],()=>doc.dispatchEvent(new CustomEvent('astra:request-akashic',{detail:{id:'character:'+c.id}})));archiveButton.dataset.familyAkashic=c.id;parts.push(archiveButton);
-  parts.push(el('h4',L[16]),sources(c.sourceRefs));detail.replaceChildren(...parts);
+  detail.replaceChildren(...parts);
  }
  function paint(){
   const old=doc.activeElement?.dataset.familyId??doc.activeElement?.dataset.familyNode,wasFav=doc.activeElement?.dataset.familyFavorite==='true';
   visible=filterCharacters(data,{query:search.value,world:worldFilter.value,canon:canon.value,continuity:continuity.value,organization:org.value,activity:activity.value,favoritesOnly:fav.checked,favorites:state.favorites});
   if(!visible.some(c=>c.id===state.selected))state.selected=null;
   status.textContent=visible.length+' / '+data.characters.length;for(let i=0;i<modes.length;i++)tabButtons[i].setAttribute('aria-pressed',String(state.mode===modes[i]));
-  const items=visible.map(c=>{if(!cards.has(c.id)){const b=button('',()=>select(c.id));b.append(portrait(c),el('span',loc(c.localizedName)+' · '+c.canonClass));b.dataset.familyId=c.id;cards.set(c.id,b);}const b=cards.get(c.id);b.setAttribute('aria-pressed',String(c.id===state.selected));return b;});reconcile(list,items);
+  const items=visible.map(c=>{if(!cards.has(c.id)){const b=button('',()=>select(c.id));b.append(portrait(c),el('span',loc(c.localizedName)));b.dataset.familyId=c.id;cards.set(c.id,b);}const b=cards.get(c.id);b.setAttribute('aria-pressed',String(c.id===state.selected));return b;});reconcile(list,items);
   if(state.mode==='bonds')graph();
   else if(state.mode==='organization'){const rows=data.organizations.filter(o=>data.affiliations.some(a=>a.organizationId===o.id&&visible.some(c=>c.id===a.characterId)));panel.replaceChildren(...(rows.length?rows.map(o=>{const p=el('div',loc(o.localizedName)+' · '+data.affiliations.filter(a=>a.organizationId===o.id&&visible.some(c=>c.id===a.characterId)).map(a=>loc(byId.get(a.characterId).localizedName)+' / '+loc(a.localizedRole)+' · '+a.status).join(' · '));p.append(sources(o.sourceRefs));return p;}):[el('p',L[13])]));}
   else if(state.mode==='growth'){const events=data.growthEvents.filter(e=>e.characterRefs.some(id=>visible.some(c=>c.id===id))&&(!state.selected||e.characterRefs.includes(state.selected))).sort((a,b)=>a.continuityId.localeCompare(b.continuityId)||a.chronology.kind.localeCompare(b.chronology.kind)||(a.chronology.order??Infinity)-(b.chronology.order??Infinity)||String(a.chronology.date??'').localeCompare(String(b.chronology.date??'')));panel.replaceChildren(...(events.length?events.map(e=>{const p=el('div',loc(e.localizedTitle)+' · '+e.chronology.kind+' · '+(e.chronology.date??e.chronology.label??L[17])+' · '+loc(e.localizedSummary));p.append(sources(e.sourceRefs));return p;}):[el('p',L[13])]));}
-  else panel.replaceChildren(el('p',visible.length?L[23]:L[13]));
+  else panel.replaceChildren(...(visible.length?[]:[el('p',L[13])]));
   profile();if(old&&!visible.some(c=>c.id===old))search.focus();if(wasFav&&!state.selected)fav.focus();
  }
  win.addEventListener('storage',e=>{if(e.key===KEY||e.key===null){state=read();applyFilters();paint();}});

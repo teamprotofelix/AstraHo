@@ -1,4 +1,4 @@
-const atlasLabels={"ko":["세계관 지도","공개 웹 연결은 차원 이동 또는 원정 기록이 아닙니다.","공식 세계 목록으로 이동"],"en":["World Atlas","Public website links are not dimensional travel or expeditions.","Browse the official worlds"],"ja":["世界地図","公開サイトへのリンクは次元移動や遠征ではありません。","公式世界を見る"]};
+const atlasLabels={"ko":["세계관 지도","별을 눌러 그 너머의 세계를 만나세요.","공식 세계 목록으로 이동"],"en":["World Atlas","Choose a star to meet the world beyond.","Browse the official worlds"],"ja":["世界地図","星に触れて、その先の世界へ。","公式世界を見る"]};
 export function renderAtlas(lang='ko'){
  const [title,note,link]=atlasLabels[lang];
  return {nav:'<a href="#world-atlas">'+title+'</a>',section:'    <section class="atlas-section" id="world-atlas" aria-labelledby="atlas-title">\n      <p>WORLD ATLAS · COSMIC CARTOGRAPHY</p>\n      <h2 id="atlas-title" tabindex="-1">'+title+'</h2>\n      <p>'+note+'</p>\n      <p class="atlas-fallback"><a href="#worlds">'+link+'</a></p>\n    </section>\n\n'};
