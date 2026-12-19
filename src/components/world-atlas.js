@@ -4,9 +4,9 @@ import {worlds as rawWorlds} from '../core/catalog.js';
 import {createCompanionStore} from '../core/companion-storage.js';
 import {createAtlasStore,KEY as ATLAS_KEY} from '../core/atlas-storage.js';
 const WORDS={
- ko:['세계 지도','차원 포탈','원정 기록','세계 검색','전체','정전 분류','탐사 상태','즐겨찾기만','초기화','확대','축소','전체 지도','검색 결과가 없습니다.','공개가 승인된 기록이 없습니다.','출처 및 판본','차원 경로 탐색','출발','목적지','초대 필요 경로 포함','확인된 이동 가능 경로가 없습니다.','탐색 후보 (정전 사건 아님)','공식 세계 방문','세계수에서 보기','세계관 지도에서 보기','미확정','세계 법칙','세계를 선택하십시오.','지도를 불러오지 못했습니다.','세계 관계 지도','방향키·드래그로 이동, 두 손가락으로 확대·축소','포탈 접근 상태','세계 유형'],
- en:['Realm map','Dimensional portals','Expedition archive','Search worlds','All','Canon class','Exploration status','Favorites only','Reset','Zoom in','Zoom out','Full map','No matching realms.','No approved public records.','Sources and editions','Dimensional route explorer','Origin','Destination','Include invitation-required routes','No verified traversable route.','Candidate route (not a canon event)','Visit official world','View on Yggdrasil','Explore in World Atlas','Unconfirmed','World laws','Select a realm.','Atlas unavailable.','World relationship map','Pan with arrows or drag; pinch to zoom','Portal access','Entity type'],
- ja:['世界地図','次元ポータル','遠征記録','世界を検索','すべて','正典分類','探査状態','お気に入りのみ','リセット','拡大','縮小','地図全体','該当する世界がありません。','公開承認済みの記録はありません。','出典と版','次元経路探索','出発','到着','招待が必要な経路を含む','確認済みの移動経路はありません。','候補経路（正典の事件ではない）','公式世界を訪問','世界樹で表示','世界地図で探索','未確定','世界の法則','世界を選択してください。','地図を読み込めませんでした。','世界関係地図','方向キー・ドラッグで移動、ピンチで拡大縮小','ポータルアクセス','世界の種類']
+ ko:['세계 지도','차원 포탈','원정 기록','세계 검색','전체','정전 분류','탐사 상태','새긴 별만','초기화','확대','축소','전체 지도','검색 결과가 없습니다.','공개가 승인된 기록이 없습니다.','출처 및 판본','차원 경로 탐색','출발','목적지','초대 필요 경로 포함','확인된 이동 가능 경로가 없습니다.','탐색 후보 (정전 사건 아님)','공식 세계 방문','세계수에서 보기','세계관 지도에서 보기','미확정','세계 법칙','세계를 선택하십시오.','지도를 불러오지 못했습니다.','세계 관계 지도','방향키·드래그로 이동, 두 손가락으로 확대·축소','포탈 접근 상태','세계 유형'],
+ en:['Realm map','Dimensional portals','Expedition archive','Search worlds','All','Canon class','Exploration status','Starred only','Reset','Zoom in','Zoom out','Full map','No matching realms.','No approved public records.','Sources and editions','Dimensional route explorer','Origin','Destination','Include invitation-required routes','No verified traversable route.','Candidate route (not a canon event)','Visit official world','View on Yggdrasil','Explore in World Atlas','Unconfirmed','World laws','Select a realm.','Atlas unavailable.','World relationship map','Pan with arrows or drag; pinch to zoom','Portal access','Entity type'],
+ ja:['世界地図','次元ポータル','遠征記録','世界を検索','すべて','正典分類','探査状態','印のある星のみ','リセット','拡大','縮小','地図全体','該当する世界がありません。','公開承認済みの記録はありません。','出典と版','次元経路探索','出発','到着','招待が必要な経路を含む','確認済みの移動経路はありません。','候補経路（正典の事件ではない）','公式世界を訪問','世界樹で表示','世界地図で探索','未確定','世界の法則','世界を選択してください。','地図を読み込めませんでした。','世界関係地図','方向キー・ドラッグで移動、ピンチで拡大縮小','ポータルアクセス','世界の種類']
 };
 const KEYS=['realm','portal','expedition','search','all','canon','exploration','favorites','reset','zoomIn','zoomOut','center','empty','none','source','route','from','to','invitation','noRoute','candidate','visit','back','atlas','unknown','laws','pick','load','map','pan','access','type'];
 const initialized=new WeakSet();
@@ -39,11 +39,16 @@ export async function initWorldAtlas(doc,win,worlds){
  const store=createCompanionStore(()=>win.localStorage,worlds.map(w=>w.id));
  let favorites=store.read().state.favorites,mode='realm',selected=null,visible=[],route=null,camera={x:0,y:0,w:800,h:480};
  const atlasStore=createAtlasStore(()=>win.localStorage,rows.map(r=>r.id),rows.filter(r=>!r.worldRef&&r.entityType!=='ORIGIN').map(r=>r.id));
- const localLabels={ko:['차원 북마크','Atlas 설정 초기화','선택 세계 중심','왼쪽','오른쪽','위','아래','설정을 저장할 수 없습니다.'],en:['Dimension bookmark','Reset Atlas settings','Center selected realm','Left','Right','Up','Down','Settings could not be saved.'],ja:['次元ブックマーク','地図設定をリセット','選択した世界を中央に','左','右','上','下','設定を保存できません。']}[lang];
+ const localLabels={ko:['별빛 새기기','별지도 설정 지우기','선택 세계 중심','왼쪽','오른쪽','위','아래','설정을 저장할 수 없습니다.'],en:['Dimension bookmark','Reset Atlas settings','Center selected realm','Left','Right','Up','Down','Settings could not be saved.'],ja:['次元ブックマーク','地図設定をリセット','選択した世界を中央に','左','右','上','下','設定を保存できません。']}[lang];
  let bookmarks=[],saveStatus=create('p');saveStatus.setAttribute('role','status');
- function apply(saved){mode=saved.mode;selected=saved.selected;bookmarks=saved.bookmarks;canon.value=saved.filters.canon;explore.value=saved.filters.exploration;access.value=saved.filters.access;fav.checked=saved.filters.favoritesOnly;}
+ let restoring=false;
+ function apply(saved){restoring=true;mode=saved.mode;selected=saved.selected;bookmarks=saved.bookmarks;canon.value=saved.filters.canon;explore.value=saved.filters.exploration;access.value=graph.portals.length?saved.filters.access:'';fav.checked=saved.filters.favoritesOnly;}
  function persist(patch){const result=atlasStore.change(patch);saveStatus.textContent=result.status==='ok'?'':localLabels[7];return result;}
  apply(atlasStore.read().state);
+ const passage=graph.portals.some(p=>['OPEN','INVITATION_REQUIRED'].includes(p.access));
+ const words=(ko,en,ja)=>({ko,en,ja})[lang];
+ if(!graph.portals.length)T.portal=words('세계의 문','Gateways','世界の扉');
+ if(!graph.expeditions.length)T.expedition=words('나의 별자리','My stars','私の星座');
  const modeButtons=new Map();
  for(const key of ['realm','portal','expedition']){const b=btn(T[key],()=>{mode=key;if(key!=='portal')clearRoute();persist({mode});paint();});b.dataset.mode=key;modeButtons.set(key,b);modes.append(b);}
  const coords=new Map(),hub=rows.find(r=>r.entityType==='ORIGIN');if(hub)coords.set(hub.id,[400,240]);
@@ -125,28 +130,41 @@ export async function initWorldAtlas(doc,win,worlds){
   }
   reconcile(edgeLayer,drawEdges);reconcile(nodeLayer,drawNodes);
  }
- const detailCache=new Map(),emptyDetail=create('p',T.pick),listCache=new Map(),extraCache=new Map(),extraHead=create('h3'),extraEmpty=create('p',T.none);
+ const detailCache=new Map(),emptyDetail=create('p',T.pick),listCache=new Map(),extraCache=new Map(),extraHead=create('h3');
  const setText=(el,value)=>{if(el.textContent!==value){if(el.childNodes.length===1&&el.firstChild.nodeType===3)el.firstChild.data=value;else el.textContent=value;}};
  function paintDetails(){
-  const r=byId.get(selected);if(!r){reconcile(detail,[emptyDetail]);return;}
+  const r=byId.get(selected);detail.hidden=!r;if(!r){reconcile(detail,[emptyDetail]);return;}
   if(detailCache.has(r.id)){const items=detailCache.get(r.id);const bookmark=items.find(x=>x.hasAttribute('data-atlas-bookmark'));if(bookmark)bookmark.setAttribute('aria-pressed',String(bookmarks.includes(r.id)));reconcile(detail,items);return;}
   const archiveButton=btn(({ko:'아카식 기록 보기',en:'View Akashic record',ja:'アカシック記録を見る'})[lang],()=>doc.dispatchEvent(new CustomEvent('astra:request-akashic',{detail:{id:'realm:'+r.id}})));archiveButton.dataset.atlasAkashic=r.id;const items=[archiveButton];
-  if(r.id==='asteria-ii-public')items.push(btn(({ko:'관련 공개 인물 보기',en:'View public characters',ja:'公開人物を見る'})[lang],()=>doc.dispatchEvent(new CustomEvent('astra:atlas-family',{detail:{id:r.id}}))));
-  items.push(create('h3',r.name),create('p',r.summary),create('p',T.type+': '+r.entityType),create('p',T.canon+': '+r.canonClass+' · '+T.exploration+': '+r.explorationStatus),create('p',T.laws+': '+(r.worldLaws?.[lang]??T.unknown)),create('h4',T.source),sourceList(r.sourceRefs));
+  if(r.id==='asteria-ii-public')items.push(btn(({ko:'함교의 동료 만나기',en:'View public characters',ja:'公開人物を見る'})[lang],()=>doc.dispatchEvent(new CustomEvent('astra:atlas-family',{detail:{id:r.id}}))));
+  items.unshift(create('h3',r.name),create('p',r.summary));
+  if(r.worldLaws?.[lang])items.push(create('p',r.worldLaws[lang]));
   const w=byWorld.get(r.worldRef);if(w){items.push(link(T.visit,w.url),btn(T.back,()=>{const orb=[...doc.querySelectorAll('.orb')].find(a=>a.dataset.realm===w.id);orb?.focus();doc.getElementById('tree')?.scrollIntoView();}));}
   if(!w&&r.entityType!=='ORIGIN'){const toggle=btn(localLabels[0],()=>{const result=atlasStore.toggle(r.id);saveStatus.textContent=result.status==='ok'?'':localLabels[7];if(result.status==='ok')bookmarks=result.state.bookmarks;clearRoute();paint();const next=detail.querySelector('[data-atlas-bookmark]');if(next)next.focus();else fav.focus();});toggle.dataset.atlasBookmark='true';toggle.setAttribute('aria-pressed',String(bookmarks.includes(r.id)));items.push(toggle);}
   for(const p of graph.portals.filter(p=>p.from===selected||p.to===selected)){items.push(create('p',p.type+' · '+p.access+' · '+p.conditions[lang]),sourceList(p.sourceRefs));}
   detailCache.set(r.id,items);reconcile(detail,items);
  }
  function paintExtra(){
-  if(mode==='realm'){extra.hidden=true;return;}extra.hidden=false;setText(extraHead,T[mode]);
+  if(mode==='realm'||!visible.length){extra.hidden=true;return;}extra.hidden=false;setText(extraHead,T[mode]);
   const records=(mode==='portal'?graph.portals:graph.expeditions).filter(r=>visible.some(v=>v.id===(r.from??r.originRealmId))&&visible.some(v=>v.id===(r.to??r.destinationRealmId))&&(mode!=='portal'||!access.value||r.access===access.value));
-  const items=[extraHead];if(!records.length)items.push(extraEmpty);
+  const items=[extraHead];
+  if(!records.length){
+   const gates=mode==='portal';
+   const matches=visible.filter(r=>gates?byWorld.has(r.worldRef):[...favorites,...bookmarks].includes(r.id));
+   if(!matches.length){if(gates){extra.hidden=true;return;}
+    items.push(create('p',words('세계의 문에서 별빛을 새기면 이곳에 나만의 별자리가 펼쳐집니다.','Mark stars at the gateways to form your constellation.','世界の扉で星を刻み、星座を描きましょう。')),link(words('세계의 문으로','Find worlds','世界の扉へ'),'#worlds'));
+   }
+   for(const r of matches){const w=byWorld.get(r.worldRef);items.push(w?link('✧ '+(translations[lang]?.[w.shortName]??w.shortName),w.url):btn(r.name,()=>choose(r.id)));}
+  }
   for(const r of records){if(!extraCache.has(r.id)){const from=r.from??r.originRealmId,to=r.to??r.destinationRealmId;extraCache.set(r.id,[create('p',byId.get(from).name+' → '+byId.get(to).name+' · '+(r.access??r.status)+' · '+r.canonClass),create('p',r.conditions?.[lang]??r.localizedSummary?.[lang]),sourceList(r.sourceRefs)]);}items.push(...extraCache.get(r.id));}reconcile(extra,items);
  }
+ const recover=btn(words('모든 별 다시 보기','Show all stars','すべての星を見る'),()=>{resetCamera();reset();search.focus();});
  function paint(){summary.dataset.active=String(Boolean(canon.value||explore.value||access.value||fav.checked));const focused=doc.activeElement?.closest('.atlas-list button')?.dataset.id;const bookmarkFocused=doc.activeElement?.hasAttribute('data-atlas-bookmark');for(const [k,b] of modeButtons)b.setAttribute('aria-pressed',String(mode===k));
   visible=filterRealms(rows,{query:search.value,canon:canon.value,exploration:explore.value,favoritesOnly:fav.checked,favorites:[...favorites,...bookmarks]});
   if(access.value)visible=visible.filter(r=>access.value==='UNKNOWN'?(!graph.portals.some(p=>p.from===r.id||p.to===r.id)||graph.portals.some(p=>(p.from===r.id||p.to===r.id)&&p.access==='UNKNOWN')):graph.portals.some(p=>(p.from===r.id||p.to===r.id)&&p.access===access.value));
+  if(!visible.length&&!search.value&&restoring){canon.value=explore.value=access.value='';fav.checked=false;visible=rows;summary.dataset.active='false';}
+  restoring=false;recover.hidden=!!visible.length;mapWrap.hidden=!visible.length;list.hidden=!visible.length;
+  routeBox.hidden=!passage||visible.length<2;
   if(!visible.some(r=>r.id===selected))selected=null;setText(status,visible.length?String(visible.length)+' / '+rows.length:T.empty);
   const items=visible.map(r=>{if(!listCache.has(r.id)){const b=btn('',()=>choose(r.id));b.setAttribute('aria-description',r.name);const w=byWorld.get(r.worldRef),art=w?.portalImage??(r.entityType==='ORIGIN'?'assets/world-tree-mobile.webp':'assets/atlas/atlas-night.webp');const img=create('img');img.src=new URL('../../'+art,import.meta.url).href;img.alt='';img.width=600;img.height=400;img.loading='lazy';img.decoding='async';b.append(img,create('span',w?translations[lang]?.[w.shortName]??w.shortName:r.name));b.dataset.id=r.id;listCache.set(r.id,b);}const b=listCache.get(r.id);b.setAttribute('aria-pressed',String(r.id===selected));return b;});reconcile(list,items);
   paintMap();paintDetails();paintExtra();if(focused){const next=[...list.querySelectorAll('button')].find(b=>b.dataset.id===focused);(next??search).focus();}else if(bookmarkFocused)(detail.querySelector('[data-atlas-bookmark]')??fav).focus();
@@ -161,8 +179,9 @@ export async function initWorldAtlas(doc,win,worlds){
  optionsPanel.append(label(T.canon,canon),label(T.exploration,explore),label(T.access,access),label(T.favorites,fav),btn(T.reset,reset),btn(localLabels[1],()=>{const result=atlasStore.reset();saveStatus.textContent=result.status==='ok'?'':localLabels[7];if(result.status==='ok'){apply(result.state);search.value='';clearRoute();camera={x:0,y:0,w:800,h:480};setCamera();paint();}}));
  search.addEventListener('input',()=>{clearRoute();paint();});for(const e of [canon,explore,access,fav])e.addEventListener('change',saveFilters);
  win.addEventListener('storage',e=>{if(e.key===ATLAS_KEY||e.key===null){clearRoute();apply(atlasStore.read().state);paint();}});
- doc.addEventListener('astra:companion',e=>{favorites=e.detail.favorites;if(fav.checked){clearRoute();paint();}});
- mapWrap.append(svg);view.append(modes,controls,status,saveStatus,mapWrap,list,detail,extra,routeBox);
+ doc.addEventListener('astra:companion',e=>{favorites=e.detail.favorites;if(fav.checked||mode==="expedition"){clearRoute();paint();}});
+ if(!graph.portals.length)access.parentElement.hidden=true;
+ mapWrap.append(svg);view.append(modes,controls,status,recover,saveStatus,mapWrap,extra,list,detail,routeBox);
  section.append(view);fallback.hidden=true;section.dataset.ready='true';initialized.add(section);paint();if(win.location.hash==='#world-atlas')section.scrollIntoView();
  return {openWorld(id){reset();if(id&&byId.has(id))choose(id);section.scrollIntoView();section.querySelector('h2')?.focus();}};
  }catch(error){fallback.hidden=false;fallback.append(doc.createTextNode(' · '+T.load));throw error;}

@@ -76,7 +76,7 @@ def matrix(browser,url):
     print('PASS Yggdrasil 108 viewport/theme/language/mode combinations')
 def interactions(browser,url):
     context=browser.new_context(viewport={'width':1280,'height':900},reduced_motion='no-preference')
-    page=context.new_page();page.goto(url);ready(page,'2.7.2')
+    page=context.new_page();page.goto(url);ready(page,'2.7.3')
     section=page.locator('.tree-section');expect(page.locator('.ygg-controls')).to_be_visible()
     page.locator('.orb[data-realm="marie"]').focus()
     mode(page,'constellation')
@@ -88,7 +88,7 @@ def interactions(browser,url):
     assert page.evaluate("JSON.parse(localStorage.getItem('astra.companion.v1')||'{\"recents\":[]}').recents.length===0")
     page.locator('.companion-card button').first.click()
     expect(page.locator('.orb[data-realm="marie"]')).to_have_attribute('data-favorite','true')
-    expect(page.locator('#ygg-state-marie')).to_contain_text('즐겨찾기')
+    expect(page.locator('#ygg-state-marie')).to_contain_text('별빛 새기기')
     tab=context.new_page();tab.goto(url)
     expect(tab.locator('.orb[data-realm="marie"]')).to_have_attribute('data-favorite','true')
     tab.locator('.companion-card button').first.click()
