@@ -27,3 +27,32 @@
 /* Atlas artwork is decoration; interactive SVG remains independent. */
 .atlas-map{background-image:linear-gradient(rgba(5,9,21,.68),rgba(5,9,21,.68)),url('../../assets/atlas/atlas-night.webp');background-size:cover;background-position:center}
 :root[data-theme=light] .atlas-map{background-image:linear-gradient(rgba(255,255,255,.72),rgba(255,255,255,.72)),url('../../assets/atlas/atlas-dawn.webp')}
+
+/* Visual cartography: compact tools, image nodes and a touch-friendly realm picker. */
+.atlas-section{border:0;background:var(--color-surface);box-shadow:var(--shadow-card);padding:clamp(12px,2.5vw,30px);margin:clamp(24px,5vw,64px) auto}
+.atlas-section h2{font-family:var(--sans);font-weight:650;letter-spacing:-.035em}
+.atlas-section p{line-height:1.6}
+.atlas-section button,.atlas-section select,.atlas-section input:not([type=checkbox]){background:var(--color-surface-elevated);border-color:var(--color-border);border-radius:12px;line-height:1.4;font-size:14px;cursor:pointer}
+.atlas-section input[type=search]{width:min(100%,300px);cursor:text}
+.atlas-modes{gap:6px}
+.atlas-modes button[aria-pressed=true]{color:#10203a;background:#ecd19d;border-color:transparent;outline:none}
+.atlas-controls{gap:8px}
+.atlas-controls label{font-size:14px;gap:6px}
+.atlas-map{border:1px solid var(--color-border);border-radius:18px;padding:8px;overflow:hidden}
+.atlas-map-tools{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-start;margin:0 0 8px}
+.atlas-map-tools button{width:44px;height:44px;padding:0;display:grid;place-items:center;font-size:23px;font-weight:600;line-height:1}
+.atlas-map svg{max-height:520px}
+.atlas-node circle{fill:#101d33;stroke:#c9aa70;stroke-width:2.5}
+.atlas-node[data-selected=true] circle{fill:#b98b43;stroke:#ffe2a4;stroke-width:5}
+.atlas-node-art{clip-path:circle(48%);pointer-events:none}
+.atlas-node text{font-family:var(--sans);font-size:17px;font-weight:650;stroke-width:2px;stroke:var(--color-surface);paint-order:stroke}
+.atlas-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:12px 0}
+.atlas-list button{min-width:0;position:relative;display:block;overflow:hidden;aspect-ratio:1.55;padding:0;background:#152139;border:1px solid rgba(218,195,148,.4);isolation:isolate;text-align:start}
+.atlas-list button img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.atlas-list button::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,10,22,.96),transparent 70%);pointer-events:none}
+.atlas-list button span{position:absolute;z-index:1;inset:auto 0 0;color:#fff;font-size:14px;font-weight:650;padding:8px 9px;text-shadow:0 1px 4px #000;overflow-wrap:normal;word-break:keep-all;line-height:1.25}
+.atlas-list button[aria-pressed=true]{outline:2px solid #d7b16d;outline-offset:1px}
+.atlas-detail{border:1px solid color-mix(in srgb,var(--color-border) 60%,transparent);border-radius:14px;background:var(--color-surface-elevated);padding:clamp(12px,2vw,20px)}
+.atlas-detail h3{margin-block:0 10px}
+@media(max-width:900px){.atlas-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:530px){.atlas-list{grid-template-columns:repeat(2,minmax(0,1fr))}.atlas-map-tools{display:grid;grid-template-columns:repeat(4,44px);justify-content:center}.atlas-node text{font-size:20px}.atlas-list button{aspect-ratio:1.55}.atlas-list button span{font-size:13px}.atlas-modes button{flex:1 1 75px}.atlas-detail a,.atlas-detail button{margin-right:5px}}

@@ -30,9 +30,9 @@ if(atlasSection){
  document.addEventListener('astra:family-atlas',async e=>{const atlas=await loadAtlas();atlas?.openWorld(e.detail.id);});
  window.addEventListener('hashchange',open);
  for(const a of document.querySelectorAll('a[href="#world-atlas"]'))a.addEventListener('click',loadAtlas);
- const go=document.createElement('button');go.type='button';go.className='companion-button';go.textContent=({ko:'세계관 지도에서 보기',en:'Explore in World Atlas',ja:'世界地図で探索'})[lang]??'World Atlas';
+ const go=document.createElement('button');go.type='button';go.className='companion-button portal-detail__atlas';go.textContent=({ko:'세계관 지도에서 보기',en:'Explore in World Atlas',ja:'世界地図で探索'})[lang]??'World Atlas';
  go.addEventListener('click',async()=>{const id=document.querySelector('.tree-section')?.dataset.active;const atlas=await loadAtlas();if(atlas)atlas.openWorld(id);else atlasSection.scrollIntoView();});
- document.querySelector('.portal-detail')?.append(go);
+ document.querySelector('.portal-detail__actions')?.append(go);
  if(location.hash==='#world-atlas')loadAtlas();
  else if('IntersectionObserver' in window){observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))loadAtlas();},{rootMargin:'240px'});observer.observe(atlasSection);}
  else loadAtlas();

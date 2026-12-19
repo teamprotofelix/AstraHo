@@ -4,9 +4,19 @@
   <p><strong>One Tree. Infinite Worlds. Eternal Memories.</strong></p>
   <p>하나의 세계수. 무한한 세계. 영원한 기억.</p>
   <p><a href="https://astra.moip.ai.kr/">공식 포털 · Explore the Worlds</a></p>
-  <p>v2.5.0 · World Atlas (merged PR #5) · v2.6.0 draft · Vanilla JavaScript · Static Web · GitHub Pages</p>
+  <p>v2.6.1 · Celestial Portals (review candidate) · v2.6.0 merged PR #6 · Vanilla JavaScript · Static Web · GitHub Pages</p>
   <p><a href="https://github.com/teamprotofelix/AstraHo/actions/workflows/ci.yml"><img src="https://github.com/teamprotofelix/AstraHo/actions/workflows/ci.yml/badge.svg" alt="ASTRA CI"></a></p>
 </div>
+
+## Celestial Portals · A visual path to every world (v2.6.1 candidate)
+
+이미지가 먼저 세계를 드러내고 글자는 보조한다. 미르의 신전을 대표 이미지로 강조하고, 여섯 기존 세계의 공식 미술 자산을 600×400 WebP 포털로 최적화했다. 세계수의 일곱 열매와 Atlas의 시각 세계 선택, 키보드·터치 및 정적 링크를 함께 유지한다.
+
+| Marie | AstraHo | Skuld |
+|---|---|---|
+| <img src="assets/portal-marie.webp" alt="Marie World portal"> | <img src="assets/portal-astraho.webp" alt="AstraHo World portal"> | <img src="assets/portal-skuld.webp" alt="Skuld Lab portal"> |
+
+[미르의 신전](https://myrmyl.moip.ai.kr/) · [공식 소스](https://github.com/teamprotofelix/MyrMyL) · [디자인 및 검증 범위](docs/CELESTIAL_PORTALS.md). 아래 기존 화면은 이전 버전의 실제 캡처이며 신규 후보의 캡처가 아니다.
 
 ## Living Yggdrasil · The World Tree Awakens.
 
@@ -39,7 +49,7 @@ Celestial Night / Celestial Dawn / System · [한국어](https://astra.moip.ai.k
 |---|---|
 | <img src="assets/readme/locale-en.webp" alt="English interface" width="480"> | <img src="assets/readme/locale-ja.webp" alt="Japanese interface" width="480"> |
 
-[Night/locale 캡처](https://github.com/teamprotofelix/AstraHo/actions/runs/48989615117) · [Dawn 캡처 및 검증](https://github.com/teamprotofelix/AstraHo/actions/runs/48990016590) · [검토 환경](https://astra-pr.moip.ai.kr/)
+[Night/locale 캡처](https://github.com/teamprotofelix/AstraHo/actions/runs/48989615117) · [Dawn 캡처 및 검증](https://github.com/teamprotofelix/AstraHo/actions/runs/48990016590)
 
 ## ASTRA Companion · Carry Your Universe With You.
 
@@ -51,11 +61,12 @@ Celestial Night / Celestial Dawn / System · [한국어](https://astra.moip.ai.k
 |---|---|
 | <img src="assets/readme/companion-desktop.webp" alt="나의 우주 데스크톱 Chromium 화면" width="540"> | <img src="assets/readme/companion-mobile.webp" alt="나의 우주 모바일 Chromium 화면" width="260"> |
 
-[검토 사이트에서 나의 우주 열기](https://astra-pr.moip.ai.kr/#my-universe)
+[나의 우주 열기](https://astra.moip.ai.kr/#my-universe)
 
-## The Six Worlds · 여섯 세계
+## The Seven Worlds · 일곱 세계
 
 <table>
+<tr><td colspan="2" align="center"><a href="https://myrmyl.moip.ai.kr/"><img src="assets/portal-myrmyl.webp" width="680" alt="MyrMyL — 미르의 신전"><br><strong>MyrMyL · 미르의 신전</strong></a><br>CREATION &amp; ETERNITY</td></tr>
 <tr><td align="center" width="50%"><a href="https://marie.moip.ai.kr/"><img src="assets/fruit-marie.webp" width="340" alt="Marie World"><br><strong>Marie World</strong></a><br>LIFE &amp; VOYAGE</td><td align="center" width="50%"><a href="https://astraho.moip.ai.kr/"><img src="assets/fruit-astraho.webp" width="340" alt="AstraHo World"><br><strong>AstraHo World</strong></a><br>THE LIVING ARK</td></tr>
 <tr><td align="center" width="50%"><a href="https://skuldlab.moip.ai.kr/"><img src="assets/fruit-skuld.webp" width="340" alt="Skuld Lab"><br><strong>Skuld Lab</strong></a><br>RESEARCH &amp; INVENTION</td><td align="center" width="50%"><a href="https://protofelix.moip.ai.kr/astra/"><img src="assets/fruit-astra.webp" width="340" alt="AstraHo Origin"><br><strong>AstraHo Origin</strong></a><br>ORIGIN &amp; LORE</td></tr>
 <tr><td align="center" width="50%"><a href="https://protofelix.moip.ai.kr/serena/"><img src="assets/fruit-serena.webp" width="340" alt="Serena Library"><br><strong>Serena Library</strong></a><br>LIBRARY &amp; CREATION</td><td align="center" width="50%"><a href="https://protofelix.moip.ai.kr/observatory/"><img src="assets/fruit-observatory.webp" width="340" alt="The Observatory"><br><strong>The Observatory</strong></a><br>STARGAZING &amp; REST</td></tr>
@@ -72,6 +83,7 @@ flowchart TD
   Tree --> astra["AstraHo Origin"]
   Tree --> serena["Serena Library"]
   Tree --> observatory["The Observatory"]
+  Tree --> myrmyl["MyrMyL · The Primordial Sanctum"]
 ```
 
 ## Architecture · 기술 구조
@@ -110,7 +122,7 @@ npm run verify
 | v2.9.0 | Dimensional Yggdrasil | 선택형 3D (계획) |
 | v3.0.0 | The Living World Ecosystem | 통합 생태계 (계획) |
 
-운영: https://astra.moip.ai.kr/ · 검토 예정: https://astra-pr.moip.ai.kr/
+운영: https://astra.moip.ai.kr/ · 검토: 운영 저장소의 PR 및 CI 아티팩트 (별도 검토 사이트 폐지)
 
 ## World Atlas — v2.5.0 development preview
 
@@ -147,13 +159,13 @@ flowchart LR
  Atlas <--> Tree["Living Yggdrasil"]
  Atlas <--> Companion["Companion favorites"]
 ```
-No approved portal or expedition records are currently asserted; empty archive states are intentional. The six official links remain in `data/worlds.json`. Public catalog connections are not dimensional travel. No story expeditions or access rights are asserted without approved evidence. See [World Atlas](docs/WORLD_ATLAS.md). PR #5 merged; public deployment verification is tracked separately.
+No approved portal or expedition records are currently asserted; empty archive states are intentional. The seven official links are maintained in `data/worlds.json`. Public catalog connections are not dimensional travel. No story expeditions or access rights are asserted without approved evidence. See [World Atlas](docs/WORLD_ATLAS.md). PR #5 merged; public deployment verification is tracked separately.
 
 ## The Family of Stars — v2.6.0 development preview
 
 <img src="assets/family/symbols/unknown-person.svg" width="160" alt="Decorative neutral constellation symbol, not a character portrait">
 
-Every Star Has a Name. Every Soul Has a Story. Four views, source-based profiles, independent local favorites and Atlas integration. Initial public scope: one ASTERIA-II simulation character; no approved organizations, bonds or growth records. [Review interface](https://astra-pr.moip.ai.kr/#family-of-stars) · [Design and remaining checks](docs/FAMILY_OF_STARS.md) · [Canon policy](docs/WORLD_CANON.md). The images below are original decorative artwork and actual browser captures, not canonical portraits. Performance results are still subject to CI; no release claimed.
+Every Star Has a Name. Every Soul Has a Story. Four views, source-based profiles, independent local favorites and Atlas integration. Initial public scope: one ASTERIA-II simulation character; no approved organizations, bonds or growth records. [Family interface](https://astra.moip.ai.kr/#family-of-stars) · [Design and remaining checks](docs/FAMILY_OF_STARS.md) · [Canon policy](docs/WORLD_CANON.md). The images below are original decorative artwork and actual browser captures, not canonical portraits. Performance results are still subject to CI; no release claimed.
 
 
 ### Celestial archive · original artwork

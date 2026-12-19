@@ -27,7 +27,8 @@ export const worlds = Object.freeze([
     "orbLabel": "MARIE WORLD",
     "shortName": "마리",
     "accessibilityLabel": "01 마리 월드, 마리와 함께하는 작은 우주 (새 탭)",
-    "cardLabel": "마리 월드 방문하기 (새 탭)"
+    "cardLabel": "마리 월드 방문하기 (새 탭)",
+    "portalImage": "assets/portal-marie.webp"
   },
   {
     "id": "astraho",
@@ -56,7 +57,8 @@ export const worlds = Object.freeze([
     "orbLabel": "ASTRAHO WORLD",
     "shortName": "아스트라호",
     "accessibilityLabel": "02 아스트라호 월드, 살아 있는 방주 (새 탭)",
-    "cardLabel": "아스트라호 월드 방문하기 (새 탭)"
+    "cardLabel": "아스트라호 월드 방문하기 (새 탭)",
+    "portalImage": "assets/portal-astraho.webp"
   },
   {
     "id": "skuld",
@@ -85,7 +87,8 @@ export const worlds = Object.freeze([
     "orbLabel": "SKULD LAB",
     "shortName": "스쿨드",
     "accessibilityLabel": "03 스쿨드 랩, 차원 연구소 (새 탭)",
-    "cardLabel": "스쿨드 랩 방문하기 (새 탭)"
+    "cardLabel": "스쿨드 랩 방문하기 (새 탭)",
+    "portalImage": "assets/portal-skuld.webp"
   },
   {
     "id": "astra",
@@ -114,7 +117,8 @@ export const worlds = Object.freeze([
     "orbLabel": "ASTRAHO ORIGIN",
     "shortName": "오리진",
     "accessibilityLabel": "04 아스트라호 오리진, 세계관의 시작 (새 탭)",
-    "cardLabel": "아스트라호 오리진 방문하기 (새 탭)"
+    "cardLabel": "아스트라호 오리진 방문하기 (새 탭)",
+    "portalImage": "assets/portal-astra.webp"
   },
   {
     "id": "serena",
@@ -143,7 +147,8 @@ export const worlds = Object.freeze([
     "orbLabel": "SERENA LIBRARY",
     "shortName": "세레나",
     "accessibilityLabel": "05 세레나의 서재, 기억과 창작 (새 탭)",
-    "cardLabel": "세레나의 서재 방문하기 (새 탭)"
+    "cardLabel": "세레나의 서재 방문하기 (새 탭)",
+    "portalImage": "assets/portal-serena.webp"
   },
   {
     "id": "observatory",
@@ -172,6 +177,37 @@ export const worlds = Object.freeze([
     "orbLabel": "OBSERVATORY",
     "shortName": "전망대",
     "accessibilityLabel": "06 별빛 전망대, 별들 사이의 휴식 (새 탭)",
-    "cardLabel": "별빛 전망대 방문하기 (새 탭)"
+    "cardLabel": "별빛 전망대 방문하기 (새 탭)",
+    "portalImage": "assets/portal-observatory.webp"
+  },
+  {
+    "id": "myrmyl",
+    "order": 7,
+    "orbOrder": 7,
+    "name": "MyrMyL",
+    "localizedName": "미르의 신전",
+    "category": "CREATION & ETERNITY",
+    "description": "아스트라 세계관의 안주인 미르의 신전. 창조와 성찰, 기억과 영원의 공간을 만나세요.",
+    "previewDescription": "창조와 기억이 빛으로 이어지는 아스트라의 안주인 미르의 성소.",
+    "url": "https://myrmyl.moip.ai.kr/",
+    "status": "linked",
+    "artwork": "assets/fruit-myrmyl.webp",
+    "orbImage": "assets/orb-myrmyl.webp",
+    "accentColor": [
+      233,
+      192,
+      127
+    ],
+    "orbPosition": {
+      "x": 50,
+      "y": 54
+    },
+    "glow": "rgba(238,205,144,.7)",
+    "delay": -3.7,
+    "orbLabel": "MYRMYL",
+    "shortName": "미르의 신전",
+    "accessibilityLabel": "07 미르의 신전, 태초의 성소 (새 탭)",
+    "cardLabel": "미르의 신전 방문하기 (새 탭)",
+    "portalImage": "assets/portal-myrmyl.webp"
   }
 ].map(Object.freeze));

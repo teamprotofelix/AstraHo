@@ -23,9 +23,12 @@ def matrix(browser,url):
                 for mode in ('realm','portal','expedition'):
                     atlas.locator('[data-mode="'+mode+'"]').click()
                     expect(atlas.locator('[data-mode="'+mode+'"]')).to_have_attribute('aria-pressed','true')
-                    expect(atlas.locator('.atlas-list button')).to_have_count(8)
-                    expect(atlas.locator('.atlas-node')).to_have_count(8)
-                    expect(atlas.locator('.atlas-edge')).to_have_count(6 if mode=='realm' else 0)
+                    expect(atlas.locator('.atlas-list button')).to_have_count(9)
+                    expect(atlas.locator('.atlas-node')).to_have_count(9)
+                    expect(atlas.locator('.atlas-list button img')).to_have_count(9)
+                    expect(atlas.locator('.atlas-node[data-id=myrmyl] image')).to_have_count(1)
+                    assert atlas.locator('.atlas-map-tools button').evaluate_all("items=>items.length===8&&items.every(e=>e.getAttribute('aria-label')&&e.getBoundingClientRect().width>=44&&e.getBoundingClientRect().height>=44)")
+                    expect(atlas.locator('.atlas-edge')).to_have_count(7 if mode=='realm' else 0)
                     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(width,lang,theme,mode)
                     count+=1
                     if width in (390,1440) and theme in ('light','dark') and lang=='ko':
@@ -45,6 +48,9 @@ def interactions(browser,url):
     expect(atlas.locator('.atlas-node[data-selected="true"]')).to_have_count(1)
     expect(atlas.locator('.atlas-detail a[href="https://marie.moip.ai.kr/"]')).to_have_count(1)
     expect(atlas.locator('.atlas-detail')).not_to_have_count(0)
+    atlas.locator('.atlas-list button[data-id=myrmyl]').click()
+    expect(atlas.locator('.atlas-detail a[href="https://myrmyl.moip.ai.kr/"]')).to_have_count(1)
+    atlas.locator('.atlas-list button[data-id=marie]').click()
     atlas.locator('input[type=search]').fill('ＭＡＲＩＥ')
     expect(atlas.locator('.atlas-list button')).to_have_count(1)
     atlas.locator('input[type=search]').fill('no-result-993')
@@ -90,12 +96,12 @@ def interactions(browser,url):
     context=browser.new_context(java_script_enabled=False,service_workers='block')
     page=context.new_page();page.goto(url)
     expect(page.locator('.atlas-fallback a')).to_be_visible()
-    expect(page.locator('.realm-card')).to_have_count(6)
+    expect(page.locator('.realm-card')).to_have_count(7)
     context.close()
     context=browser.new_context(service_workers='block')
     page=context.new_page();page.route('**/data/atlas/graph.json',lambda route:route.abort())
     page.goto(url+'#world-atlas');expect(page.locator('#world-atlas')).to_have_attribute('data-failed','true');expect(page.locator('.atlas-fallback a')).to_be_visible()
-    expect(page.locator('.ygg-controls')).to_be_visible();expect(page.locator('.realm-card')).to_have_count(6)
+    expect(page.locator('.ygg-controls')).to_be_visible();expect(page.locator('.realm-card')).to_have_count(7)
     context.close()
     print('PASS Atlas filter, route invalidation, bookmark focus, mouse pan, no inferred visit, no-JS and failure isolation')
 def cold_start(browser,url):
@@ -105,7 +111,7 @@ def cold_start(browser,url):
     page.goto(url)
     page.wait_for_timeout(500)
     assert page.locator('.tree-image').evaluate("(img)=>img.currentSrc.endsWith('/assets/world-tree-mobile.webp')")
-    assert page.locator('.orb img').evaluate_all("imgs=>imgs.length===6&&imgs.every(i=>i.currentSrc.endsWith('-mobile.webp'))")
+    assert page.locator('.orb img').evaluate_all("imgs=>imgs.length===7&&imgs.every(i=>i.currentSrc.endsWith('-mobile.webp'))")
     assert not any('/data/atlas/graph.json' in x or '/src/components/world-atlas.js' in x for x in requests),requests
     expect(page.locator('#world-atlas')).not_to_have_attribute('data-ready','true')
     page.locator('.orb[data-realm=marie]').focus()
@@ -117,7 +123,7 @@ def cold_start(browser,url):
     context=browser.new_context(viewport={'width':1440,'height':900},service_workers='block',java_script_enabled=False)
     page=context.new_page();page.goto(url+'en/')
     assert page.locator('.tree-image').evaluate("(img)=>img.currentSrc.endsWith('/assets/world-tree.webp')")
-    assert page.locator('.orb img').evaluate_all("imgs=>imgs.length===6&&imgs.every(i=>!i.currentSrc.endsWith('-mobile.webp')&&i.currentSrc.endsWith('.webp'))")
+    assert page.locator('.orb img').evaluate_all("imgs=>imgs.length===7&&imgs.every(i=>!i.currentSrc.endsWith('-mobile.webp')&&i.currentSrc.endsWith('.webp'))")
     expect(page.locator('.atlas-fallback a')).to_be_visible()
     context.close()
     print('PASS responsive official artwork, cold Atlas deferral, tree-to-Atlas selection and no-JS desktop')
@@ -176,7 +182,7 @@ def transition(browser,url,release,previous):
     page.locator('#theme-select').select_option('dark')
     snapshot=page.evaluate("localStorage.getItem('astra.companion.v1')")
     prefs=page.evaluate("localStorage.getItem('astra.preferences.v1')")
-    page=switch_release(context,page,release,ROOT,'2.6.0',url,'2.4.0')
+    page=switch_release(context,page,release,ROOT,'2.6.1',url,'2.4.0')
     page.locator('#world-atlas').scroll_into_view_if_needed()
     expect(page.locator('#world-atlas')).to_have_attribute('data-ready','true')
     context.set_offline(True)
@@ -184,20 +190,20 @@ def transition(browser,url,release,previous):
         page.goto(url+lang+'#world-atlas')
         page.locator('#world-atlas').scroll_into_view_if_needed()
         expect(page.locator('#world-atlas')).to_have_attribute('data-ready','true')
-        expect(page.locator('.atlas-node')).to_have_count(8)
+        expect(page.locator('.atlas-node')).to_have_count(9)
     context.set_offline(False)
     page.goto(url)
-    page=switch_release(context,page,release,previous,'2.4.0',url,'2.6.0')
+    page=switch_release(context,page,release,previous,'2.4.0',url,'2.6.1')
     expect(page.locator('#world-atlas')).to_have_count(0)
     assert page.evaluate("localStorage.getItem('astra.companion.v1')")==snapshot
     assert page.evaluate("localStorage.getItem('astra.preferences.v1')")==prefs
-    page=switch_release(context,page,release,ROOT,'2.6.0',url,'2.4.0')
+    page=switch_release(context,page,release,ROOT,'2.6.1',url,'2.4.0')
     page.locator('#world-atlas').scroll_into_view_if_needed()
     expect(page.locator('#world-atlas')).to_have_attribute('data-ready','true')
     assert page.evaluate("localStorage.getItem('astra.companion.v1')")==snapshot
     assert page.evaluate("localStorage.getItem('astra.preferences.v1')")==prefs
     context.close()
-    print('PASS actual v2.4.0 → v2.6.0 → v2.4.0 → v2.6.0')
+    print('PASS actual v2.4.0 → v2.6.1 → v2.4.0 → v2.6.1')
 if __name__=='__main__':
     release={'directory':ROOT}
     server=ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,release=release))
