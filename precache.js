@@ -197,15 +197,15 @@ self.ASTRA_PRECACHE = {
     ],
     [
       "en/index.html",
-      "f156ca762a5d2b13d79467cf3c3bbc9ca93edb35"
+      "86bc3a3d8e27c7ce5443b3b5a37026ff8cea841d"
     ],
     [
       "index.html",
-      "8cfc6711a7075aa7093d71b6afd56d29fdaf5706"
+      "882bbb035de742f4ce670ac8762145b2d29521b0"
     ],
     [
       "ja/index.html",
-      "1aa5dd161d62a5a2c0e24a823cc65437913c8ea0"
+      "62afe66eef29e4e8916aeb008288890df5cc40d8"
     ],
     [
       "site.webmanifest",
@@ -293,7 +293,7 @@ self.ASTRA_PRECACHE = {
     ],
     [
       "styles.css",
-      "cf36de2cd58635f9fc2d198ec9f5d9e25a417cab"
+      "bf5dc1b7894ecb9c68956e46e041e815682d2fbc"
     ]
   ]
 };
