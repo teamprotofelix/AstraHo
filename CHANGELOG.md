@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased — v2.7.0 Akashic Intelligence (review candidate)
+## v2.7.1 Aurora
+- Compact illustrated tree switch, display drawer, visual option sheets and gesture navigation. Wheel or pinch to zoom, drag to pan, double-click or Home to reset. Keyboard arrows and plus/minus remain available.
+
+## v2.7.0 Akashic Intelligence (merged PR #7)
 
 - Expanded public projection for all supported source collections; approved-only records, edition history and conflict ledger.
 - Four independently grouped time domains, advanced filters, source references and public edition comparisons. No fabricated event or prior edition.

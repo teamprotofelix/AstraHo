@@ -4,7 +4,7 @@
   <p><strong>One Tree. Infinite Worlds. Eternal Memories.</strong></p>
   <p>하나의 세계수. 무한한 세계. 영원한 기억.</p>
   <p><a href="https://astra.moip.ai.kr/">공식 포털 · Explore the Worlds</a></p>
-  <p>v2.6.1 · Celestial Portals (merged PR #8) · v2.7.0 review candidate · Vanilla JavaScript · Static Web · GitHub Pages</p>
+  <p>v2.6.1 · Celestial Portals (merged PR #8) · v2.7.0 merged PR #7 · v2.7.1 Aurora · Vanilla JavaScript · Static Web · GitHub Pages</p>
   <p><a href="https://github.com/teamprotofelix/AstraHo/actions/workflows/ci.yml"><img src="https://github.com/teamprotofelix/AstraHo/actions/workflows/ci.yml/badge.svg" alt="ASTRA CI"></a></p>
 </div>
 
@@ -182,7 +182,7 @@ Every Star Has a Name. Every Soul Has a Story. Four views, source-based profiles
 
 Generated from candidate runtime with the new artwork in [CI run 49116547940](https://github.com/teamprotofelix/AstraHo/actions/runs/49116547940). Only the public simulation record appears; synthetic graph fixtures never enter public data.
 
-## Akashic Intelligence — v2.7.0 review candidate
+## Akashic Intelligence — v2.7.0 merged PR #7 · v2.7.1 Aurora
 
 <img src="assets/akashic/knowledge-network.svg" alt="Original decorative celestial knowledge network, not canonical artwork">
 

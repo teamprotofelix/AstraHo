@@ -11,8 +11,9 @@ export function createPreview(doc, worlds, t=x=>x) {
    category.textContent=number(w.order)+' / '+number(worlds.length)+' · '+w.category;
    title.textContent=w.name+' · '+w.localizedName;
    desc.textContent=w.previewDescription;
-   visit.textContent=t('이 세계로 떠나기 ↗');
-   visit.setAttribute('aria-label',w.cardLabel);
+   visit.textContent=({ko:'입장 ↗',ja:'訪れる ↗',en:'Visit ↗'})[doc.documentElement.lang]??t('이 세계로 떠나기 ↗');
+   const thumbnail=doc.createElement('img');thumbnail.alt='';thumbnail.src=new URL('../../'+w.portalImage,import.meta.url).href;visit.prepend(thumbnail);
+   visit.setAttribute('aria-description',w.cardLabel);
    visit.href=w.url; visit.target='_blank'; visit.rel='noopener noreferrer';
    section.dataset.active=w.id;
    for(const gate of section.querySelectorAll('.world-gate'))gate.dataset.selected=String(gate.dataset.realm===w.id);
