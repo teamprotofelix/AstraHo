@@ -345,7 +345,7 @@ self.ASTRA_PRECACHE = {
     ],
     [
       "styles.css",
-      "cb233bc71a1678d0015a888b729daf9dfe66ac43"
+      "1bdfdfa5656cc533fc88008945ee79225263e216"
     ]
   ]
 };

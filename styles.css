@@ -334,8 +334,8 @@ html .tree-section .ygg-mode-group button:focus-visible{outline:3px solid var(--
 .tree-section .portal-detail{border:0;box-shadow:none;background:linear-gradient(135deg,var(--veil),transparent);padding:16px}
 .portal-detail__actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px}
 html .portal-detail .portal-detail__actions :is(a,button){border:0;background:transparent;color:var(--color-text-primary);flex:1 1 100px;flex-direction:column;gap:6px;font-size:13px;padding:5px 2px;min-height:76px;line-height:1.35;overflow-wrap:anywhere}
-.portal-detail__actions :is(a,button)::before{content:"";width:52px;height:40px;flex:none;background:center/cover no-repeat url("assets/world-tree-mobile.webp");border-radius:50%;box-shadow:0 0 0 1px var(--rim),0 2px 12px #0003}
-.portal-detail__actions [data-portal-action=atlas]::before{background-image:url("assets/atlas/atlas-night.webp")}
+.portal-detail__actions :is(a,button)::before{content:"";width:46px;height:46px;flex:none;background:center/cover no-repeat url("assets/world-tree-mobile.webp");border-radius:50%;box-shadow:0 0 0 1px var(--rim),0 2px 12px #0003}
+.portal-detail__actions [data-portal-action=atlas]::before{background-image:url("assets/portal-observatory.webp")}
 .portal-detail__actions [data-portal-action=akashic]::before{background-image:url("assets/portal-serena.webp")}
 html .portal-detail .portal-detail__actions :is(a,button):hover{background:var(--veil)}
 @media(max-width:400px){.tree-section .portal-detail{padding-inline:8px}}
@@ -375,5 +375,5 @@ html body :is(.atlas-section,.family-section,#akashic-intelligence) input[type=c
 .atlas-filters:not([open]) .filter-grid{display:none}
 html body .portal-detail__actions #realm-visit>span{display:none}
 html body .portal-detail__actions #realm-visit:has(img)::before{display:none}
-.portal-detail__actions #realm-visit img{width:52px;height:40px;object-fit:cover;border-radius:50%;box-shadow:0 0 0 1px var(--rim)}
+.portal-detail__actions #realm-visit img{width:46px;height:46px;object-fit:cover;border-radius:50%;box-shadow:0 0 0 1px var(--rim)}
 @media(max-width:360px){.tree-section .portal-detail{padding-inline:6px}.portal-detail__actions{gap:3px}}
