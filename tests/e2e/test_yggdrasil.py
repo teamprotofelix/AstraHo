@@ -57,7 +57,7 @@ def matrix(browser,url):
                 page.locator('.ygg-controls select').select_option('off')
                 for value in ('tree','constellation'):
                     mode(page,value)
-                    expect(page.locator('.orb')).to_have_count(6)
+                    expect(page.locator('.orb')).to_have_count(7)
                     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(width,lang,theme,value)
                     assert max(geometry(page))<1.5,(width,lang,theme,value,geometry(page))
                     for w in WORLDS:

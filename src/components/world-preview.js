@@ -15,6 +15,9 @@ export function createPreview(doc, worlds, t=x=>x) {
    visit.setAttribute('aria-label',w.cardLabel);
    visit.href=w.url; visit.target='_blank'; visit.rel='noopener noreferrer';
    section.dataset.active=w.id;
+   for(const gate of section.querySelectorAll('.world-gate'))gate.dataset.selected=String(gate.dataset.realm===w.id);
+   const crest=section.querySelector('.portal-detail__crest');
+   if(crest){const img=crest.querySelector('img')??doc.createElement('img');img.alt='';img.width=192;img.height=192;img.src=new URL('../../'+w.orbImage.replace(/\.webp$/,'-mobile.webp'),import.meta.url).href;crest.replaceChildren(img);}
    for(const orb of section.querySelectorAll('.orb'))orb.dataset.selected=String(orb.dataset.realm===w.id);
   },
   reset(){ /* Keep the last preview available until another world is chosen. */ }

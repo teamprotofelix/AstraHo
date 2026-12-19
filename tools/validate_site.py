@@ -18,7 +18,7 @@ def check_catalog(worlds):
     for w in worlds:
         u=urlsplit(w['url'])
         assert u.scheme=='https' and u.hostname and not u.username and not u.password, w['url']
-        for field in ('artwork','orbImage'):
+        for field in ('artwork','orbImage','portalImage'):
             f=ROOT/w[field]
             with Image.open(f) as im:
                 assert im.format=='WEBP' and min(im.size)>=400, f
@@ -57,7 +57,7 @@ def run():
         if href.startswith('#'): assert href[1:] in ids, href
         elif a.get('data-language'): assert href in ('/','/en/','/ja/') and a.get('hreflang')==a['data-language']
         else: assert href.startswith('https://') and a.get('target')=='_blank' and {'noopener','noreferrer'}<=set(a.get('rel','').split()), href
-    assert len(images)==2+2*len(worlds) and len(images)>=fixture['imageCount']
+    assert len(images)==2+3*len(worlds) and len(images)>=fixture['imageCount']
     assert len({a['src'] for a in images})==len(images)
     for a in images:
         assert 'alt' in a and a['src'].startswith('assets/')

@@ -14,8 +14,8 @@
     "SOURCE",
     "WORLD"
   ],
-  "recordCount": 26,
-  "sourceCount": 3,
+  "recordCount": 30,
+  "sourceCount": 4,
   "availableResources": [
     "catalog.json",
     "graph.json",
@@ -24,10 +24,10 @@
     "index-ko.json"
   ],
   "contentDigests": {
-    "catalog.json": "2fd377feda25a550869404ca200fa235a7585d10ddd34b4284cb30a7f4ae6218",
-    "graph.json": "1b2723c4e4a2d2676302ca9b8e38b321b0f80182f2c7606cac21b769432abb6d",
-    "index-ko.json": "fcce91ecfda23aef43a4793e27ff211ed71a261aa7d2416bb9af15869079f353",
-    "index-en.json": "8f618a2d2ce6fbc490626bf724aed8052bbcd35a4f500cd318b4d4391f64cc3e",
-    "index-ja.json": "87adbe308037fd50c06a73ee006715b286a949b2702191a4e41607b36f795cda"
+    "catalog.json": "24371c504110955d3270971226f4972e3505291c5078e7f62b853e12a34973fc",
+    "graph.json": "e1a133efcf4dfdff5aef65efe84422f7b291123ef2714fedb12f31f977d221f3",
+    "index-ko.json": "b967357fd79cca3d96f28b4985890113a3457d9ee09cfeec66467bd77da48922",
+    "index-en.json": "543f0688ae0c452a9625fbf90fe0d1be098e0db3906b56ac1e0489250a2efa2b",
+    "index-ja.json": "13bf5791824c2d323133d9dff53a6b91b8d78c383db60d90e123ba50b3dc68c8"
   }
 }

@@ -198,6 +198,37 @@
     {
       "publicationStatus": "PUBLIC",
       "recordStatus": "CURRENT",
+      "id": "realm-relation:link-myrmyl",
+      "recordType": "REALM_RELATION",
+      "entityRef": {
+        "system": "atlas",
+        "id": "link-myrmyl"
+      },
+      "localizedTitle": {
+        "ko": "아스트라 · 세계수 → MyrMyL",
+        "en": "ASTRA · Yggdrasil → MyrMyL",
+        "ja": "アストラ · 世界樹 → MyrMyL"
+      },
+      "localizedSummary": {
+        "ko": "CONNECTED_TO",
+        "en": "CONNECTED_TO",
+        "ja": "CONNECTED_TO"
+      },
+      "aliases": [],
+      "canonClass": "UNKNOWN",
+      "sourceRefs": [
+        "source:atlas:myrmyl-public"
+      ],
+      "edition": "e56a9ccb1c458cd7b1a680130dacc31a69c8ad8b",
+      "relatedRecordRefs": [
+        "realm:atlas-origin",
+        "realm:myrmyl"
+      ],
+      "direction": "DIRECTED"
+    },
+    {
+      "publicationStatus": "PUBLIC",
+      "recordStatus": "CURRENT",
       "id": "realm-relation:link-observatory",
       "recordType": "REALM_RELATION",
       "entityRef": {
@@ -392,9 +423,9 @@
         "ja": "アストラ · 世界樹"
       },
       "localizedSummary": {
-        "ko": "여섯 공개 세계로 이어지는 관문.",
-        "en": "Gateway to six public worlds.",
-        "ja": "六つの公開世界への入口。"
+        "ko": "공개 세계로 이어지는 관문.",
+        "en": "Gateway to public worlds.",
+        "ja": "公開世界への入口。"
       },
       "aliases": [],
       "canonClass": "UNKNOWN",
@@ -434,6 +465,37 @@
         "source:atlas:portal"
       ],
       "edition": "be89e0f4adc775f6c4ee853e697d620e0ef2ad81"
+    },
+    {
+      "publicationStatus": "PUBLIC",
+      "recordStatus": "CURRENT",
+      "id": "realm:myrmyl",
+      "recordType": "WORLD",
+      "entityRef": {
+        "system": "atlas",
+        "id": "myrmyl"
+      },
+      "localizedTitle": {
+        "ko": "MyrMyL",
+        "en": "MyrMyL",
+        "ja": "MyrMyL"
+      },
+      "localizedSummary": {
+        "ko": "아스트라 세계관의 안주인 미르의 신전. 창조와 성찰, 기억과 영원의 공간을 만나세요.",
+        "en": "The sanctuary of Myr, the lady of the Astra universe. Discover creation, contemplation, memory and eternity.",
+        "ja": "アストラ世界の女主人ミルの神殿。創造、内省、記憶と永遠の空間へ。"
+      },
+      "aliases": [
+        "미르의 신전",
+        "Myr’s Sanctum",
+        "ミルの神殿"
+      ],
+      "canonClass": "UNKNOWN",
+      "continuityId": "public-portal",
+      "sourceRefs": [
+        "source:atlas:myrmyl-public"
+      ],
+      "edition": "e56a9ccb1c458cd7b1a680130dacc31a69c8ad8b"
     },
     {
       "publicationStatus": "PUBLIC",
@@ -575,6 +637,28 @@
     {
       "publicationStatus": "PUBLIC",
       "recordStatus": "CURRENT",
+      "id": "source:atlas:myrmyl-public",
+      "recordType": "SOURCE",
+      "entityRef": {
+        "system": "provenance",
+        "id": "source:atlas:myrmyl-public"
+      },
+      "localizedTitle": {
+        "ko": "MyrMyL — The Primordial Sanctum README",
+        "en": "MyrMyL — The Primordial Sanctum README",
+        "ja": "MyrMyL — The Primordial Sanctum README"
+      },
+      "aliases": [],
+      "canonClass": "UNKNOWN",
+      "sourceRefs": [
+        "source:atlas:myrmyl-public"
+      ],
+      "edition": "e56a9ccb1c458cd7b1a680130dacc31a69c8ad8b",
+      "url": "https://github.com/teamprotofelix/MyrMyL/blob/e56a9ccb1c458cd7b1a680130dacc31a69c8ad8b/README.md"
+    },
+    {
+      "publicationStatus": "PUBLIC",
+      "recordStatus": "CURRENT",
       "id": "source:atlas:portal",
       "recordType": "SOURCE",
       "entityRef": {
@@ -693,6 +777,38 @@
     {
       "publicationStatus": "PUBLIC",
       "recordStatus": "CURRENT",
+      "id": "world:myrmyl",
+      "recordType": "WORLD",
+      "entityRef": {
+        "system": "worlds",
+        "id": "myrmyl"
+      },
+      "localizedTitle": {
+        "ko": "MyrMyL",
+        "en": "MyrMyL",
+        "ja": "MyrMyL"
+      },
+      "localizedSummary": {
+        "ko": "아스트라 세계관의 안주인 미르의 신전. 창조와 성찰, 기억과 영원의 공간을 만나세요.",
+        "en": "The sanctuary of Myr, the lady of the Astra universe. Discover creation, contemplation, memory and eternity.",
+        "ja": "アストラ世界の女主人ミルの神殿。創造、内省、記憶と永遠の空間へ。"
+      },
+      "aliases": [
+        "미르의 신전",
+        "Myr’s Sanctum",
+        "ミルの神殿"
+      ],
+      "canonClass": "UNKNOWN",
+      "continuityId": "public-portal",
+      "sourceRefs": [
+        "source:atlas:myrmyl-public"
+      ],
+      "edition": "e56a9ccb1c458cd7b1a680130dacc31a69c8ad8b",
+      "url": "https://myrmyl.moip.ai.kr/"
+    },
+    {
+      "publicationStatus": "PUBLIC",
+      "recordStatus": "CURRENT",
       "id": "world:observatory",
       "recordType": "WORLD",
       "entityRef": {
@@ -800,6 +916,13 @@
       "title": "ASTERIA II — Living Starship README",
       "url": "https://github.com/teamprotofelix/asteria_bridge/blob/46f693e847030d354631735cd29b48ecabd9b8ff/README.md",
       "edition": "46f693e847030d354631735cd29b48ecabd9b8ff",
+      "publicationStatus": "PUBLIC"
+    },
+    {
+      "id": "source:atlas:myrmyl-public",
+      "title": "MyrMyL — The Primordial Sanctum README",
+      "url": "https://github.com/teamprotofelix/MyrMyL/blob/e56a9ccb1c458cd7b1a680130dacc31a69c8ad8b/README.md",
+      "edition": "e56a9ccb1c458cd7b1a680130dacc31a69c8ad8b",
       "publicationStatus": "PUBLIC"
     },
     {
@@ -921,6 +1044,30 @@
       "type": "SOURCE_REF",
       "sourceRefs": [
         "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm-relation:link-myrmyl",
+      "to": "realm:atlas-origin",
+      "type": "RELATION_ENDPOINT",
+      "sourceRefs": [
+        "source:atlas:myrmyl-public"
+      ]
+    },
+    {
+      "from": "realm-relation:link-myrmyl",
+      "to": "realm:myrmyl",
+      "type": "RELATION_ENDPOINT",
+      "sourceRefs": [
+        "source:atlas:myrmyl-public"
+      ]
+    },
+    {
+      "from": "realm-relation:link-myrmyl",
+      "to": "source:atlas:myrmyl-public",
+      "type": "SOURCE_REF",
+      "sourceRefs": [
+        "source:atlas:myrmyl-public"
       ]
     },
     {
@@ -1061,6 +1208,14 @@
     },
     {
       "from": "realm:atlas-origin",
+      "to": "realm:myrmyl",
+      "type": "CONNECTED_TO",
+      "sourceRefs": [
+        "source:atlas:myrmyl-public"
+      ]
+    },
+    {
+      "from": "realm:atlas-origin",
       "to": "realm:observatory",
       "type": "CONNECTED_TO",
       "sourceRefs": [
@@ -1105,6 +1260,22 @@
       "type": "OFFICIAL_WORLD_REF",
       "sourceRefs": [
         "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm:myrmyl",
+      "to": "source:atlas:myrmyl-public",
+      "type": "SOURCE_REF",
+      "sourceRefs": [
+        "source:atlas:myrmyl-public"
+      ]
+    },
+    {
+      "from": "realm:myrmyl",
+      "to": "world:myrmyl",
+      "type": "OFFICIAL_WORLD_REF",
+      "sourceRefs": [
+        "source:atlas:myrmyl-public"
       ]
     },
     {
@@ -1177,6 +1348,14 @@
       "type": "SOURCE_REF",
       "sourceRefs": [
         "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "world:myrmyl",
+      "to": "source:atlas:myrmyl-public",
+      "type": "SOURCE_REF",
+      "sourceRefs": [
+        "source:atlas:myrmyl-public"
       ]
     },
     {

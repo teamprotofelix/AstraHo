@@ -33,6 +33,7 @@ a{color:inherit}img{max-width:100%;height:auto;display:block}a:focus-visible{out
 .orb--serena{--x:72%;--y:21.5%;--glow:rgba(209,160,255,.62);--delay:-3.2s}
 .orb--observatory{--x:76.5%;--y:43%;--glow:rgba(248,202,157,.65);--delay:-2.7s}
 .orb--astra{--x:36%;--y:45%;--glow:rgba(247,208,147,.65);--delay:-4.1s}
+.orb--myrmyl{--x:50%;--y:54%;--glow:rgba(238,205,144,.7);--delay:-3.7s}
 .orb:hover,.orb:focus-visible{z-index:12;scale:1.17;filter:drop-shadow(0 0 20px var(--glow)) drop-shadow(0 0 6px #f6e5c0)}.orb:hover img,.orb:focus-visible img{animation-play-state:paused}.orb:hover::before,.orb:focus-visible::before{border-color:rgba(255,231,182,.8);box-shadow:0 0 27px 8px rgba(242,222,183,.22)}
 .orb__label{position:absolute;z-index:14;top:100%;left:50%;padding:8px 11px;color:#fbe9c8;background:rgba(6,12,27,.93);border:1px solid rgba(237,203,154,.5);border-radius:6px;font:700 10px/1 var(--sans);letter-spacing:.08em;white-space:nowrap;opacity:0;pointer-events:none;transform:translate(-50%,5px);transition:opacity .2s,transform .2s;box-shadow:0 6px 28px rgba(0,0,0,.55)}.orb:hover .orb__label,.orb:focus-visible .orb__label{opacity:1;transform:translate(-50%,13px)}
 @keyframes orb-bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}@keyframes halo-breathe{0%,100%{opacity:.55;scale:.95}50%{opacity:1;scale:1.04}}
@@ -49,7 +50,7 @@ a{color:inherit}img{max-width:100%;height:auto;display:block}a:focus-visible{out
 .realm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .realm-card{--accent:234,189,151;min-width:0;display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(var(--accent),.29);border-radius:18px;background:linear-gradient(165deg,rgba(24,30,50,.95),rgba(8,14,29,.97));text-decoration:none;box-shadow:0 22px 50px rgba(0,0,0,.20);transition:transform .35s,border-color .35s,box-shadow .35s;position:relative}
 .realm-card:hover,.realm-card:focus-visible{transform:translateY(-9px);border-color:rgba(var(--accent),.75);box-shadow:0 30px 80px rgba(0,0,0,.42),0 0 30px rgba(var(--accent),.12)}
-.realm-card--marie{--accent:251,171,199}.realm-card--astraho{--accent:153,211,255}.realm-card--skuld{--accent:129,228,206}.realm-card--astra{--accent:255,203,124}.realm-card--serena{--accent:214,160,245}.realm-card--observatory{--accent:242,184,134}
+.realm-card--marie{--accent:251,171,199}.realm-card--astraho{--accent:153,211,255}.realm-card--skuld{--accent:129,228,206}.realm-card--astra{--accent:255,203,124}.realm-card--serena{--accent:214,160,245}.realm-card--observatory{--accent:242,184,134}.realm-card--myrmyl{--accent:233,192,127}
 .realm-card__visual{position:relative;display:block;aspect-ratio:1.28/1;width:100%;overflow:hidden;background:#081324}
 .realm-card__visual::after{position:absolute;content:"";inset:20% 0 0;background:linear-gradient(transparent 58%,rgba(8,14,28,.94) 100%);pointer-events:none}
 .realm-card__visual img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 44%;transition:scale .65s,filter .5s;filter:saturate(1.02) contrast(1.03)}
@@ -179,11 +180,12 @@ html{scroll-padding-top:calc(var(--header-height-actual,var(--header-height)) + 
 :root[data-theme="light"] .ygg-branch{filter:brightness(.48)}
 @media(max-width:530px){.ygg-controls{margin-bottom:18px}.tree-section[data-ygg-view="constellation"] .orb__label{max-width:78px;font-size:8px}}
 .tree-section[data-ygg-view="constellation"] .orb--marie{--x:50%;--y:16%}
-.tree-section[data-ygg-view="constellation"] .orb--astraho{--x:79.44486372867091%;--y:33%}
-.tree-section[data-ygg-view="constellation"] .orb--skuld{--x:79.44486372867092%;--y:67%}
-.tree-section[data-ygg-view="constellation"] .orb--astra{--x:50%;--y:84%}
-.tree-section[data-ygg-view="constellation"] .orb--serena{--x:20.55513627132909%;--y:67.00000000000001%}
-.tree-section[data-ygg-view="constellation"] .orb--observatory{--x:20.555136271329086%;--y:33%}
+.tree-section[data-ygg-view="constellation"] .orb--astraho{--x:76.58227040391301%;--y:28.801346736803062%}
+.tree-section[data-ygg-view="constellation"] .orb--skuld{--x:83.147549014182%;--y:57.56571175451469%}
+.tree-section[data-ygg-view="constellation"] .orb--astra{--x:64.75204712999698%;--y:80.63294150868225%}
+.tree-section[data-ygg-view="constellation"] .orb--serena{--x:35.247952870003026%;--y:80.63294150868225%}
+.tree-section[data-ygg-view="constellation"] .orb--observatory{--x:16.852450985817995%;--y:57.565711754514695%}
+.tree-section[data-ygg-view="constellation"] .orb--myrmyl{--x:23.417729596086982%;--y:28.801346736803065%}
 
 /* Refined Living Yggdrasil: artwork-aligned glow and bounded motion. */
 .ygg-root-flow{stroke-dasharray:.7 6;stroke-width:.5;animation:ygg-flow 12s linear infinite;opacity:.8}
@@ -250,6 +252,66 @@ html{scroll-padding-top:calc(var(--header-height-actual,var(--header-height)) + 
  .companion:target,.companion:focus-within,.family-section:focus-within,.atlas-section:focus-within,.realms:focus-within{content-visibility:visible}
 }
 
-/* The portal may expose multiple independent actions; keep them in available tracks. */
-.portal-detail>.companion-button{min-width:0;max-width:100%;overflow-wrap:anywhere}
-@media(max-width:530px){.portal-detail>.companion-button{grid-column:2;width:100%;justify-self:stretch}}
+/* Celestial Portals — image-first navigation with a comfortable reading scale. */
+:root{--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans JP",sans-serif;--serif:Georgia,"Times New Roman",serif}
+body{font-size:16px;line-height:1.6}
+:lang(ko) :is(.opening h1,.portal-detail__title,.section-heading h2,.epilogue h2,.realm-card__name),
+:lang(ja) :is(.opening h1,.portal-detail__title,.section-heading h2,.epilogue h2,.realm-card__name){font-family:var(--sans);letter-spacing:-.035em;font-weight:650;line-height:1.35}
+.site-header{min-height:68px;padding-block:10px}
+.brand__word{letter-spacing:.16em}
+.menu-toggle{border-radius:14px;font-size:14px;padding:8px 15px}
+.nav a{font-size:14px;letter-spacing:0}
+.opening{padding:clamp(28px,4vw,64px) 20px 16px}
+.opening__lights{margin-bottom:20px}
+.opening h1{font-size:clamp(31px,4.6vw,59px);letter-spacing:-.035em}
+.opening__copy{font-size:clamp(14px,1.5vw,17px);line-height:1.75;max-width:42ch;margin:12px auto 0}
+.opening__discover{font-size:14px;min-height:44px;letter-spacing:0;margin-top:8px;padding:8px 4px}
+.tree-section{padding-inline:clamp(12px,3vw,40px);padding-bottom:36px}
+.tree-section__topline{margin:18px auto 4px;padding:8px 0;font-size:11px;letter-spacing:.11em;border:0}
+.gate-index{max-width:1120px;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.3vw,18px);margin:20px auto 22px}
+.gate-index a.world-gate{position:relative;display:block;isolation:isolate;overflow:hidden;min-width:0;aspect-ratio:1.6;padding:0;border-radius:18px;border:1px solid rgba(225,202,162,.27);background:#152139;box-shadow:0 5px 16px #0002;text-decoration:none;transform:none}
+.gate-index a.world-gate--myrmyl{grid-column:span 2;aspect-ratio:auto}
+.world-gate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .28s ease}
+.world-gate::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,10,22,.96),rgba(4,10,22,.55) 25%,transparent 68%);pointer-events:none}
+.gate-index a.world-gate:hover img,.gate-index a.world-gate:focus-visible img{transform:scale(1.04)}
+.gate-index a.world-gate[data-selected="true"]{border-color:#f0d3a1;box-shadow:0 0 0 2px #bda06d,0 8px 20px #0003}
+.gate-index a.world-gate .world-gate__caption{position:absolute;z-index:1;inset:auto 0 0;display:flex;gap:5px;justify-content:space-between;align-items:center;padding:10px 13px;font:650 clamp(14px,1.35vw,18px)/1.3 var(--sans);color:#fff;white-space:normal;word-break:keep-all;overflow-wrap:normal;text-align:start;text-shadow:0 1px 5px #000}
+.gate-index a.world-gate .world-gate__caption span{font:600 16px/1 var(--sans);color:#f9dfb1;flex:none}
+.gate-index .world-gate--myrmyl .world-gate__caption{font-size:clamp(17px,2vw,23px)}
+.orb--myrmyl img{border-radius:50%}
+.portal-detail{display:grid;grid-template-columns:60px minmax(0,1fr);gap:10px 18px;align-items:center;width:min(100%,850px);max-width:none;min-height:0;margin:0 auto;padding:18px 22px;border-radius:20px;text-align:start;backdrop-filter:none;border:1px solid color-mix(in srgb,var(--color-border) 48%,transparent)}
+.portal-detail__crest{grid-column:1;grid-row:1;width:60px;height:60px;overflow:hidden}
+.portal-detail__crest img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.portal-detail__body{grid-column:2;grid-row:1;min-width:0}
+.portal-detail__eyebrow{font-size:11px;letter-spacing:.05em;margin:0 0 4px}
+.portal-detail__title{font-size:clamp(17px,2vw,24px);letter-spacing:-.025em;word-break:keep-all;overflow-wrap:normal}
+.portal-detail__desc{font-size:15px;line-height:1.6;word-break:keep-all;overflow-wrap:normal}
+.portal-detail__actions{display:flex;align-items:stretch;flex-wrap:wrap;gap:8px;grid-column:2;grid-row:2;min-width:0}
+.portal-detail__actions :is(a,button){display:inline-flex;align-items:center;justify-content:center;min-width:0;min-height:44px;padding:10px 14px;margin:0;border-radius:12px;font:650 14px/1.35 var(--sans);white-space:normal;overflow-wrap:normal;word-break:keep-all;text-align:center;cursor:pointer}
+.portal-detail__actions .portal-detail__visit{background:#ecd19d;color:#142139;border:1px solid transparent;text-decoration:none}
+.portal-detail__actions .portal-detail__atlas{background:var(--color-surface);border-color:var(--color-border);color:var(--color-text-primary)}
+.section-heading{padding:32px 0 24px}
+.section-heading__copy,.realm-card__desc{font-size:15px;line-height:1.65}
+.realm-card__name{font:650 clamp(20px,2.4vw,30px)/1.3 var(--sans);letter-spacing:-.025em}
+.realm-card__body{padding:16px 18px 20px}
+.realm-card__theme{font-size:11px;letter-spacing:.05em}
+.realm-card__ko{font-size:14px}
+.realm-card__cta{font-size:14px;min-height:44px}
+.realm-card__number{display:none}
+@media(max-width:750px){
+ .gate-index{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .gate-index a.world-gate{border-radius:14px;aspect-ratio:1.55}
+ .gate-index a.world-gate--myrmyl{aspect-ratio:2.5}
+ .gate-index a.world-gate .world-gate__caption{padding:9px 10px;font-size:14px}
+ .gate-index a.world-gate--myrmyl .world-gate__caption{font-size:17px}
+ .tree-stage{margin:0 auto}
+ .portal-detail{grid-template-columns:44px minmax(0,1fr);gap:10px;padding:14px 12px;border-radius:16px}
+ .portal-detail__crest{width:44px;height:44px}
+ .portal-detail__title{font-size:17px;word-break:normal;overflow-wrap:anywhere}
+ .portal-detail__desc{font-size:14px;line-height:1.55}
+ .portal-detail__actions{grid-column:1/-1}
+ .portal-detail__actions :is(a,button){flex:1 1 140px;min-height:46px;font-size:14px;padding:10px 7px}
+ .section-heading__copy,.realm-card__desc{font-size:14px}
+ .opening__lights{display:none}
+ .tree-section__topline{font-size:10px}
+}

@@ -55,7 +55,7 @@ def interactions(browser,url):
     atlas.locator('.atlas-detail button').filter(has_text='관련 공개 인물 보기').click()
     expect(s.locator('[data-family-id]')).to_have_count(1)
     context.close()
-    context=browser.new_context(java_script_enabled=False,service_workers='block');page=context.new_page();page.goto(url+'#family-of-stars');expect(page.locator('.family-fallback')).to_be_visible();expect(page.locator('.realm-card')).to_have_count(6);context.close()
+    context=browser.new_context(java_script_enabled=False,service_workers='block');page=context.new_page();page.goto(url+'#family-of-stars');expect(page.locator('.family-fallback')).to_be_visible();expect(page.locator('.realm-card')).to_have_count(7);context.close()
 def fixture():
     # TEST ONLY: generated data is intercepted in the browser; never written to public catalog.
     d=json.loads((ROOT/'data/family/catalog.json').read_text())

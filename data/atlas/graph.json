@@ -9,9 +9,9 @@
         "ja": "アストラ · 世界樹"
       },
       "localizedSummary": {
-        "ko": "여섯 공개 세계로 이어지는 관문.",
-        "en": "Gateway to six public worlds.",
-        "ja": "六つの公開世界への入口。"
+        "ko": "공개 세계로 이어지는 관문.",
+        "en": "Gateway to public worlds.",
+        "ja": "公開世界への入口。"
       },
       "canonClass": "UNKNOWN",
       "explorationStatus": "UNKNOWN",
@@ -90,6 +90,18 @@
       "continuityId": "public-portal",
       "sourceRefs": [
         "portal"
+      ],
+      "publicationStatus": "PUBLIC"
+    },
+    {
+      "id": "myrmyl",
+      "entityType": "OFFICIAL_LINK",
+      "worldRef": "myrmyl",
+      "canonClass": "UNKNOWN",
+      "explorationStatus": "UNKNOWN",
+      "continuityId": "public-portal",
+      "sourceRefs": [
+        "myrmyl-public"
       ],
       "publicationStatus": "PUBLIC"
     },
@@ -187,6 +199,18 @@
         "portal"
       ],
       "publicationStatus": "PUBLIC"
+    },
+    {
+      "id": "link-myrmyl",
+      "from": "atlas-origin",
+      "to": "myrmyl",
+      "relationType": "CONNECTED_TO",
+      "direction": "DIRECTED",
+      "canonClass": "UNKNOWN",
+      "sourceRefs": [
+        "myrmyl-public"
+      ],
+      "publicationStatus": "PUBLIC"
     }
   ],
   "portals": [],
@@ -204,6 +228,13 @@
       "title": "ASTERIA II — Living Starship README",
       "url": "https://github.com/teamprotofelix/asteria_bridge/blob/46f693e847030d354631735cd29b48ecabd9b8ff/README.md",
       "edition": "46f693e847030d354631735cd29b48ecabd9b8ff",
+      "publicationStatus": "PUBLIC"
+    },
+    {
+      "id": "myrmyl-public",
+      "title": "MyrMyL — The Primordial Sanctum README",
+      "url": "https://github.com/teamprotofelix/MyrMyL/blob/e56a9ccb1c458cd7b1a680130dacc31a69c8ad8b/README.md",
+      "edition": "e56a9ccb1c458cd7b1a680130dacc31a69c8ad8b",
       "publicationStatus": "PUBLIC"
     }
   ]

@@ -161,6 +161,29 @@
       }
     },
     {
+      "id": "realm-relation:link-myrmyl",
+      "fields": {
+        "title": [
+          "astra · yggdrasil → myrmyl",
+          "アストラ · 世界樹 → myrmyl",
+          "아스트라 · 세계수 → myrmyl"
+        ],
+        "alias": [],
+        "summary": [
+          "connected_to"
+        ],
+        "tag": [],
+        "source": [
+          "myrmyl — the primordial sanctum readme"
+        ],
+        "meta": [
+          "realm-relation:link-myrmyl",
+          "realm_relation",
+          "unknown"
+        ]
+      }
+    },
+    {
       "id": "realm-relation:link-observatory",
       "fields": {
         "title": [
@@ -321,9 +344,9 @@
         ],
         "alias": [],
         "summary": [
-          "gateway to six public worlds.",
-          "六つの公開世界への入口。",
-          "여섯 공개 세계로 이어지는 관문."
+          "gateway to public worlds.",
+          "公開世界への入口。",
+          "공개 세계로 이어지는 관문."
         ],
         "tag": [],
         "source": [
@@ -360,6 +383,34 @@
         "meta": [
           "public-portal",
           "realm:marie",
+          "unknown",
+          "world"
+        ]
+      }
+    },
+    {
+      "id": "realm:myrmyl",
+      "fields": {
+        "title": [
+          "myrmyl"
+        ],
+        "alias": [
+          "myr’s sanctum",
+          "ミルの神殿",
+          "미르의 신전"
+        ],
+        "summary": [
+          "the sanctuary of myr, the lady of the astra universe. discover creation, contemplation, memory and eternity.",
+          "アストラ世界の女主人ミルの神殿。創造、内省、記憶と永遠の空間へ。",
+          "아스트라 세계관의 안주인 미르의 신전. 창조와 성찰, 기억과 영원의 공간을 만나세요."
+        ],
+        "tag": [],
+        "source": [
+          "myrmyl — the primordial sanctum readme"
+        ],
+        "meta": [
+          "public-portal",
+          "realm:myrmyl",
           "unknown",
           "world"
         ]
@@ -488,6 +539,25 @@
       }
     },
     {
+      "id": "source:atlas:myrmyl-public",
+      "fields": {
+        "title": [
+          "myrmyl — the primordial sanctum readme"
+        ],
+        "alias": [],
+        "summary": [],
+        "tag": [],
+        "source": [
+          "myrmyl — the primordial sanctum readme"
+        ],
+        "meta": [
+          "source",
+          "source:atlas:myrmyl-public",
+          "unknown"
+        ]
+      }
+    },
+    {
       "id": "source:atlas:portal",
       "fields": {
         "title": [
@@ -587,6 +657,34 @@
           "unknown",
           "world",
           "world:marie"
+        ]
+      }
+    },
+    {
+      "id": "world:myrmyl",
+      "fields": {
+        "title": [
+          "myrmyl"
+        ],
+        "alias": [
+          "myr’s sanctum",
+          "ミルの神殿",
+          "미르의 신전"
+        ],
+        "summary": [
+          "the sanctuary of myr, the lady of the astra universe. discover creation, contemplation, memory and eternity.",
+          "アストラ世界の女主人ミルの神殿。創造、内省、記憶と永遠の空間へ。",
+          "아스트라 세계관의 안주인 미르의 신전. 창조와 성찰, 기억과 영원의 공간을 만나세요."
+        ],
+        "tag": [],
+        "source": [
+          "myrmyl — the primordial sanctum readme"
+        ],
+        "meta": [
+          "public-portal",
+          "unknown",
+          "world",
+          "world:myrmyl"
         ]
       }
     },

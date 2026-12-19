@@ -7,9 +7,9 @@ const read=p=>JSON.parse(readFileSync(new URL('../../'+p,import.meta.url),'utf8'
 const input=()=>({worlds:read('data/worlds.json'),atlas:read('data/atlas/graph.json'),family:read('data/family/catalog.json'),dictionaries:Object.fromEntries(['ko','en','ja'].map(l=>[l,read('i18n/'+l+'.json')]))});
 test('public-only derivation preserves namespace and simulation boundaries',()=>{
  const data=deriveCatalog(input()),ids=new Set(data.records.map(r=>r.id));
- assert.equal(data.records.length,ids.size);assert.equal(data.records.filter(r=>r.id.startsWith('world:')).length,6);assert.equal(data.records.filter(r=>r.id.startsWith('realm:')).length,8);
+ assert.equal(data.records.length,ids.size);assert.equal(data.records.filter(r=>r.id.startsWith('world:')).length,7);assert.equal(data.records.filter(r=>r.id.startsWith('realm:')).length,9);
  assert.equal(data.records.filter(r=>r.recordType==='CHARACTER').length,1);assert.equal(data.records.find(r=>r.recordType==='CHARACTER').canonClass,'SIMULATION');
- assert.equal(data.sources.length,2);assert(data.records.every(r=>r.publicationStatus==='PUBLIC'));assert(data.relations.every(r=>ids.has(r.from)&&ids.has(r.to)));
+ assert.equal(data.sources.length,3);assert(data.relations.some(r=>r.from==='realm:myrmyl'&&r.to==='world:myrmyl'));assert(data.records.every(r=>r.publicationStatus==='PUBLIC'));assert(data.relations.every(r=>ids.has(r.from)&&ids.has(r.to)));
  assert(data.relations.some(r=>r.from==='realm:marie'&&r.to==='world:marie'));assert.equal(data.conflicts.length,0);assert.equal(data.editions.length,0);
  assert.deepEqual(data,deriveCatalog(input()));
 });

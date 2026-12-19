@@ -15,7 +15,7 @@ def fallback_links(browser,url):
     for lang in ('ko','en','ja'):
         ctx=browser.new_context(viewport={'width':320,'height':640},java_script_enabled=False,service_workers='block')
         page=ctx.new_page();page.goto(url+('' if lang=='ko' else lang+'/')+'#akashic-intelligence')
-        links=page.locator('.akashic-fallback ul a');expect(links).to_have_count(6)
+        links=page.locator('.akashic-fallback ul a');expect(links).to_have_count(7)
         assert links.evaluate_all("links=>links.every(a=>a.getBoundingClientRect().height>=44&&a.target==='_blank'&&a.rel.includes('noopener')&&a.rel.includes('noreferrer'))")
         assert_no_overflow(page,('fallback',lang))
         ctx.close()

@@ -56,6 +56,15 @@
       }
     },
     {
+      "id": "realm-relation:link-myrmyl",
+      "recordType": "REALM_RELATION",
+      "localizedTitle": {
+        "ko": "아스트라 · 세계수 → MyrMyL",
+        "en": "ASTRA · Yggdrasil → MyrMyL",
+        "ja": "アストラ · 世界樹 → MyrMyL"
+      }
+    },
+    {
       "id": "realm-relation:link-observatory",
       "recordType": "REALM_RELATION",
       "localizedTitle": {
@@ -128,6 +137,15 @@
       }
     },
     {
+      "id": "realm:myrmyl",
+      "recordType": "WORLD",
+      "localizedTitle": {
+        "ko": "MyrMyL",
+        "en": "MyrMyL",
+        "ja": "MyrMyL"
+      }
+    },
+    {
       "id": "realm:observatory",
       "recordType": "WORLD",
       "localizedTitle": {
@@ -173,6 +191,15 @@
       }
     },
     {
+      "id": "source:atlas:myrmyl-public",
+      "recordType": "SOURCE",
+      "localizedTitle": {
+        "ko": "MyrMyL — The Primordial Sanctum README",
+        "en": "MyrMyL — The Primordial Sanctum README",
+        "ja": "MyrMyL — The Primordial Sanctum README"
+      }
+    },
+    {
       "id": "source:atlas:portal",
       "recordType": "SOURCE",
       "localizedTitle": {
@@ -206,6 +233,15 @@
         "ko": "Marie World",
         "en": "Marie World",
         "ja": "Marie World"
+      }
+    },
+    {
+      "id": "world:myrmyl",
+      "recordType": "WORLD",
+      "localizedTitle": {
+        "ko": "MyrMyL",
+        "en": "MyrMyL",
+        "ja": "MyrMyL"
       }
     },
     {
@@ -350,6 +386,30 @@
       ]
     },
     {
+      "from": "realm-relation:link-myrmyl",
+      "to": "realm:atlas-origin",
+      "type": "RELATION_ENDPOINT",
+      "sourceRefs": [
+        "source:atlas:myrmyl-public"
+      ]
+    },
+    {
+      "from": "realm-relation:link-myrmyl",
+      "to": "realm:myrmyl",
+      "type": "RELATION_ENDPOINT",
+      "sourceRefs": [
+        "source:atlas:myrmyl-public"
+      ]
+    },
+    {
+      "from": "realm-relation:link-myrmyl",
+      "to": "source:atlas:myrmyl-public",
+      "type": "SOURCE_REF",
+      "sourceRefs": [
+        "source:atlas:myrmyl-public"
+      ]
+    },
+    {
       "from": "realm-relation:link-observatory",
       "to": "realm:atlas-origin",
       "type": "RELATION_ENDPOINT",
@@ -487,6 +547,14 @@
     },
     {
       "from": "realm:atlas-origin",
+      "to": "realm:myrmyl",
+      "type": "CONNECTED_TO",
+      "sourceRefs": [
+        "source:atlas:myrmyl-public"
+      ]
+    },
+    {
+      "from": "realm:atlas-origin",
       "to": "realm:observatory",
       "type": "CONNECTED_TO",
       "sourceRefs": [
@@ -531,6 +599,22 @@
       "type": "OFFICIAL_WORLD_REF",
       "sourceRefs": [
         "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "realm:myrmyl",
+      "to": "source:atlas:myrmyl-public",
+      "type": "SOURCE_REF",
+      "sourceRefs": [
+        "source:atlas:myrmyl-public"
+      ]
+    },
+    {
+      "from": "realm:myrmyl",
+      "to": "world:myrmyl",
+      "type": "OFFICIAL_WORLD_REF",
+      "sourceRefs": [
+        "source:atlas:myrmyl-public"
       ]
     },
     {
@@ -603,6 +687,14 @@
       "type": "SOURCE_REF",
       "sourceRefs": [
         "source:atlas:portal"
+      ]
+    },
+    {
+      "from": "world:myrmyl",
+      "to": "source:atlas:myrmyl-public",
+      "type": "SOURCE_REF",
+      "sourceRefs": [
+        "source:atlas:myrmyl-public"
       ]
     },
     {

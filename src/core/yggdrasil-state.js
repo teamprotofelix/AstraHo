@@ -12,7 +12,8 @@ const branches=Object.freeze({
  skuld:[48,29,46,27,43,27,40,23,43,19],
  astra:[46,32,42,33,38,34,33,38,35,43],
  serena:[51,29,54,26,60,25,65,24,70,22],
- observatory:[54,32,59,32,64,34,69,37,74,41]
+ observatory:[54,32,59,32,64,34,69,37,74,41],
+ myrmyl:[50,38,48,43,49,46,50,49,50,52]
 });
 export const ROOT_PATH='M 22 58 Q 32 51 42 50 Q 48 47 50 35 M 76 57 Q 64 50 55 49 Q 50 45 50 35 M 35 66 Q 34 54 44 51 Q 50 46 50 35';
 export function branchPath(w,mode,count){
