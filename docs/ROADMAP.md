@@ -78,3 +78,6 @@
 - 기술: 공통 카탈로그
 - 완료 기준: 서비스 통합 및 회귀
 - 위험: 서비스 간 결합
+
+## v2.7.2 Aurora
+Reading-first archive, crew profiles and bounded map navigation.

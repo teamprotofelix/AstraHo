@@ -1,5 +1,8 @@
 # Changelog
 
+## v2.7.2 Aurora
+- Keep the map still until zoomed. Simplify profiles, archive filters, sources and graph navigation.
+
 ## v2.7.1 Aurora
 - Compact illustrated tree switch, display drawer, visual option sheets and gesture navigation. Wheel or pinch to zoom, drag to pan, double-click or Home to reset. Keyboard arrows and plus/minus remain available.
 

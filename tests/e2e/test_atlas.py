@@ -93,6 +93,8 @@ def interactions(browser,url):
     assert svg.get_attribute('viewBox')!=before
     svg.press('Home')
     assert svg.get_attribute('viewBox')==before
+    svg.press('+')
+    before=svg.get_attribute('viewBox')
     box=svg.bounding_box()
     page.mouse.move(box['x']+box['width']*.10,box['y']+box['height']*.15)
     page.mouse.down();page.mouse.move(box['x']+box['width']*.20,box['y']+box['height']*.20,steps=4);page.mouse.up()
@@ -179,12 +181,17 @@ def touch_and_route(browser,url):
     dispatch('touchStart',[(x-75,y-35)])
     dispatch('touchMove',[(x-40,y-15)])
     dispatch('touchEnd',[])
-    assert svg.get_attribute('viewBox')!=before
+    assert svg.get_attribute('viewBox')==before
     width=float(svg.get_attribute('viewBox').split()[2])
     dispatch('touchStart',[(x-24,y),(x+24,y)])
     dispatch('touchMove',[(x-48,y),(x+48,y)])
     dispatch('touchEnd',[])
     assert float(svg.get_attribute('viewBox').split()[2])<width
+    enlarged=svg.get_attribute('viewBox')
+    dispatch('touchStart',[(x-75,y-35)])
+    dispatch('touchMove',[(x-40,y-15)])
+    dispatch('touchEnd',[])
+    assert svg.get_attribute('viewBox')!=enlarged
     context.close()
     print('PASS Atlas emulated touch pan/pinch and synthetic route/access invalidation')
 def transition(browser,url,release,previous):
