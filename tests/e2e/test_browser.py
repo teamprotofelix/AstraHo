@@ -313,7 +313,7 @@ try:
         page.goto(url)
         wait_for_worker(page,'navigator.serviceWorker.getRegistration().then(reg => !!reg?.active && !reg.waiting)')
         page.reload()
-        expect(page.get_by_text('오프라인 콘텐츠 준비 완료 · v2.7.1')).to_be_visible(timeout=30000)
+        expect(page.get_by_text('오프라인 콘텐츠 준비 완료 · v2.7.2')).to_be_visible(timeout=30000)
         assert page.evaluate("fetch('/styles.css').then(r=>r.text()).then(css=>!css.includes('update test'))")
         context.close()
         print('PASS Companion installable manifest, cache repair, two tabs, update and rollback')

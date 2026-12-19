@@ -76,7 +76,7 @@ def matrix(browser,url):
     print('PASS Yggdrasil 108 viewport/theme/language/mode combinations')
 def interactions(browser,url):
     context=browser.new_context(viewport={'width':1280,'height':900},reduced_motion='no-preference')
-    page=context.new_page();page.goto(url);ready(page,'2.7.1')
+    page=context.new_page();page.goto(url);ready(page,'2.7.2')
     section=page.locator('.tree-section');expect(page.locator('.ygg-controls')).to_be_visible()
     page.locator('.orb[data-realm="marie"]').focus()
     mode(page,'constellation')
