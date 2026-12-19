@@ -20,10 +20,30 @@ export function initYggdrasil(doc,win,worlds,t){
  const heart=svg('g',{class:'ygg-heart'});heart.append(svg('circle',{r:4,class:'ygg-heart-ring'}),svg('circle',{r:1.5,class:'ygg-heart-core'}));overlay.append(heart);
  const controls=make('div','ygg-controls'),group=make('div','ygg-mode-group');group.setAttribute('role','group');group.setAttribute('aria-label',t('탐색 모드'));
  const buttons=new Map();
- for(const [mode,key] of [['tree','세계수 모드'],['constellation','별자리 모드']]){const b=make('button');b.type='button';b.textContent=t(key);b.addEventListener('click',()=>save({...prefs,viewMode:mode}));group.append(b);buttons.set(mode,b);}
+ for(const [mode,key] of [['tree','세계수 모드'],['constellation','별자리 모드']]){const b=make('button');b.type='button';b.title=t(key);b.setAttribute('aria-label',t(key));
+ const icon=svg('svg',{viewBox:'0 0 32 32',width:26,height:26,fill:'none',stroke:'currentColor','stroke-width':1.6,'stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'});
+ if(mode==='tree'){
+  icon.append(svg('path',{d:'M16 28V8m-7 20q7-2 7-8 0 6 7 8M7 14l9 7 9-7M11 10l5 5 5-5M10 21C2 22 1 12 7 10Q7 5 12 6Q16 0 20 6Q26 5 25 10C31 12 30 22 22 21'}));
+ }else{
+  icon.append(svg('path',{d:'M4 21L11 9 19 19 27 6 25 25 19 19'}));
+  for(const [cx,cy] of [[4,21],[11,9],[19,19],[27,6],[25,25]])icon.append(svg('circle',{cx,cy,r:1.8,fill:'currentColor'}));
+ }
+ b.append(icon);b.addEventListener('click',()=>save({...prefs,viewMode:mode}));group.append(b);buttons.set(mode,b);}
  const label=make('label'),effects=make('select');label.append(doc.createTextNode(t('시각 효과')+' '));
  for(const [value,key] of [['auto','자동 효과'],['full','전체 효과'],['reduced','간소화 효과'],['off','정적 모드']]){const o=make('option');o.value=value;o.textContent=t(key);effects.append(o);}
- effects.addEventListener('change',()=>save({...prefs,effects:effects.value}));label.append(effects);controls.append(group,label,status);
+ effects.addEventListener('change',()=>save({...prefs,effects:effects.value}));label.append(effects);controls.append(group);
+ const drawer=make('dialog','sky-drawer'),gear=make('button','sky-gear'),close=make('button'),heading=make('h2');
+ const lang=doc.documentElement.lang;
+ heading.textContent=({ko:'화면 설정',ja:'表示設定',en:'Display settings'})[lang];
+ heading.id='sky-heading';drawer.setAttribute('aria-labelledby',heading.id);
+ gear.type=close.type='button';gear.setAttribute('aria-label',heading.textContent);gear.setAttribute('aria-haspopup','dialog');
+ const sliders=svg('svg',{viewBox:'0 0 24 24',width:22,height:22,fill:'none',stroke:'currentColor','stroke-width':1.6,'stroke-linecap':'round','aria-hidden':'true'});
+ sliders.append(svg('path',{d:'M3 7h4m5 0h9M3 17h9m5 0h4'}),svg('circle',{cx:9.5,cy:7,r:2.5}),svg('circle',{cx:14.5,cy:17,r:2.5}));gear.append(sliders);
+ close.textContent='×';close.setAttribute('aria-label',({ko:'닫기',ja:'閉じる',en:'Close'})[lang]);
+ drawer.append(close,heading,label,status);doc.body.append(drawer);
+ doc.querySelector('.menu-toggle').before(gear);
+ gear.onclick=()=>drawer.showModal();close.onclick=()=>drawer.close();
+ drawer.onclick=e=>{if(e.target===drawer&&e.clientX<drawer.getBoundingClientRect().left)drawer.close();};
  const center=make('span','ygg-center');center.textContent='ASTRA';center.setAttribute('aria-hidden','true');
  function activity(){section.dataset.yggRunning=String(painted&&visible&&!doc.hidden&&effectiveEffects(prefs.effects,motion.matches)==='full');}
  function paint(){section.dataset.yggView=prefs.viewMode;section.dataset.yggEffects=effectiveEffects(prefs.effects,motion.matches);for(const [mode,b] of buttons)b.setAttribute('aria-pressed',String(mode===prefs.viewMode));effects.value=prefs.effects;const h=prefs.viewMode==='tree'?HEART:{x:50,y:50};heart.setAttribute('transform',`translate(${h.x} ${h.y})`);for(const w of worlds)for(const p of paths.get(w.id))p.setAttribute('d',branchPath(w,prefs.viewMode,worlds.length));activity();}

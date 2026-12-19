@@ -12,6 +12,7 @@ export function createPreview(doc, worlds, t=x=>x) {
    title.textContent=w.name+' · '+w.localizedName;
    desc.textContent=w.previewDescription;
    visit.textContent=t('이 세계로 떠나기 ↗');
+   const thumbnail=doc.createElement('img');thumbnail.alt='';thumbnail.src=new URL('../../'+w.portalImage,import.meta.url).href;visit.prepend(thumbnail);
    visit.setAttribute('aria-label',w.cardLabel);
    visit.href=w.url; visit.target='_blank'; visit.rel='noopener noreferrer';
    section.dataset.active=w.id;

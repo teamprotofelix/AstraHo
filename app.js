@@ -64,3 +64,51 @@ if(akashicSection){
  document.addEventListener('astra:request-akashic',e=>{if(typeof e.detail?.id==='string')open(e.detail.id);});
  if(location.hash==='#akashic-intelligence'||new URL(location.href).searchParams.has('akashic'))load();else if('IntersectionObserver' in window){observer=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))load();},{rootMargin:'240px'});observer.observe(akashicSection);}else load();
 }
+
+// Keep form values, native keyboard input and existing storage handlers intact.
+if (typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.showModal) {
+ const picker=document.createElement('dialog');
+ picker.className='sky-picker';
+ document.body.append(picker);
+ let owner;
+ picker.addEventListener('close',()=>{picker.replaceChildren();owner?.focus({preventScroll:true});});
+ picker.addEventListener('click',e=>{
+  const r=picker.getBoundingClientRect();
+  if(e.target===picker&&(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right))picker.close();
+ });
+ function showChoices(field){
+  if(picker.open||field.disabled||field.multiple)return;
+  owner=field;
+  const heading=document.createElement('h2'),close=document.createElement('button');
+  heading.id='choice-heading';
+  heading.textContent=field.labels?.[0]?.firstChild?.textContent.trim()||field.getAttribute('aria-label')||field.selectedOptions[0]?.textContent;
+  picker.setAttribute('aria-labelledby',heading.id);
+  close.textContent='×';close.className='sky-close';close.setAttribute('aria-label',({ko:'닫기',ja:'閉じる',en:'Close'})[lang]);
+  close.onclick=()=>picker.close();picker.append(close,heading);
+  for(const option of field.options){
+   const item=document.createElement('button');
+   item.className='sky-option';item.disabled=option.disabled;
+   item.setAttribute('aria-pressed',String(option.selected));
+   const world=worlds.find(w=>w.id===option.value||'world:'+w.id===option.value);
+   if(world){
+    const art=document.createElement('img');art.src=new URL(world.portalImage,import.meta.url).href;art.alt='';item.append(art);
+   }
+   item.append(document.createTextNode(option.textContent));
+   item.onclick=()=>{
+    field.value=option.value;
+    picker.close();
+    for(const type of ['input','change'])field.dispatchEvent(new Event(type,{bubbles:true}));
+   };
+   picker.append(item);
+  }
+  picker.showModal();picker.querySelector('[aria-pressed=true]')?.focus();
+ }
+ for(const type of ['mousedown','click','keydown'])document.addEventListener(type,e=>{
+  const field=e.target;
+  if(!(field instanceof HTMLSelectElement)||field.multiple||field.disabled)return;
+  if(type==='keydown'&&!['Enter',' '].includes(e.key))return;
+  if(type==='mousedown'&&e.button!==0)return;
+  e.preventDefault();
+  if(type!=='mousedown')showChoices(field);
+ },true);
+}
