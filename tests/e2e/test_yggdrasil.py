@@ -76,7 +76,7 @@ def matrix(browser,url):
     print('PASS Yggdrasil 108 viewport/theme/language/mode combinations')
 def interactions(browser,url):
     context=browser.new_context(viewport={'width':1280,'height':900},reduced_motion='no-preference')
-    page=context.new_page();page.goto(url);ready(page,'2.7.1')
+    page=context.new_page();page.goto(url);ready(page,'2.7.2')
     section=page.locator('.tree-section');expect(page.locator('.ygg-controls')).to_be_visible()
     page.locator('.orb[data-realm="marie"]').focus()
     mode(page,'constellation')
@@ -189,13 +189,20 @@ def switch_release(context,page,release,directory,version,url,old_version):
     assert controller_status(other)['version']==old_version
     # Identify the actual target worker before closing the final old tab.
     target=None
-    for worker in reversed(context.service_workers):
-        try:
-            if worker.evaluate('self.ASTRA_PRECACHE?.version')==version:
-                target=worker
-                break
-        except Exception:
-            continue
+    # Chromium can expose registration.waiting before Playwright attaches
+    # the worker execution context. Keep the last controlled tab open.
+    from time import monotonic
+    deadline=monotonic()+10
+    while target is None and monotonic()<deadline:
+        for worker in reversed(context.service_workers):
+            try:
+                if worker.evaluate('self.ASTRA_PRECACHE?.version')==version:
+                    target=worker
+                    break
+            except Exception:
+                continue
+        if target is None:
+            other.wait_for_timeout(100)
     assert target is not None, 'Target worker missing'
     other.close()
     # Activation is not complete until the target's own cache is the only

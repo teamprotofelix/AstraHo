@@ -49,21 +49,21 @@ export async function initWorldAtlas(doc,win,worlds){
  const coords=new Map(),hub=rows.find(r=>r.entityType==='ORIGIN');if(hub)coords.set(hub.id,[400,240]);
  const official=rows.filter(r=>r.entityType==='OFFICIAL_LINK');official.forEach((r,i)=>{const a=2*Math.PI*i/official.length-Math.PI/2;coords.set(r.id,[400+240*Math.cos(a),240+166*Math.sin(a)]);});
  rows.filter(r=>!coords.has(r.id)).forEach((r,i)=>coords.set(r.id,[650-(i%3)*65,48+Math.floor(i/3)*56]));
- const setCamera=()=>{camera.x=Math.max(80-camera.w,Math.min(720,camera.x));camera.y=Math.max(48-camera.h,Math.min(432,camera.y));svg.setAttribute('viewBox',[camera.x,camera.y,camera.w,camera.h].join(' '));};
- function zoom(factor){const w=Math.max(240,Math.min(1200,camera.w*factor)),h=w*.6;camera={x:camera.x+(camera.w-w)/2,y:camera.y+(camera.h-h)/2,w,h};setCamera();}
+ const setCamera=()=>{camera.x=Math.max(0,Math.min(800-camera.w,camera.x));camera.y=Math.max(0,Math.min(480-camera.h,camera.y));svg.dataset.zoomed=String(camera.w<800);svg.setAttribute('viewBox',[camera.x,camera.y,camera.w,camera.h].join(' '));};
+ function zoom(factor){const w=Math.max(240,Math.min(800,camera.w*factor)),h=w*.6;camera={x:camera.x+(camera.w-w)/2,y:camera.y+(camera.h-h)/2,w,h};setCamera();}
  const resetCamera=()=>{camera={x:0,y:0,w:800,h:480};setCamera();};
  svg.addEventListener('dblclick',resetCamera);
  svg.addEventListener('wheel',e=>{
-  if(e.ctrlKey||e.metaKey)return;
+  if(e.ctrlKey||e.metaKey||(camera.w===800&&e.deltaY>=0))return;
   const matrix=svg.getScreenCTM();if(!matrix)return;
   e.preventDefault();
   const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(matrix.inverse());
-  const w=Math.min(1200,Math.max(240,camera.w*Math.exp(Math.sign(e.deltaY)*.16)));
+  const w=Math.min(800,Math.max(240,camera.w*Math.exp(Math.sign(e.deltaY)*.16)));
   const ratio=w/camera.w;
   camera={x:p.x+(camera.x-p.x)*ratio,y:p.y+(camera.y-p.y)*ratio,w,h:w*.6};setCamera();
  },{passive:false});
  svg.addEventListener('keydown',e=>{
-  if(e.ctrlKey||e.metaKey)return;
+  if(e.ctrlKey||e.metaKey||(camera.w===800&&e.deltaY>=0))return;
   if(['+','=','-','Home','0','Enter'].includes(e.key)){
    e.preventDefault();
    if(e.key==='Home'||e.key==='0')resetCamera();
@@ -89,14 +89,14 @@ export async function initWorldAtlas(doc,win,worlds){
   const scale=Math.min(rect.width/camera.w,rect.height/camera.h);
   const anchorX=camera.x+(before.x-rect.left-(rect.width-camera.w*scale)/2)/scale;
   const anchorY=camera.y+(before.y-rect.top-(rect.height-camera.h*scale)/2)/scale;
-  const w=before.d>0&&after.d>0?Math.max(240,Math.min(1200,camera.w*before.d/after.d)):camera.w,h=w*.6;
+  const w=before.d>0&&after.d>0?Math.max(240,Math.min(800,camera.w*before.d/after.d)):camera.w,h=w*.6;
   const nextScale=Math.min(rect.width/w,rect.height/h);
   camera={x:anchorX-(after.x-rect.left-(rect.width-w*nextScale)/2)/nextScale,y:anchorY-(after.y-rect.top-(rect.height-h*nextScale)/2)/nextScale,w,h};setCamera();
  });
  for(const event of ['pointerup','pointercancel','lostpointercapture','pointerleave'])svg.addEventListener(event,e=>{if(event!=='pointerleave'||!svg.hasPointerCapture(e.pointerId))pointers.delete(e.pointerId);});
  svg.addEventListener('click',e=>{if(moved){e.stopImmediatePropagation();moved=false;}},true);
  svg.addEventListener('keydown',e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!d)return;e.preventDefault();camera.x+=d[0]*camera.w*.05;camera.y+=d[1]*camera.h*.05;setCamera();});
- function sourceList(refs){const ul=create('ul');for(const id of refs){const s=sources.get(id),li=create('li');li.append(link(s.title,s.url),doc.createTextNode(' · '+s.edition));ul.append(li);}return ul;}
+ function sourceList(refs){const ul=create('ul');for(const id of refs){const s=sources.get(id),li=create('li');li.append(link(s.title,s.url));ul.append(li);}return ul;}
  function clearRoute(){route=null;routeText.textContent='';}
  function choose(id){selected=id;persist({selected});paintDetails();paintMap();for(const b of list.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.id===id));}
  // Keep the external SVG image and graph nodes stable across repeated paints.

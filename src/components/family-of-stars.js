@@ -36,6 +36,9 @@ export async function initFamily(doc,win,worlds){
  const resetConfirm=({ko:'즐겨찾기와 모든 개인 설정을 삭제하시겠습니까?',en:'Delete favorites and all personal settings?',ja:'お気に入りと個人設定をすべて削除しますか？'})[lang];
  search.maxLength=200;applyFilters();
  tools.append(wrap(L[4],search),wrap(L[5],worldFilter),wrap(L[6],canon),wrap(L[7],continuity),wrap(L[8],org),wrap(L[9],activity),wrap(L[22],type),wrap(L[10],fav),button(L[12],reset),button(resetLabel,()=>{if(win.confirm(resetConfirm))resetPersonalization();}));
+ const filters=el('details',null,'star-filters'),fields=el('div',null,'family-tools');
+ filters.append(el('summary',({ko:'필터',en:'Filters',ja:'絞り込み'})[lang]),fields);
+ fields.append(...[...tools.children].slice(1));tools.append(filters);
  const changed=()=>{saveFilters();paint();persist();};search.addEventListener('input',changed);for(const e of [worldFilter,canon,continuity,org,activity,type,fav])e.addEventListener('change',changed);
  const svg=doc.createElementNS('http://www.w3.org/2000/svg','svg');svg.classList.add('family-graph');svg.setAttribute('role','group');svg.setAttribute('aria-label',L[1]);
  const sv=(tag,attrs)=>{const n=doc.createElementNS(svg.namespaceURI,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));return n;};
@@ -55,7 +58,7 @@ export async function initFamily(doc,win,worlds){
  camera();
  const reconcile=(parent,items)=>{const keep=new Set(items);for(const child of [...parent.children])if(!keep.has(child))child.remove();for(let i=0;i<items.length;i++)if(parent.children[i]!==items[i])parent.insertBefore(items[i],parent.children[i]??null);};
  const portrait=c=>{const image=el('img');image.alt='';image.width=80;image.height=80;image.loading='lazy';const fallback=new URL('assets/family/symbols/unknown-person.svg',root).href;image.src=c.portrait?.path?.match(/^assets\/family\/portraits\/[a-z0-9-]+\.webp$/)?new URL(c.portrait.path,root).href:fallback;image.addEventListener('error',()=>{if(image.src!==fallback)image.src=fallback;},{once:true});return image;};
- function sources(refs){const ul=el('ul');for(const id of refs){const s=sourceMap.get(id);if(!s||s.publicationStatus!=='PUBLIC'||!s.url.startsWith('https://'))continue;const li=el('li'),a=el('a',s.title+' · '+s.edition);a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';li.append(a);ul.append(li);}return ul;}
+ function sources(refs){const ul=el('ul');for(const id of refs){const s=sourceMap.get(id);if(!s||s.publicationStatus!=='PUBLIC'||!s.url.startsWith('https://'))continue;const li=el('li'),a=el('a',s.title);a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';li.append(a);ul.append(li);}return ul;}
  function graph(){
   const n=visible.length,cols=Math.ceil(Math.sqrt(n*16/9)),spacing=76;
   coords=new Map(visible.map((c,i)=>{if(n>12)return [320+(i%cols-(cols-1)/2)*spacing,180+(Math.floor(i/cols)-(Math.ceil(n/cols)-1)/2)*spacing];const a=2*Math.PI*i/Math.max(1,n)-Math.PI/2;return [320+(n===1?0:235*Math.cos(a)),180+(n===1?0:125*Math.sin(a))];}).map((xy,i)=>[visible[i].id,xy]));
