@@ -147,7 +147,7 @@ Initial public graph, SVG realm/portal/expedition views, search, filters and rou
 |---|---|
 | <img src="assets/readme/atlas-en.webp" width="480" alt="Actual English Atlas"> | <img src="assets/readme/atlas-ja.webp" width="480" alt="Actual Japanese Atlas"> |
 
-Captures were produced from the candidate stylesheet by Chromium in [CI run 49107197479](https://github.com/teamprotofelix/AstraHo/actions/runs/49107197479), not from a design mockup. [Review site](https://astra-pr.moip.ai.kr/#world-atlas).
+Captures were produced from the candidate stylesheet by Chromium in [CI run 49107197479](https://github.com/teamprotofelix/AstraHo/actions/runs/49107197479), not from a design mockup.
 
 ```mermaid
 flowchart LR
@@ -186,7 +186,7 @@ Generated from candidate runtime with the new artwork in [CI run 49116547940](ht
 
 <img src="assets/akashic/knowledge-network.svg" alt="Original decorative celestial knowledge network, not canonical artwork">
 
-Public knowledge archive · multilingual local search · source ledger · knowledge graph · independent continuity. Static resources: [manifest](generated/akashic/manifest.json), [catalog](generated/akashic/catalog.json), [graph](generated/akashic/graph.json). [Review interface](https://astra-pr.moip.ai.kr/#akashic-intelligence) · [Implementation status](docs/AKASHIC_INTELLIGENCE.md). Draft; no production release claimed.
+Public knowledge archive · multilingual local search · source ledger · knowledge graph · independent continuity. Static resources: [manifest](generated/akashic/manifest.json), [catalog](generated/akashic/catalog.json), [graph](generated/akashic/graph.json). [Implementation status](docs/AKASHIC_INTELLIGENCE.md). Draft; no production release claimed.
 
 ### Akashic public review evidence
 

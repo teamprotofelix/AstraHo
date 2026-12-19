@@ -1,5 +1,5 @@
 # Akashic Intelligence — v2.7.0 review candidate (incomplete)
-Public source catalogs remain authoritative. The build derives 24 records (six official links, eight realms, six realm relations, one public simulation character, one continuity and two sources), 48 explicit graph edges and three language indices. The public static catalog, graph, indices and SHA-256 manifest live in generated/akashic; the browser validates digests and index agreement. No private archive or conversation is read.
+Public source catalogs remain authoritative. The build derives 30 records including seven official worlds, nine realms and four sources, 56 explicit graph edges and three language indices. The public static catalog, graph, indices and SHA-256 manifest live in generated/akashic; the browser validates digests and index agreement. No private archive or conversation is read.
 
 Five localized views, deterministic multilingual ranking, basic filters, bounded result pages, source links, graph camera buttons, local favorites/recent records, direct links and bidirectional Atlas/Family navigation are implemented. Chronicle and Canon Observatory show honest empty states; no fabricated dates or conflicts. The visual asset is original decorative SVG, not a canon image.
 

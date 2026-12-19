@@ -209,7 +209,7 @@ self.ASTRA_PRECACHE = {
     ],
     [
       "en/index.html",
-      "55d355bac4e50883bb7a59420cfd55956e877fd3"
+      "c62c67ec0d383ca6ed6da1af997ec77473b29350"
     ],
     [
       "generated/akashic/catalog.json",
@@ -237,11 +237,11 @@ self.ASTRA_PRECACHE = {
     ],
     [
       "index.html",
-      "d64cfbd9763853cf48c676140bdf77855a95cde6"
+      "de15aa4ea7f5185e3e83a762038a7530b337d1df"
     ],
     [
       "ja/index.html",
-      "607b89a9b2b2d01aa764292f11becec7fb86dc21"
+      "8441c7899af06e59f1b1f30bb86f58233c8d3d35"
     ],
     [
       "site.webmanifest",
@@ -277,7 +277,7 @@ self.ASTRA_PRECACHE = {
     ],
     [
       "src/components/world-atlas.js",
-      "40f739f12863b4b04da15fae5a2beb147fada888"
+      "38de2fbdd4c7a0993b89a45213aaa8bb2c595a8f"
     ],
     [
       "src/components/world-preview.js",
