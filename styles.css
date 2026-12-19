@@ -412,3 +412,8 @@ html body :is(.family-profile,.akashic-detail,.atlas-detail) button[aria-pressed
 html body .family-list button[data-family-id]{background:linear-gradient(100deg,#071023ed,#0a16355c),url("assets/family/family-night.webp") center/cover;color:#fff;border-radius:20px;padding:18px 24px;min-width:min(100%,300px);font-size:1.15rem}
 html body .family-profile img{border-radius:50%;box-shadow:0 0 26px var(--rim)}
 html body .atlas-interface .atlas-map{background:radial-gradient(ellipse at center,#203559,#070e20);color:#fff}
+.star-gates{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:12px}
+html body .atlas-interface .atlas-detail .star-gates :is(a,button){display:flex;flex-direction:column;align-items:start;gap:8px;margin:0;padding:0 0 12px;text-indent:12px;overflow:hidden;border-radius:16px;line-height:1.5;font-weight:600}
+.star-gates img{display:block;width:100%;aspect-ratio:1.9;object-fit:cover}
+.star-gates a:hover img{filter:brightness(1.16)}
+@media(max-width:540px){.star-gates{grid-template-columns:repeat(2,minmax(0,1fr))}.star-gates img{aspect-ratio:1.35}}

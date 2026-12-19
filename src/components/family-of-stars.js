@@ -72,7 +72,7 @@ export async function initFamily(doc,win,worlds){
  function profile(){
   const c=visible.find(x=>x.id===state.selected);if(!c){detail.hidden=true;lastProfile='';detail.replaceChildren();return;}detail.hidden=false;
   if(lastProfile===c.id){favoriteButton.setAttribute('aria-pressed',String(state.favorites.includes(c.id)));return;}lastProfile=c.id;
-  const f=button(L[14],()=>{state.favorites=state.favorites.includes(c.id)?state.favorites.filter(x=>x!==c.id):[...state.favorites,c.id];persist();paint();});favoriteButton=f;f.dataset.familyFavorite='true';f.setAttribute('aria-pressed',String(state.favorites.includes(c.id)));
+  const f=button(L[14],()=>{state.favorites=state.favorites.includes(c.id)?state.favorites.filter(x=>x!==c.id):[...state.favorites,c.id];persist();paint();});f.setAttribute('aria-label',L[14]);favoriteButton=f;f.dataset.familyFavorite='true';f.setAttribute('aria-pressed',String(state.favorites.includes(c.id)));
   const parts=[portrait(c),el('h3',loc(c.localizedName)),el('p',loc(c.localizedSummary)),el('p',L[24]+': '+c.specialties.map(loc).join(' · ')),el('p',loc(c.localizedPersonality)),f];
   const affiliations=data.affiliations.filter(a=>a.characterId===c.id);for(const a of affiliations){parts.push(el('p',loc(data.organizations.find(o=>o.id===a.organizationId)?.localizedName)+' · '+loc(a.localizedRank)+' · '+loc(a.localizedRole)+' · '+loc(a.localizedDuties)),sources(a.sourceRefs));}
 

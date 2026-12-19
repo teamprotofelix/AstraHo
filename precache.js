@@ -253,7 +253,7 @@ self.ASTRA_PRECACHE = {
     ],
     [
       "src/components/akashic-intelligence.js",
-      "05825d48299c5ba0251200f083d96e3e92cdf447"
+      "795e0c870af9e72e963818f2f0014d37ea704b70"
     ],
     [
       "src/components/family-of-stars.css",
@@ -261,7 +261,7 @@ self.ASTRA_PRECACHE = {
     ],
     [
       "src/components/family-of-stars.js",
-      "9eff4d45f1afd2f2e66d7fa3ef27908f203e506c"
+      "3f90ce9be51c41caffe8cb3ca6d1dfce5cb9b6f2"
     ],
     [
       "src/components/my-universe.js",
@@ -277,7 +277,7 @@ self.ASTRA_PRECACHE = {
     ],
     [
       "src/components/world-atlas.js",
-      "a85e6e99ddfee7b569e83fb875339e2a1ffbe4d9"
+      "f0d6d1b33b10780a8694c32518cae890974d9903"
     ],
     [
       "src/components/world-preview.js",
@@ -345,7 +345,7 @@ self.ASTRA_PRECACHE = {
     ],
     [
       "styles.css",
-      "1b5b8b6f8f781c679116163538a5aa8428b91a69"
+      "98d5036eb45fed8b6e71a5dcc8193a62bcf0001f"
     ]
   ]
 };
