@@ -1,6 +1,13 @@
 # Changelog
 
-## Unreleased — v2.6.0 The Family of Stars
+## Unreleased — v2.6.1 Celestial Portals
+
+- Seven visual world launchers with local WebP art, featured MyrMyL entry, comfortable type scale, and responsive action layout fixing the narrow map-action column.
+- Added official MyrMyL HTTPS destination, catalog, energy path, Atlas public-link relation and pinned source; no fictional expedition or canon event inferred.
+- Added image-based Atlas nodes and picker, compact accessible map controls; retain existing themes, languages, modes, no-JS links and service-worker integrity manifest.
+- Browser regression assertions expanded for the seventh world, portrait action bounds, image loading and Atlas navigation. CI and deployment remain separate.
+
+## v2.6.0 The Family of Stars (merged PR #6)
 - Restored network-only verification for PWA installation and rollback while retaining bounded downloads; added stale HTTP cache regression and optimized mobile hero compositing.
 - Added public simulation character catalog, four localized views, source validation, SVG graph, local favorites, Atlas links and static fallback.
 - Added persistent compound filters, separate non-destructive filter reset, corrected SVG pointer activation, 100-character/250-relationship regression fixture, dedicated quality comparison and 300-second Family soak.

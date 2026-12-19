@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#050915">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="하나의 세계수, 여섯 개의 우주. 마리 월드, 아스트라호 월드, 스쿨드 랩, 아스트라호 오리진, 세레나의 서재, 별빛 전망대로 이어지는 ASTRA 포털.">
+  <meta name="description" content="하나의 세계수, 무한한 우주. 마리 월드, 아스트라호 월드, 스쿨드 랩, 아스트라호 오리진, 세레나의 서재, 별빛 전망대, 미르의 신전으로 이어지는 ASTRA 포털.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; form-action 'none'; frame-src 'none'">
   <link rel="preload" as="image" type="image/webp" href="assets/world-tree-mobile.webp" media="(max-width: 600px)" fetchpriority="high">
   <link rel="preload" as="image" type="image/webp" href="assets/world-tree.webp" media="(min-width: 601px)" fetchpriority="high">
@@ -14,8 +14,8 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:site_name" content="ASTRA — The Living World Ecosystem">
-  <meta property="og:title" content="ASTRA — 하나의 세계수, 여섯 개의 우주">
-  <meta property="og:description" content="세계수의 빛나는 열매를 따라 여섯 세계로 여행하세요.">
+  <meta property="og:title" content="ASTRA — 하나의 세계수, 무한한 우주">
+  <meta property="og:description" content="세계수의 빛나는 열매를 따라 세계로 여행하세요.">
   <meta property="og:image" content="https://astra.moip.ai.kr/assets/og-cover.jpg">
   <meta property="og:url" content="https://astra.moip.ai.kr/">
   <meta name="twitter:card" content="summary_large_image">
@@ -30,10 +30,10 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="src/components/world-atlas.css">
   <script type="module" src="app.js"></script>
-  <title>ASTRA — The World Tree · 여섯 세계의 관문</title>
+  <title>ASTRA — The World Tree · 세계의 관문</title>
 </head>
 <body id="top">
-  <a class="skip-link" href="#worlds">여섯 세계 목록으로 건너뛰기</a>
+  <a class="skip-link" href="#worlds">세계 목록으로 건너뛰기</a>
   <div class="spacegrain" aria-hidden="true"></div>
   <header class="site-header">
     <a class="brand" href="#top" aria-label="아스트라 세계수 처음으로">
@@ -54,16 +54,18 @@
   <main>
     <section class="opening" aria-labelledby="main-title">
       <div class="opening__lights" aria-hidden="true"><span>✦</span><span>✧</span><span>✦</span></div>
-      <p class="overline">A GATEWAY BETWEEN THE STARS <span>✧</span> EST. IN THE COSMOS</p>
-      <h1 id="main-title">하나의 세계수,<br><em>여섯 개의 우주.</em></h1>
-      <p class="opening__copy">별의 뿌리에서 피어난 여섯 세계.<br>나무에 매달린 빛나는 열매를 따라 새로운 이야기를 만나세요.</p>
+      <h1 id="main-title">하나의 세계수,<br><em>무한한 우주.</em></h1>
+      <p class="opening__copy">별의 뿌리에서 피어난 세계.<br>나무에 매달린 빛나는 열매를 따라 새로운 이야기를 만나세요.</p>
       <a class="opening__discover" href="#tree">세계수 만나러 가기 <span aria-hidden="true">↓</span></a>
     </section>
 
     <section class="tree-section" id="tree" aria-labelledby="tree-title">
-      <div class="tree-section__topline" aria-hidden="true"><span>✧ THE CELESTIAL TREE ✧</span><span>DISCOVER SIX WORLDS</span></div>
-      <h2 class="sr-only" id="tree-title">아스트라 세계수의 여섯 열매</h2>
+      <div class="tree-section__topline" aria-hidden="true"><span>✧ THE CELESTIAL TREE ✧</span><span>DISCOVER WORLDS</span></div>
+      <h2 class="sr-only" id="tree-title">아스트라 세계수의 열매</h2>
       <div class="tree-aura" aria-hidden="true"></div>
+      <div class="gate-index" aria-label="세계 바로 가기">
+{{GATES}}
+      </div>
       <div class="ygg-controls-slot"></div>
       <div class="tree-stage">
         <picture><source media="(max-width: 600px)" srcset="assets/world-tree-mobile.webp"><img class="tree-image" src="assets/world-tree.webp" width="1254" height="1254" alt="황금빛과 푸른빛으로 빛나는 웅장한 세계수. 별자리 테두리와 은하의 소용돌이 뿌리를 품고 있다." decoding="sync" fetchpriority="high"></picture>
@@ -74,23 +76,19 @@
       <div class="portal-detail" aria-label="선택한 세계의 안내">
         <div class="portal-detail__crest" aria-hidden="true">✧</div>
         <div class="portal-detail__body" aria-live="polite" aria-atomic="true">
-          <p class="portal-detail__eyebrow" id="realm-category">SIX WORLDS · ONE CONSTELLATION</p>
+          <p class="portal-detail__eyebrow" id="realm-category">INFINITE WORLDS</p>
           <p class="portal-detail__title" id="realm-title">어느 별을 따라가시겠어요?</p>
           <p class="portal-detail__desc" id="realm-description">빛나는 열매를 가리키거나 선택하면 각 세계의 이야기가 펼쳐집니다.</p>
         </div>
-        <a class="portal-detail__visit" id="realm-visit" href="#worlds">여섯 세계 보기 <span aria-hidden="true">↗</span></a>
+        <div class="portal-detail__actions"><a class="portal-detail__visit" id="realm-visit" href="#worlds">세계 보기 <span aria-hidden="true">↗</span></a></div>
       </div>
-      <div class="gate-index" aria-label="여섯 세계 바로 가기">
-{{GATES}}
-      </div>
-      <a class="scroll-to-gallery" href="#worlds">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a>
+
     </section>
 
 {{ATLAS_SECTION}}    <section class="realms" id="worlds" aria-labelledby="worlds-title">
       <div class="section-heading">
-        <div class="section-heading__ornament"><span>✦</span> THE SIX CONSTELLATIONS <span>✦</span></div>
-        <p class="section-heading__index">01 — 06 <span>PATHS BEYOND THE TREE</span></p>
-        <h2 id="worlds-title">열매 속에 담긴 <em>여섯 이야기</em></h2>
+        <div class="section-heading__ornament"><span>✦</span> THE LIVING WORLDS <span>✦</span></div>
+        <h2 id="worlds-title">열매 속에 담긴 <em>세계의 이야기</em></h2>
         <p class="section-heading__copy">각 열매는 하나의 세계를 품고 있습니다. 좋아하는 세계를 선택해 여행을 시작하세요.</p>
       </div>
       <div class="realm-grid">
@@ -106,6 +104,6 @@
       <a href="#top">세계수로 돌아가기 <span aria-hidden="true">↑</span></a>
     </section>
   </main>
-  <footer class="footer"><span>© 2026 ASTRA · THE WORLD TREE</span><span>SIX REALMS · ONE CONSTELLATION</span><a href="https://github.com/teamprotofelix/AstraHo" target="_blank" rel="noopener noreferrer">GITHUB SOURCE <span aria-hidden="true">↗</span></a></footer>
+  <footer class="footer"><span>© 2026 ASTRA · THE WORLD TREE</span><span>INFINITE WORLDS</span><a href="https://github.com/teamprotofelix/AstraHo" target="_blank" rel="noopener noreferrer">GITHUB SOURCE <span aria-hidden="true">↗</span></a></footer>
 </body>
 </html>

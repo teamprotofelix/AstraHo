@@ -111,8 +111,14 @@ try:
                         page.screenshot(path=str(out/f'overflow-{width}-{lang}-{theme}.png'),full_page=True,animations='disabled')
                         raise AssertionError((width,lang,theme,page.evaluate("Array.from(document.querySelectorAll('body *')).filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,15).map(e=>[e.tagName,e.className,e.getBoundingClientRect().right])")))
                     assert_controls(page,(width,lang,theme))
-                    expect(page.locator('.orb')).to_have_count(6)
-                    expect(page.locator('.realm-card')).to_have_count(6)
+                    expect(page.locator('.orb')).to_have_count(7)
+                    expect(page.locator('.realm-card')).to_have_count(7)
+                    expect(page.locator('.world-gate img')).to_have_count(7)
+                    expect(page.locator('.world-gate').first).to_have_attribute('href','https://myrmyl.moip.ai.kr/')
+                    page.locator('.world-gate--myrmyl').focus()
+                    expect(page.locator('#realm-visit')).to_have_attribute('href','https://myrmyl.moip.ai.kr/')
+                    expect(page.locator('.portal-detail__atlas')).to_be_visible()
+                    assert page.locator('.portal-detail__actions a, .portal-detail__actions button').evaluate_all("items=>items.every(e=>{const r=e.getBoundingClientRect();return r.width>=100&&r.height>=44&&r.height<=94&&r.x>=0&&r.right<=innerWidth})"), (width,lang,theme)
                     page.reload()
                     expect(page.locator('html')).to_have_attribute('data-theme','dark' if theme=='system' else theme)
                     assert not errors,errors
@@ -214,7 +220,7 @@ try:
         context.set_offline(True)
         for language in ('','en/','ja/'):
             page.goto(url+language)
-            expect(page.locator('.realm-card')).to_have_count(6)
+            expect(page.locator('.realm-card')).to_have_count(7)
             expect(page.locator('.companion-card button').first).to_have_attribute('aria-pressed','true')
             page.evaluate("Promise.all([...document.images].map(i=>{i.loading='eager';return i.decode()}))")
         page.locator('.companion-card button').first.click()
@@ -262,7 +268,7 @@ try:
         next_css=original_css+b'\n/* update test */\n'
         precache=(ROOT/'precache.js').read_text()
         manifest=json.loads(precache.split(' = ',1)[1].strip().removesuffix(';'))
-        manifest['version']='2.6.1'
+        manifest['version']='2.6.2'
         for entry in manifest['files']:
             if entry[0]=='styles.css':
                 entry[1]=hashlib.sha1(b'blob '+str(len(next_css)).encode()+b'\0'+next_css).hexdigest()
@@ -278,7 +284,7 @@ try:
         page.goto(url)
         wait_for_worker(page,'navigator.serviceWorker.getRegistration().then(reg => !!reg?.active && !reg.waiting)')
         page.reload()
-        expect(page.get_by_text('오프라인 콘텐츠 준비 완료 · v2.6.1')).to_be_visible(timeout=30000)
+        expect(page.get_by_text('오프라인 콘텐츠 준비 완료 · v2.6.2')).to_be_visible(timeout=30000)
         assert page.evaluate("fetch('/styles.css').then(r=>r.text()).then(css=>css.includes('update test'))")
 
         # A partially published rollback must never replace the active release.
@@ -293,7 +299,7 @@ try:
             if(worker.state==='redundant'||worker.state==='installed')resolve(worker.state==='redundant');
           }));
         }""")
-        expect(page.get_by_text('오프라인 콘텐츠 준비 완료 · v2.6.1')).to_be_visible()
+        expect(page.get_by_text('오프라인 콘텐츠 준비 완료 · v2.6.2')).to_be_visible()
         assert page.evaluate("fetch('/styles.css').then(r=>r.text()).then(css=>css.includes('update test'))")
         # A rejected candidate must not leave a partial cache or replace the active worker.
         assert page.evaluate("(async()=>{const names=(await caches.keys()).filter(k=>k.startsWith('astra-companion:'));return names.length===1})()")
@@ -307,7 +313,7 @@ try:
         page.goto(url)
         wait_for_worker(page,'navigator.serviceWorker.getRegistration().then(reg => !!reg?.active && !reg.waiting)')
         page.reload()
-        expect(page.get_by_text('오프라인 콘텐츠 준비 완료 · v2.6.0')).to_be_visible(timeout=30000)
+        expect(page.get_by_text('오프라인 콘텐츠 준비 완료 · v2.6.1')).to_be_visible(timeout=30000)
         assert page.evaluate("fetch('/styles.css').then(r=>r.text()).then(css=>!css.includes('update test'))")
         context.close()
         print('PASS Companion installable manifest, cache repair, two tabs, update and rollback')

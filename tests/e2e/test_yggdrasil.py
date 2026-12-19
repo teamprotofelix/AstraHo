@@ -57,7 +57,7 @@ def matrix(browser,url):
                 page.locator('.ygg-controls select').select_option('off')
                 for value in ('tree','constellation'):
                     mode(page,value)
-                    expect(page.locator('.orb')).to_have_count(6)
+                    expect(page.locator('.orb')).to_have_count(7)
                     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(width,lang,theme,value)
                     assert max(geometry(page))<1.5,(width,lang,theme,value,geometry(page))
                     for w in WORLDS:
@@ -74,7 +74,7 @@ def matrix(browser,url):
     print('PASS Yggdrasil 108 viewport/theme/language/mode combinations')
 def interactions(browser,url):
     context=browser.new_context(viewport={'width':1280,'height':900},reduced_motion='no-preference')
-    page=context.new_page();page.goto(url);ready(page,'2.6.0')
+    page=context.new_page();page.goto(url);ready(page,'2.6.1')
     section=page.locator('.tree-section');expect(page.locator('.ygg-controls')).to_be_visible()
     page.locator('.orb[data-realm="marie"]').focus()
     mode(page,'constellation')

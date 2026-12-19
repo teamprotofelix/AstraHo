@@ -239,3 +239,67 @@ html{scroll-padding-top:calc(var(--header-height-actual,var(--header-height)) + 
  .companion{content-visibility:auto;contain-intrinsic-size:auto 650px}
  .companion:target,.companion:focus-within,.family-section:focus-within,.atlas-section:focus-within,.realms:focus-within{content-visibility:visible}
 }
+
+/* Celestial Portals — image-first navigation with a comfortable reading scale. */
+:root{--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans JP",sans-serif;--serif:Georgia,"Times New Roman",serif}
+body{font-size:16px;line-height:1.6}
+:lang(ko) :is(.opening h1,.portal-detail__title,.section-heading h2,.epilogue h2,.realm-card__name),
+:lang(ja) :is(.opening h1,.portal-detail__title,.section-heading h2,.epilogue h2,.realm-card__name){font-family:var(--sans);letter-spacing:-.035em;font-weight:650;line-height:1.35}
+.site-header{min-height:68px;padding-block:10px}
+.brand__word{letter-spacing:.16em}
+.menu-toggle{border-radius:14px;font-size:14px;padding:8px 15px}
+.nav a{font-size:14px;letter-spacing:0}
+.opening{padding:clamp(28px,4vw,64px) 20px 16px}
+.opening__lights{margin-bottom:20px}
+.opening h1{font-size:clamp(31px,4.6vw,59px);letter-spacing:-.035em}
+.opening__copy{font-size:clamp(14px,1.5vw,17px);line-height:1.75;max-width:42ch;margin:12px auto 0}
+.opening__discover{font-size:14px;min-height:44px;letter-spacing:0;margin-top:8px;padding:8px 4px}
+.tree-section{padding-inline:clamp(12px,3vw,40px);padding-bottom:36px}
+.tree-section__topline{margin:18px auto 4px;padding:8px 0;font-size:11px;letter-spacing:.11em;border:0}
+.gate-index{max-width:1120px;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.3vw,18px);margin:4px auto 22px}
+.gate-index a.world-gate{position:relative;display:block;isolation:isolate;overflow:hidden;min-width:0;aspect-ratio:1.6;padding:0;border-radius:18px;border:1px solid rgba(225,202,162,.27);background:#152139;box-shadow:0 5px 16px #0002;text-decoration:none;transform:none}
+.gate-index a.world-gate--myrmyl{grid-column:span 2;aspect-ratio:auto}
+.world-gate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .28s ease}
+.world-gate::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,10,22,.96),rgba(4,10,22,.55) 25%,transparent 68%);pointer-events:none}
+.gate-index a.world-gate:hover img,.gate-index a.world-gate:focus-visible img{transform:scale(1.04)}
+.gate-index a.world-gate[data-selected="true"]{border-color:#f0d3a1;box-shadow:0 0 0 2px #bda06d,0 8px 20px #0003}
+.gate-index a.world-gate .world-gate__caption{position:absolute;z-index:1;inset:auto 0 0;display:flex;gap:5px;justify-content:space-between;align-items:center;padding:10px 13px;font:650 clamp(14px,1.35vw,18px)/1.3 var(--sans);color:#fff;white-space:normal;word-break:keep-all;overflow-wrap:normal;text-align:start;text-shadow:0 1px 5px #000}
+.gate-index a.world-gate .world-gate__caption span{font:600 16px/1 var(--sans);color:#f9dfb1;flex:none}
+.gate-index .world-gate--myrmyl .world-gate__caption{font-size:clamp(17px,2vw,23px)}
+.orb--myrmyl img{border-radius:50%}
+.portal-detail{display:grid;grid-template-columns:60px minmax(0,1fr);gap:10px 18px;align-items:center;width:min(100%,850px);max-width:none;min-height:0;margin:0 auto;padding:18px 22px;border-radius:20px;text-align:start;backdrop-filter:none;border:1px solid color-mix(in srgb,var(--color-border) 48%,transparent)}
+.portal-detail__crest{grid-column:1;grid-row:1;width:60px;height:60px;overflow:hidden}
+.portal-detail__crest img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.portal-detail__body{grid-column:2;grid-row:1;min-width:0}
+.portal-detail__eyebrow{font-size:11px;letter-spacing:.05em;margin:0 0 4px}
+.portal-detail__title{font-size:clamp(17px,2vw,24px);letter-spacing:-.025em;word-break:keep-all;overflow-wrap:normal}
+.portal-detail__desc{font-size:15px;line-height:1.6;word-break:keep-all;overflow-wrap:normal}
+.portal-detail__actions{display:flex;align-items:stretch;flex-wrap:wrap;gap:8px;grid-column:2;grid-row:2;min-width:0}
+.portal-detail__actions :is(a,button){display:inline-flex;align-items:center;justify-content:center;min-width:0;min-height:44px;padding:10px 14px;margin:0;border-radius:12px;font:650 14px/1.35 var(--sans);white-space:normal;overflow-wrap:normal;word-break:keep-all;text-align:center;cursor:pointer}
+.portal-detail__actions .portal-detail__visit{background:#ecd19d;color:#142139;border:1px solid transparent;text-decoration:none}
+.portal-detail__actions .portal-detail__atlas{background:var(--color-surface);border-color:var(--color-border);color:var(--color-text-primary)}
+.section-heading{padding:32px 0 24px}
+.section-heading__copy,.realm-card__desc{font-size:15px;line-height:1.65}
+.realm-card__name{font:650 clamp(20px,2.4vw,30px)/1.3 var(--sans);letter-spacing:-.025em}
+.realm-card__body{padding:16px 18px 20px}
+.realm-card__theme{font-size:11px;letter-spacing:.05em}
+.realm-card__ko{font-size:14px}
+.realm-card__cta{font-size:14px;min-height:44px}
+.realm-card__number{display:none}
+@media(max-width:750px){
+ .gate-index{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .gate-index a.world-gate{border-radius:14px;aspect-ratio:1.55}
+ .gate-index a.world-gate--myrmyl{aspect-ratio:2.5}
+ .gate-index a.world-gate .world-gate__caption{padding:9px 10px;font-size:14px}
+ .gate-index a.world-gate--myrmyl .world-gate__caption{font-size:17px}
+ .tree-stage{margin:0 auto}
+ .portal-detail{grid-template-columns:44px minmax(0,1fr);gap:10px;padding:14px 12px;border-radius:16px}
+ .portal-detail__crest{width:44px;height:44px}
+ .portal-detail__title{font-size:17px;word-break:normal;overflow-wrap:anywhere}
+ .portal-detail__desc{font-size:14px;line-height:1.55}
+ .portal-detail__actions{grid-column:1/-1}
+ .portal-detail__actions :is(a,button){flex:1 1 140px;min-height:46px;font-size:14px;padding:10px 7px}
+ .section-heading__copy,.realm-card__desc{font-size:14px}
+ .opening__lights{display:none}
+ .tree-section__topline{font-size:10px}
+}

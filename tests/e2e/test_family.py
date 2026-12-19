@@ -50,7 +50,7 @@ def interactions(browser,url):
     atlas.locator('.atlas-detail button').filter(has_text='관련 공개 인물 보기').click()
     expect(s.locator('[data-family-id]')).to_have_count(1)
     context.close()
-    context=browser.new_context(java_script_enabled=False,service_workers='block');page=context.new_page();page.goto(url+'#family-of-stars');expect(page.locator('.family-fallback')).to_be_visible();expect(page.locator('.realm-card')).to_have_count(6);context.close()
+    context=browser.new_context(java_script_enabled=False,service_workers='block');page=context.new_page();page.goto(url+'#family-of-stars');expect(page.locator('.family-fallback')).to_be_visible();expect(page.locator('.realm-card')).to_have_count(7);context.close()
 def fixture():
     # TEST ONLY: generated data is intercepted in the browser; never written to public catalog.
     d=json.loads((ROOT/'data/family/catalog.json').read_text())
@@ -110,10 +110,10 @@ def main():
                 with tarfile.open(fileobj=io.BytesIO(archive)) as t:t.extractall(previous,filter='data')
                 release['directory']=previous
                 context=browser.new_context();page=context.new_page();page.goto(url);ready(page,'2.5.0');assert_release(page,previous,'2.5.0')
-                page=switch_release(context,page,release,ROOT,'2.6.0',url,'2.5.0')
+                page=switch_release(context,page,release,ROOT,'2.6.1',url,'2.5.0')
                 context.set_offline(True);page.goto(url+'#family-of-stars');expect(page.locator('#family-of-stars')).to_have_attribute('data-ready','true');context.set_offline(False)
-                page=switch_release(context,page,release,previous,'2.5.0',url,'2.6.0')
-                page=switch_release(context,page,release,ROOT,'2.6.0',url,'2.5.0')
+                page=switch_release(context,page,release,previous,'2.5.0',url,'2.6.1')
+                page=switch_release(context,page,release,ROOT,'2.6.1',url,'2.5.0')
                 context.close()
             browser.close()
     finally:server.shutdown()
