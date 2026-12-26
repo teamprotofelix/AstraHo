@@ -3,15 +3,15 @@
   "worlds": [
     {
       "id": "marie",
-      "url": "https://marie.moip.ai.kr/"
+      "url": "https://marie.eonia.nexus/"
     },
     {
       "id": "astraho",
-      "url": "https://astraho.moip.ai.kr/"
+      "url": "https://astraho.eonia.nexus/"
     },
     {
       "id": "skuld",
-      "url": "https://skuldlab.moip.ai.kr/"
+      "url": "https://skuldlab.eonia.nexus/"
     },
     {
       "id": "astra",
@@ -19,7 +19,7 @@
     },
     {
       "id": "serena",
-      "url": "https://protofelix.moip.ai.kr/serena/"
+      "url": "https://akashic.eonia.nexus/"
     },
     {
       "id": "observatory",

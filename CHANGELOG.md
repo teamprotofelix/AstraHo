@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.7.4 Eonia Portals (PR)
+- 세레나 도서관 미리보기와 세계 목록 하단에 백업 링크를 추가한다.
+- 포털과 다섯 세계의 주소를 eonia.nexus로 변경하고 Origin과 Observatory 주소는 유지한다.
+
 ## v2.7.3 Starlight
 - Restore the sky on stale filters. Show routing only with usable portal data. Illustrate memories and keep provenance in the source library.
 

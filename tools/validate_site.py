@@ -83,6 +83,10 @@ def run():
         page=Page();page.feed((ROOT/lang/'index.html').read_text(encoding='utf-8'))
         assert any(t=='html' and a.get('lang')==lang for t,a in page.tags)
         for a in [a for t,a in page.tags if t=='a' and 'orb' in a.get('class','').split()]: assert expected[a['data-realm']]==a['href']
+    for lang in ('ko','en','ja'):
+        page=Page();page.feed((ROOT/('' if lang=='ko' else lang)/'index.html').read_text(encoding='utf-8'))
+        backups=[a for t,a in page.tags if t=='a' and a.get('id')=='serena-backup']
+        assert len(backups)==1 and backups[0]['href']=='https://protofelix.moip.ai.kr/serena/', lang
     assert (ROOT/'app.js').exists()
     css=(ROOT/'styles.css').read_text(encoding='utf-8')
     assert 'prefers-reduced-motion:reduce' in css
@@ -93,7 +97,7 @@ def run():
         with Image.open(ROOT/icon['src'].lstrip('/')) as im:
             assert str(im.width)+'x'+str(im.height)==icon['sizes']
             im.verify()
-    assert (ROOT/'CNAME').read_text().strip()=='astra.moip.ai.kr'
+    assert (ROOT/'CNAME').read_text().strip()=='astra.eonia.nexus'
     assert (ROOT/'.nojekyll').exists()
     assert any(t=='meta' and a.get('http-equiv')=='Content-Security-Policy' and "connect-src 'self'" in a['content'] and "worker-src 'self'" in a['content'] and 'unsafe-inline' not in a['content'] and 'unsafe-eval' not in a['content'] for t,a in p.tags)
     for f in ('robots.txt','sitemap.xml','README.md','assets/og-cover.jpg'): assert (ROOT/f).is_file()

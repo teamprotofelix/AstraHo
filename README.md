@@ -3,8 +3,8 @@
   <h1>ASTRA — The Living World Ecosystem</h1>
   <p><strong>One Tree. Infinite Worlds. Eternal Memories.</strong></p>
   <p>하나의 세계수. 무한한 세계. 영원한 기억.</p>
-  <p><a href="https://astra.moip.ai.kr/">공식 포털 · Explore the Worlds</a></p>
-  <p>v2.6.1 · Celestial Portals (merged PR #8) · v2.7.0 merged PR #7 · v2.7.3 Starlight · Vanilla JavaScript · Static Web · GitHub Pages</p>
+  <p><a href="https://astra.eonia.nexus/">공식 포털 · Explore the Worlds</a></p>
+  <p>v2.6.1 · Celestial Portals (merged PR #8) · v2.7.0 merged PR #7 · v2.7.4 Eonia Portals · Vanilla JavaScript · Static Web · GitHub Pages</p>
   <p><a href="https://github.com/teamprotofelix/AstraHo/actions/workflows/ci.yml"><img src="https://github.com/teamprotofelix/AstraHo/actions/workflows/ci.yml/badge.svg" alt="ASTRA CI"></a></p>
 </div>
 
@@ -16,7 +16,9 @@
 |---|---|---|
 | <img src="assets/portal-marie.webp" alt="Marie World portal"> | <img src="assets/portal-astraho.webp" alt="AstraHo World portal"> | <img src="assets/portal-skuld.webp" alt="Skuld Lab portal"> |
 
-[미르의 신전](https://myrmyl.moip.ai.kr/) · [공식 소스](https://github.com/teamprotofelix/MyrMyL) · [디자인 및 검증 범위](docs/CELESTIAL_PORTALS.md). 아래 기존 화면은 이전 버전의 실제 캡처이며 신규 후보의 캡처가 아니다.
+[Serena Library](https://akashic.eonia.nexus/) · [세레나 도서관 백업](https://protofelix.moip.ai.kr/serena/)
+
+[미르의 신전](https://myrmyl.eonia.nexus/) · [공식 소스](https://github.com/teamprotofelix/MyrMyL) · [디자인 및 검증 범위](docs/CELESTIAL_PORTALS.md). 아래 기존 화면은 이전 버전의 실제 캡처이며 신규 후보의 캡처가 아니다.
 
 ## Living Yggdrasil · The World Tree Awakens.
 
@@ -36,7 +38,7 @@
 
 ## Celestial Interface · A New Light for Infinite Worlds
 
-Celestial Night / Celestial Dawn / System · [한국어](https://astra.moip.ai.kr/) · [English](https://astra.moip.ai.kr/en/) · [日本語](https://astra.moip.ai.kr/ja/)
+Celestial Night / Celestial Dawn / System · [한국어](https://astra.eonia.nexus/) · [English](https://astra.eonia.nexus/en/) · [日本語](https://astra.eonia.nexus/ja/)
 
 정적 다국어 페이지와 로컬 테마 설정을 제공합니다. 아래 이미지는 PR #2의 실제 Chromium 렌더링 화면입니다(브라우저 에뮬레이션, 콘셉트 이미지 아님).
 
@@ -61,15 +63,15 @@ Celestial Night / Celestial Dawn / System · [한국어](https://astra.moip.ai.k
 |---|---|
 | <img src="assets/readme/companion-desktop.webp" alt="나의 우주 데스크톱 Chromium 화면" width="540"> | <img src="assets/readme/companion-mobile.webp" alt="나의 우주 모바일 Chromium 화면" width="260"> |
 
-[나의 우주 열기](https://astra.moip.ai.kr/#my-universe)
+[나의 우주 열기](https://astra.eonia.nexus/#my-universe)
 
 ## The Seven Worlds · 일곱 세계
 
 <table>
-<tr><td colspan="2" align="center"><a href="https://myrmyl.moip.ai.kr/"><img src="assets/portal-myrmyl.webp" width="680" alt="MyrMyL — 미르의 신전"><br><strong>MyrMyL · 미르의 신전</strong></a><br>CREATION &amp; ETERNITY</td></tr>
-<tr><td align="center" width="50%"><a href="https://marie.moip.ai.kr/"><img src="assets/fruit-marie.webp" width="340" alt="Marie World"><br><strong>Marie World</strong></a><br>LIFE &amp; VOYAGE</td><td align="center" width="50%"><a href="https://astraho.moip.ai.kr/"><img src="assets/fruit-astraho.webp" width="340" alt="AstraHo World"><br><strong>AstraHo World</strong></a><br>THE LIVING ARK</td></tr>
-<tr><td align="center" width="50%"><a href="https://skuldlab.moip.ai.kr/"><img src="assets/fruit-skuld.webp" width="340" alt="Skuld Lab"><br><strong>Skuld Lab</strong></a><br>RESEARCH &amp; INVENTION</td><td align="center" width="50%"><a href="https://protofelix.moip.ai.kr/astra/"><img src="assets/fruit-astra.webp" width="340" alt="AstraHo Origin"><br><strong>AstraHo Origin</strong></a><br>ORIGIN &amp; LORE</td></tr>
-<tr><td align="center" width="50%"><a href="https://protofelix.moip.ai.kr/serena/"><img src="assets/fruit-serena.webp" width="340" alt="Serena Library"><br><strong>Serena Library</strong></a><br>LIBRARY &amp; CREATION</td><td align="center" width="50%"><a href="https://protofelix.moip.ai.kr/observatory/"><img src="assets/fruit-observatory.webp" width="340" alt="The Observatory"><br><strong>The Observatory</strong></a><br>STARGAZING &amp; REST</td></tr>
+<tr><td colspan="2" align="center"><a href="https://myrmyl.eonia.nexus/"><img src="assets/portal-myrmyl.webp" width="680" alt="MyrMyL — 미르의 신전"><br><strong>MyrMyL · 미르의 신전</strong></a><br>CREATION &amp; ETERNITY</td></tr>
+<tr><td align="center" width="50%"><a href="https://marie.eonia.nexus/"><img src="assets/fruit-marie.webp" width="340" alt="Marie World"><br><strong>Marie World</strong></a><br>LIFE &amp; VOYAGE</td><td align="center" width="50%"><a href="https://astraho.eonia.nexus/"><img src="assets/fruit-astraho.webp" width="340" alt="AstraHo World"><br><strong>AstraHo World</strong></a><br>THE LIVING ARK</td></tr>
+<tr><td align="center" width="50%"><a href="https://skuldlab.eonia.nexus/"><img src="assets/fruit-skuld.webp" width="340" alt="Skuld Lab"><br><strong>Skuld Lab</strong></a><br>RESEARCH &amp; INVENTION</td><td align="center" width="50%"><a href="https://protofelix.moip.ai.kr/astra/"><img src="assets/fruit-astra.webp" width="340" alt="AstraHo Origin"><br><strong>AstraHo Origin</strong></a><br>ORIGIN &amp; LORE</td></tr>
+<tr><td align="center" width="50%"><a href="https://akashic.eonia.nexus/"><img src="assets/fruit-serena.webp" width="340" alt="Serena Library"><br><strong>Serena Library</strong></a><br>LIBRARY &amp; CREATION</td><td align="center" width="50%"><a href="https://protofelix.moip.ai.kr/observatory/"><img src="assets/fruit-observatory.webp" width="340" alt="The Observatory"><br><strong>The Observatory</strong></a><br>STARGAZING &amp; REST</td></tr>
 </table>
 
 ASTRA는 세계수의 가지를 통해 서로 다른 세계와 이야기, 상상력, 지식과 기억을 연결하는 살아 있는 관문이다. 각 세계는 독립적으로 발전한다.
@@ -122,7 +124,7 @@ npm run verify
 | v2.9.0 | Dimensional Yggdrasil | 선택형 3D (계획) |
 | v3.0.0 | The Living World Ecosystem | 통합 생태계 (계획) |
 
-운영: https://astra.moip.ai.kr/ · 검토: 운영 저장소의 PR 및 CI 아티팩트 (별도 검토 사이트 폐지)
+운영: https://astra.eonia.nexus/ · 검토: 운영 저장소의 PR 및 CI 아티팩트 (별도 검토 사이트 폐지)
 
 ## World Atlas — v2.5.0 development preview
 
@@ -165,7 +167,7 @@ No approved portal or expedition records are currently asserted; empty archive s
 
 <img src="assets/family/symbols/unknown-person.svg" width="160" alt="Decorative neutral constellation symbol, not a character portrait">
 
-Every Star Has a Name. Every Soul Has a Story. Four views, source-based profiles, independent local favorites and Atlas integration. Initial public scope: one ASTERIA-II simulation character; no approved organizations, bonds or growth records. [Family interface](https://astra.moip.ai.kr/#family-of-stars) · [Design and remaining checks](docs/FAMILY_OF_STARS.md) · [Canon policy](docs/WORLD_CANON.md). The images below are original decorative artwork and actual browser captures, not canonical portraits. Performance results are still subject to CI; no release claimed.
+Every Star Has a Name. Every Soul Has a Story. Four views, source-based profiles, independent local favorites and Atlas integration. Initial public scope: one ASTERIA-II simulation character; no approved organizations, bonds or growth records. [Family interface](https://astra.eonia.nexus/#family-of-stars) · [Design and remaining checks](docs/FAMILY_OF_STARS.md) · [Canon policy](docs/WORLD_CANON.md). The images below are original decorative artwork and actual browser captures, not canonical portraits. Performance results are still subject to CI; no release claimed.
 
 
 ### Celestial archive · original artwork
