@@ -1,5 +1,8 @@
 # Changelog
 
+## v2.7.4 Eonia Portals (PR)
+- 포털과 다섯 세계의 주소를 eonia.nexus로 변경하고 Origin과 Observatory 주소는 유지한다.
+
 ## v2.7.3 Starlight
 - Restore the sky on stale filters. Show routing only with usable portal data. Illustrate memories and keep provenance in the source library.
 

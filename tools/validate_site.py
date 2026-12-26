@@ -93,7 +93,7 @@ def run():
         with Image.open(ROOT/icon['src'].lstrip('/')) as im:
             assert str(im.width)+'x'+str(im.height)==icon['sizes']
             im.verify()
-    assert (ROOT/'CNAME').read_text().strip()=='astra.moip.ai.kr'
+    assert (ROOT/'CNAME').read_text().strip()=='astra.eonia.nexus'
     assert (ROOT/'.nojekyll').exists()
     assert any(t=='meta' and a.get('http-equiv')=='Content-Security-Policy' and "connect-src 'self'" in a['content'] and "worker-src 'self'" in a['content'] and 'unsafe-inline' not in a['content'] and 'unsafe-eval' not in a['content'] for t,a in p.tags)
     for f in ('robots.txt','sitemap.xml','README.md','assets/og-cover.jpg'): assert (ROOT/f).is_file()

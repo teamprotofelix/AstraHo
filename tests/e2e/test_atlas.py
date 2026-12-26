@@ -52,10 +52,10 @@ def interactions(browser,url):
     atlas.locator('.atlas-list button[data-id="marie"]').focus()
     page.keyboard.press('Enter')
     expect(atlas.locator('.atlas-node[data-selected="true"]')).to_have_count(1)
-    expect(atlas.locator('.atlas-detail a[href="https://marie.moip.ai.kr/"]')).to_have_count(1)
+    expect(atlas.locator('.atlas-detail a[href="https://marie.eonia.nexus/"]')).to_have_count(1)
     expect(atlas.locator('.atlas-detail')).not_to_have_count(0)
     atlas.locator('.atlas-list button[data-id=myrmyl]').click()
-    expect(atlas.locator('.atlas-detail a[href="https://myrmyl.moip.ai.kr/"]')).to_have_count(1)
+    expect(atlas.locator('.atlas-detail a[href="https://myrmyl.eonia.nexus/"]')).to_have_count(1)
     atlas.locator('.atlas-list button[data-id=marie]').click()
     atlas.locator('input[type=search]').fill('ＭＡＲＩＥ')
     expect(atlas.locator('.atlas-list button')).to_have_count(1)
@@ -67,7 +67,7 @@ def interactions(browser,url):
     expect(atlas.locator('.atlas-node')).to_have_count(9)
     atlas.locator('[data-mode=portal]').click()
     expect(atlas.locator('.atlas-detail').last).to_be_hidden()
-    expect(atlas.locator('.atlas-detail a[href="https://myrmyl.moip.ai.kr/"]').first).to_be_visible()
+    expect(atlas.locator('.atlas-detail a[href="https://myrmyl.eonia.nexus/"]').first).to_be_visible()
     assert page.evaluate("JSON.parse(localStorage.getItem('astra.companion.v1')||'{\"recents\":[] }').recents.length===0")
     atlas.locator('[data-mode=realm]').click()
     atlas.locator('.atlas-list button[data-id=asteria-ii-public]').click()
@@ -212,7 +212,7 @@ def transition(browser,url,release,previous):
     page.locator('#theme-select').select_option('dark')
     snapshot=page.evaluate("localStorage.getItem('astra.companion.v1')")
     prefs=page.evaluate("localStorage.getItem('astra.preferences.v1')")
-    page=switch_release(context,page,release,ROOT,'2.7.3',url,'2.4.0')
+    page=switch_release(context,page,release,ROOT,'2.7.4',url,'2.4.0')
     page.locator('#world-atlas').scroll_into_view_if_needed()
     expect(page.locator('#world-atlas')).to_have_attribute('data-ready','true')
     context.set_offline(True)
@@ -223,17 +223,17 @@ def transition(browser,url,release,previous):
         expect(page.locator('.atlas-node')).to_have_count(9)
     context.set_offline(False)
     page.goto(url)
-    page=switch_release(context,page,release,previous,'2.4.0',url,'2.7.3')
+    page=switch_release(context,page,release,previous,'2.4.0',url,'2.7.4')
     expect(page.locator('#world-atlas')).to_have_count(0)
     assert page.evaluate("localStorage.getItem('astra.companion.v1')")==snapshot
     assert page.evaluate("localStorage.getItem('astra.preferences.v1')")==prefs
-    page=switch_release(context,page,release,ROOT,'2.7.3',url,'2.4.0')
+    page=switch_release(context,page,release,ROOT,'2.7.4',url,'2.4.0')
     page.locator('#world-atlas').scroll_into_view_if_needed()
     expect(page.locator('#world-atlas')).to_have_attribute('data-ready','true')
     assert page.evaluate("localStorage.getItem('astra.companion.v1')")==snapshot
     assert page.evaluate("localStorage.getItem('astra.preferences.v1')")==prefs
     context.close()
-    print('PASS actual v2.4.0 → v2.7.3 → v2.4.0 → v2.7.3')
+    print('PASS actual v2.4.0 → v2.7.4 → v2.4.0 → v2.7.4')
 if __name__=='__main__':
     release={'directory':ROOT}
     server=ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,release=release))
