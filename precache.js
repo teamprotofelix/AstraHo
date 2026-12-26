@@ -209,7 +209,7 @@ self.ASTRA_PRECACHE = {
     ],
     [
       "en/index.html",
-      "618e9ca7c005ba81bc0938702916d0d1d46e4865"
+      "7765e6b6918882bfee6929e7553c55ea199a3d06"
     ],
     [
       "generated/akashic/catalog.json",
@@ -237,11 +237,11 @@ self.ASTRA_PRECACHE = {
     ],
     [
       "index.html",
-      "423c53334073e3ad9addc82aa8a15e2f265ad5a7"
+      "48a24998a2778e95529d0dbd7d5cbd10283c4a25"
     ],
     [
       "ja/index.html",
-      "72725c34b2078085681398921e4e390c7d388b42"
+      "649bf5123f3f332e90586c98b8873cbfc1b6a4ae"
     ],
     [
       "site.webmanifest",
@@ -281,7 +281,7 @@ self.ASTRA_PRECACHE = {
     ],
     [
       "src/components/world-preview.js",
-      "2e26fde20e12781145eab953720de6ae189d24a3"
+      "e99e6acb9732989553e22dc28783da1e2c4871e8"
     ],
     [
       "src/components/world-tree.js",
@@ -337,7 +337,7 @@ self.ASTRA_PRECACHE = {
     ],
     [
       "src/core/translations.js",
-      "f612fdefea2067c275fe8f59258dc74774d6018e"
+      "caa48ed64a8d7f2148d0ecaa138780470045e243"
     ],
     [
       "src/core/yggdrasil-state.js",
@@ -345,7 +345,7 @@ self.ASTRA_PRECACHE = {
     ],
     [
       "styles.css",
-      "98d5036eb45fed8b6e71a5dcc8193a62bcf0001f"
+      "6797e1b227774433c738f4d632d9e81df9245874"
     ]
   ]
 };

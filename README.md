@@ -16,6 +16,8 @@
 |---|---|---|
 | <img src="assets/portal-marie.webp" alt="Marie World portal"> | <img src="assets/portal-astraho.webp" alt="AstraHo World portal"> | <img src="assets/portal-skuld.webp" alt="Skuld Lab portal"> |
 
+[Serena Library](https://akashic.eonia.nexus/) · [세레나 도서관 백업](https://protofelix.moip.ai.kr/serena/)
+
 [미르의 신전](https://myrmyl.eonia.nexus/) · [공식 소스](https://github.com/teamprotofelix/MyrMyL) · [디자인 및 검증 범위](docs/CELESTIAL_PORTALS.md). 아래 기존 화면은 이전 버전의 실제 캡처이며 신규 후보의 캡처가 아니다.
 
 ## Living Yggdrasil · The World Tree Awakens.
