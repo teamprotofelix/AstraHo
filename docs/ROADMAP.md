@@ -1,6 +1,9 @@
 # Roadmap
 
-## v2.7.4 Eonia Portals (PR)
+## v2.7.5 Compact Header (PR)
+- 상단의 언어, 테마, GitHub 링크와 시각 효과를 화면 설정 패널에 모은다. 좁은 화면에서는 메뉴에서도 설정을 연다.
+
+## v2.7.4 Eonia Portals (merged PR #13)
 - 포털과 다섯 세계의 주소를 eonia.nexus로 변경하고 Origin과 Observatory 주소는 유지한다.
 
 ## v2.1.0 — Infrastructure Hardening
