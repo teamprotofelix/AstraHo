@@ -32,18 +32,8 @@ export function initYggdrasil(doc,win,worlds,t){
  const label=make('label'),effects=make('select');label.append(doc.createTextNode(t('시각 효과')+' '));
  for(const [value,key] of [['auto','자동 효과'],['full','전체 효과'],['reduced','간소화 효과'],['off','정적 모드']]){const o=make('option');o.value=value;o.textContent=t(key);effects.append(o);}
  effects.addEventListener('change',()=>save({...prefs,effects:effects.value}));label.append(effects);controls.append(group);
- const drawer=make('dialog','sky-drawer'),gear=make('button','sky-gear'),close=make('button'),heading=make('h2');
- const lang=doc.documentElement.lang;
- heading.textContent=({ko:'화면 설정',ja:'表示設定',en:'Display settings'})[lang];
- heading.id='sky-heading';drawer.setAttribute('aria-labelledby',heading.id);
- gear.type=close.type='button';gear.setAttribute('aria-label',heading.textContent);gear.setAttribute('aria-haspopup','dialog');
- const sliders=svg('svg',{viewBox:'0 0 24 24',width:22,height:22,fill:'none',stroke:'currentColor','stroke-width':1.6,'stroke-linecap':'round','aria-hidden':'true'});
- sliders.append(svg('path',{d:'M3 7h4m5 0h9M3 17h9m5 0h4'}),svg('circle',{cx:9.5,cy:7,r:2.5}),svg('circle',{cx:14.5,cy:17,r:2.5}));gear.append(sliders);
- close.textContent='×';close.setAttribute('aria-label',({ko:'닫기',ja:'閉じる',en:'Close'})[lang]);
- drawer.append(close,heading,label,status);doc.body.append(drawer);
- doc.querySelector('.menu-toggle').before(gear);
- gear.onclick=()=>drawer.showModal();close.onclick=()=>drawer.close();
- drawer.onclick=e=>{if(e.target===drawer&&e.clientX<drawer.getBoundingClientRect().left)drawer.close();};
+ const effectsSlot=doc.getElementById('effects-slot');
+ if(effectsSlot){effects.id='sky-effects';effectsSlot.append(label,status);}
  const center=make('span','ygg-center');center.textContent='ASTRA';center.setAttribute('aria-hidden','true');
  function activity(){section.dataset.yggRunning=String(painted&&visible&&!doc.hidden&&effectiveEffects(prefs.effects,motion.matches)==='full');}
  function paint(){section.dataset.yggView=prefs.viewMode;section.dataset.yggEffects=effectiveEffects(prefs.effects,motion.matches);for(const [mode,b] of buttons)b.setAttribute('aria-pressed',String(mode===prefs.viewMode));effects.value=prefs.effects;const h=prefs.viewMode==='tree'?HEART:{x:50,y:50};heart.setAttribute('transform',`translate(${h.x} ${h.y})`);for(const w of worlds)for(const p of paths.get(w.id))p.setAttribute('d',branchPath(w,prefs.viewMode,worlds.length));activity();}

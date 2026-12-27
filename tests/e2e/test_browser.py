@@ -104,8 +104,14 @@ try:
                     errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
                     page.goto(url+('' if lang=='ko' else lang+'/'))
                     expect(page.locator('html')).to_have_attribute('lang',lang)
-                    if width<1200: page.locator('.menu-toggle').click()
+                    expect(page.locator('.settings')).to_be_hidden()
+                    if width>=1200:
+                        assert page.locator('.nav>a').evaluate_all('links=>new Set(links.map(a=>Math.round(a.getBoundingClientRect().top))).size===1')
+                    page.locator('.sky-gear').click()
                     page.locator('#theme-select').select_option(theme)
+                    assert_controls(page,('settings',width,lang,theme))
+                    page.keyboard.press('Escape')
+                    expect(page.locator('.sky-gear')).to_be_focused()
                     expect(page.locator('html')).to_have_attribute('data-theme','dark' if theme=='system' else theme)
                     if not page.evaluate('document.documentElement.scrollWidth <= innerWidth'):
                         page.screenshot(path=str(out/f'overflow-{width}-{lang}-{theme}.png'),full_page=True,animations='disabled')
@@ -127,14 +133,19 @@ try:
                     page.close()
         page=browser.new_page(viewport={'width':1440,'height':900},color_scheme='dark',reduced_motion='reduce')
         page.goto(url)
+        page.locator('.sky-gear').click()
         page.locator('#theme-select').select_option('system')
+        page.keyboard.press('Escape')
         page.emulate_media(color_scheme='light')
         expect(page.locator('html')).to_have_attribute('data-theme','light')
+        page.locator('.sky-gear').click()
         page.locator('#theme-select').select_option('dark')
+        page.keyboard.press('Escape')
         page.emulate_media(color_scheme='dark')
         page.emulate_media(color_scheme='light')
         expect(page.locator('html')).to_have_attribute('data-theme','dark')
         page.locator('.orb[data-realm="marie"]').focus()
+        page.locator('.sky-gear').click()
         page.locator('[data-language="ja"]').click()
         expect(page.locator('html')).to_have_attribute('lang','ja')
         expect(page.locator('.tree-section')).to_have_attribute('data-active','marie')
@@ -152,13 +163,17 @@ try:
         # Keyboard focus color uses the actual computed style, not a CSS source heuristic.
         page=browser.new_page(viewport={'width':1440,'height':900},color_scheme='light',reduced_motion='reduce')
         page.goto(url)
+        page.locator('.sky-gear').click()
         page.locator('#theme-select').select_option('light')
+        page.keyboard.press('Escape')
         assert page.locator('.tree-section').evaluate("e=>getComputedStyle(e,'::before').opacity")=='0'
         page.locator('.nav a[href="#tree"]').focus()
         assert page.locator('.nav a[href="#tree"]').evaluate("e=>getComputedStyle(e).outlineColor")=='rgb(52, 88, 137)'
         page.locator('.realm-card').first.focus()
         assert page.locator('.realm-card').first.evaluate("e=>getComputedStyle(e).outlineColor")=='rgb(52, 88, 137)'
+        page.locator('.sky-gear').click()
         page.locator('#theme-select').select_option('dark')
+        page.keyboard.press('Escape')
         page.locator('.nav a[href="#tree"]').focus()
         assert page.locator('.nav a[href="#tree"]').evaluate("e=>getComputedStyle(e).outlineColor")=='rgb(248, 221, 167)'
         page.close()
@@ -168,6 +183,11 @@ try:
             page.goto(url+'ja/')
             if width<1200:
                 toggle=page.locator('.menu-toggle')
+                toggle.click()
+                page.locator('.settings-shortcut').click()
+                expect(page.locator('#theme-select')).to_be_visible()
+                page.keyboard.press('Escape')
+                expect(toggle).to_have_attribute('aria-expanded','false')
                 toggle.focus();page.keyboard.press('Enter')
                 expect(toggle).to_have_attribute('aria-expanded','true')
                 assert_controls(page,('breakpoint',width))
@@ -268,7 +288,7 @@ try:
         next_css=original_css+b'\n/* update test */\n'
         precache=(ROOT/'precache.js').read_text()
         manifest=json.loads(precache.split(' = ',1)[1].strip().removesuffix(';'))
-        manifest['version']='2.7.4'
+        manifest['version']='2.7.5'
         for entry in manifest['files']:
             if entry[0]=='styles.css':
                 entry[1]=hashlib.sha1(b'blob '+str(len(next_css)).encode()+b'\0'+next_css).hexdigest()
@@ -284,7 +304,7 @@ try:
         page.goto(url)
         wait_for_worker(page,'navigator.serviceWorker.getRegistration().then(reg => !!reg?.active && !reg.waiting)')
         page.reload()
-        expect(page.get_by_text('오프라인 콘텐츠 준비 완료 · v2.7.4')).to_be_visible(timeout=30000)
+        expect(page.get_by_text('오프라인 콘텐츠 준비 완료 · v2.7.5')).to_be_visible(timeout=30000)
         assert page.evaluate("fetch('/styles.css').then(r=>r.text()).then(css=>css.includes('update test'))")
 
         # A partially published rollback must never replace the active release.
@@ -299,7 +319,7 @@ try:
             if(worker.state==='redundant'||worker.state==='installed')resolve(worker.state==='redundant');
           }));
         }""")
-        expect(page.get_by_text('오프라인 콘텐츠 준비 완료 · v2.7.4')).to_be_visible()
+        expect(page.get_by_text('오프라인 콘텐츠 준비 완료 · v2.7.5')).to_be_visible()
         assert page.evaluate("fetch('/styles.css').then(r=>r.text()).then(css=>css.includes('update test'))")
         # A rejected candidate must not leave a partial cache or replace the active worker.
         assert page.evaluate("(async()=>{const names=(await caches.keys()).filter(k=>k.startsWith('astra-companion:'));return names.length===1})()")
@@ -313,7 +333,7 @@ try:
         page.goto(url)
         wait_for_worker(page,'navigator.serviceWorker.getRegistration().then(reg => !!reg?.active && !reg.waiting)')
         page.reload()
-        expect(page.get_by_text('오프라인 콘텐츠 준비 완료 · v2.7.4')).to_be_visible(timeout=30000)
+        expect(page.get_by_text('오프라인 콘텐츠 준비 완료 · v2.7.5')).to_be_visible(timeout=30000)
         assert page.evaluate("fetch('/styles.css').then(r=>r.text()).then(css=>!css.includes('update test'))")
         context.close()
         print('PASS Companion installable manifest, cache repair, two tabs, update and rollback')

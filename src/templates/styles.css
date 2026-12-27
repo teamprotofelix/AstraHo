@@ -408,3 +408,23 @@ html body .atlas-interface .atlas-detail .star-gates :is(a,button){display:flex;
 
 .library-backup{text-align:center;margin:1rem auto;color:var(--color-text-primary)}
 .library-backup a{display:inline-block;padding:12px;color:inherit;text-decoration:underline;text-underline-offset:4px}
+
+/* Keep the settings drawer independent of the sticky navigation. */
+:root[data-nav-pending] .nav .settings{display:none}
+.site-header .sky-gear{flex:none}
+.sky-drawer .settings{display:grid;gap:20px;border:0;padding:0;margin-bottom:20px}
+.sky-drawer .language-links{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.sky-drawer a,.settings-shortcut{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--rim);border-radius:14px;color:var(--color-text-primary);background:var(--veil);font:inherit;font-size:14px;text-decoration:none}
+.sky-drawer a[aria-current=page]{color:var(--color-gold);border-color:currentColor;text-decoration:underline;text-underline-offset:5px}
+.sky-drawer .theme-control{display:block;font-size:inherit}
+.sky-drawer .language-links a{font-size:clamp(12px,3.5vw,14px)}
+.sky-drawer #resolved-theme{display:block;margin-top:6px;font-size:13px}
+.sky-drawer #effects-slot:empty{display:none}
+.sky-drawer{overflow:auto}
+.settings-shortcut{padding-inline:12px;cursor:pointer}
+@media(min-width:1200px){
+ .site-header .sky-gear{margin-inline-start:0}
+ .site-header .nav{margin-inline-start:auto}
+ .site-header .settings-shortcut{display:none}
+ .site-header .nav>a{white-space:nowrap;padding-inline:clamp(6px,.65vw,12px)}
+}

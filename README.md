@@ -4,7 +4,7 @@
   <p><strong>One Tree. Infinite Worlds. Eternal Memories.</strong></p>
   <p>하나의 세계수. 무한한 세계. 영원한 기억.</p>
   <p><a href="https://astra.eonia.nexus/">공식 포털 · Explore the Worlds</a></p>
-  <p>v2.6.1 · Celestial Portals (merged PR #8) · v2.7.0 merged PR #7 · v2.7.4 Eonia Portals · Vanilla JavaScript · Static Web · GitHub Pages</p>
+  <p>v2.6.1 · Celestial Portals (merged PR #8) · v2.7.0 merged PR #7 · v2.7.4 Eonia Portals (merged PR #13) · v2.7.5 Compact Header (PR) · Vanilla JavaScript · Static Web · GitHub Pages</p>
   <p><a href="https://github.com/teamprotofelix/AstraHo/actions/workflows/ci.yml"><img src="https://github.com/teamprotofelix/AstraHo/actions/workflows/ci.yml/badge.svg" alt="ASTRA CI"></a></p>
 </div>
 

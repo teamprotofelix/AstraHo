@@ -111,9 +111,9 @@ def main():
                         errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
                         page.goto(url+('' if lang=='ko' else lang+'/')+'#akashic-intelligence')
                         s=page.locator('#akashic-intelligence');expect(s).to_have_attribute('data-ready','true')
-                        if width<1200:page.locator('.menu-toggle').click()
+                        page.locator('.sky-gear').click()
                         page.locator('#theme-select').select_option(theme)
-                        if width<1200 and page.locator('.menu-toggle').get_attribute('aria-expanded')=='true':page.locator('.menu-toggle').click()
+                        page.keyboard.press('Escape')
                         assert s.locator('.akashic-recent h3').count()==1
                         for mode in ('archive','graph','chronicle','sources','canon'):
                             b=s.locator(f'[data-akashic-mode={mode}]');b.click();expect(b).to_have_attribute('aria-pressed','true')
@@ -136,7 +136,7 @@ def main():
                 with tarfile.open(fileobj=io.BytesIO(archive)) as t:t.extractall(previous,filter='data')
                 release['directory']=previous
                 context=browser.new_context();page=context.new_page();page.goto(url);ready(page,'2.6.0');assert_release(page,previous,'2.6.0')
-                page=switch_release(context,page,release,ROOT,'2.7.4',url,'2.6.0')
+                page=switch_release(context,page,release,ROOT,'2.7.5',url,'2.6.0')
                 s=page.locator('#akashic-intelligence')
                 page.goto(url+'#akashic-intelligence');expect(s).to_have_attribute('data-ready','true')
                 s.locator('input[type=search]').fill('Marie');s.locator('.akashic-view [data-akashic-record]').first.click()
@@ -144,9 +144,9 @@ def main():
                 context.set_offline(True);page.reload();expect(s).to_have_attribute('data-ready','true')
                 s.locator('input[type=search]').fill('マリー');expect(s.locator('.akashic-view [data-akashic-record]').first).to_have_attribute('data-akashic-record','character:marie-asteria-public')
                 context.set_offline(False)
-                page=switch_release(context,page,release,previous,'2.6.0',url,'2.7.4')
+                page=switch_release(context,page,release,previous,'2.6.0',url,'2.7.5')
                 assert page.evaluate("JSON.parse(localStorage.getItem('astra.akashic.v1')).favorites.includes('character:marie-asteria-public')")
-                page=switch_release(context,page,release,ROOT,'2.7.4',url,'2.6.0')
+                page=switch_release(context,page,release,ROOT,'2.7.5',url,'2.6.0')
                 page.goto(url+'#akashic-intelligence');expect(page.locator('#akashic-intelligence')).to_have_attribute('data-ready','true')
                 assert page.evaluate("JSON.parse(localStorage.getItem('astra.akashic.v1')).favorites.includes('character:marie-asteria-public')")
                 context.close()

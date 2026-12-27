@@ -17,9 +17,9 @@ def matrix(browser,url):
                 page.goto(url+('' if lang=='ko' else lang+'/')+'#world-atlas')
                 atlas=page.locator('#world-atlas')
                 expect(atlas).to_have_attribute('data-ready','true')
-                if width<1200: page.locator('.menu-toggle').click()
+                page.locator('.sky-gear').click()
                 page.locator('#theme-select').select_option(theme)
-                if width<1200 and page.locator('.menu-toggle').get_attribute('aria-expanded')=='true': page.locator('.menu-toggle').click()
+                page.keyboard.press('Escape')
                 for mode in ('realm','portal','expedition'):
                     atlas.locator('[data-mode="'+mode+'"]').click()
                     expect(atlas.locator('[data-mode="'+mode+'"]')).to_have_attribute('aria-pressed','true')
@@ -212,7 +212,7 @@ def transition(browser,url,release,previous):
     page.locator('#theme-select').select_option('dark')
     snapshot=page.evaluate("localStorage.getItem('astra.companion.v1')")
     prefs=page.evaluate("localStorage.getItem('astra.preferences.v1')")
-    page=switch_release(context,page,release,ROOT,'2.7.4',url,'2.4.0')
+    page=switch_release(context,page,release,ROOT,'2.7.5',url,'2.4.0')
     page.locator('#world-atlas').scroll_into_view_if_needed()
     expect(page.locator('#world-atlas')).to_have_attribute('data-ready','true')
     context.set_offline(True)
@@ -223,17 +223,17 @@ def transition(browser,url,release,previous):
         expect(page.locator('.atlas-node')).to_have_count(9)
     context.set_offline(False)
     page.goto(url)
-    page=switch_release(context,page,release,previous,'2.4.0',url,'2.7.4')
+    page=switch_release(context,page,release,previous,'2.4.0',url,'2.7.5')
     expect(page.locator('#world-atlas')).to_have_count(0)
     assert page.evaluate("localStorage.getItem('astra.companion.v1')")==snapshot
     assert page.evaluate("localStorage.getItem('astra.preferences.v1')")==prefs
-    page=switch_release(context,page,release,ROOT,'2.7.4',url,'2.4.0')
+    page=switch_release(context,page,release,ROOT,'2.7.5',url,'2.4.0')
     page.locator('#world-atlas').scroll_into_view_if_needed()
     expect(page.locator('#world-atlas')).to_have_attribute('data-ready','true')
     assert page.evaluate("localStorage.getItem('astra.companion.v1')")==snapshot
     assert page.evaluate("localStorage.getItem('astra.preferences.v1')")==prefs
     context.close()
-    print('PASS actual v2.4.0 → v2.7.4 → v2.4.0 → v2.7.4')
+    print('PASS actual v2.4.0 → v2.7.5 → v2.4.0 → v2.7.5')
 if __name__=='__main__':
     release={'directory':ROOT}
     server=ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,release=release))
